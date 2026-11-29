@@ -785,6 +785,9 @@
       <div class="card-header-flex">
         <h3>🏭 Merkez Depo Süt Stok & Hareket Özeti</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="depoFilterSelect" onchange="loadDepoData()" style="width:auto;font-weight:700;border-color:#0f4c81;">
+            <option value="TUMU">Tüm Merkez Depolar</option>
+          </select>
           <div class="date-nav-group">
             <button type="button" class="date-nav-btn" id="depoTarihPrevBtn" onclick="shiftDateInput('depoTarih', -1, loadDepoData)" title="Önceki Gün">◀</button>
             <input type="date" id="depoTarih" onchange="loadDepoData()" style="width:auto;" />
@@ -798,11 +801,17 @@
         </div>
       </div>
       <div id="depoStokKpiGrid" class="grid-4"></div>
+      <div id="depoBazliStokCards" class="grid-4" style="margin-top:12px;"></div>
     </div>
 
+    <!-- Merkez Kantar Tartımı -->
     <div class="card">
-      <h3>Merkez Kantar Tartımı (Depoya Süt Girişi) & Plaka Fark Kontrolü</h3>
-      <div class="grid-3" style="margin-bottom:12px;">
+      <h3>⚖️ Merkez Kantar Tartımı (Depoya Süt Girişi) & Plaka Fark Kontrolü</h3>
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div>
+          <label>Boşaltılacak Merkez Depo *</label>
+          <select id="kantarDepoSelect"></select>
+        </div>
         <div>
           <label>Araç Plakası</label>
           <select id="kantarPlaka"></select>
@@ -822,6 +831,7 @@
         <table>
           <thead>
             <tr>
+              <th>Hedef Depo</th>
               <th>Plaka</th>
               <th>Saha Toplamı (Kg)</th>
               <th>Merkez Kantar / Giren (Kg)</th>
@@ -834,13 +844,49 @@
       </div>
     </div>
 
-    <div class="card">
-      <h3>Süzme Yoğurt Üretim & Mayalama (Depodan Çıkan Süt / 3,20 Randıman)</h3>
-      <div class="grid-3" style="margin-bottom:12px;">
+    <!-- 1. ADIM: SÜT MAYALAMA (DEPODAN SÜT ÇIKIŞI) -->
+    <div class="card" style="border-left:5px solid #d97706;">
+      <h3>🥛 1. Adım: Süt Mayalama (Depodan Süt Çıkışı — Seçili Tarih)</h3>
+      <div class="info-banner" style="margin-bottom:10px;">
+        <strong>Üretim Akışı:</strong> Seçili tarihte mayalamaya alınan çiğ süt depodan düşülür. Mayalanan bu sütün kovalara dolumu ve randıman hesabı <strong>ertesi gün (1 gün sonra)</strong> yapılır.
+      </div>
+      <div class="grid-3" style="margin-bottom:12px;align-items:end;">
         <div>
-          <label>Mayalanan Çiğ Süt — Depodan Çıkan (Kg)</label>
-          <input type="number" step="0.1" id="mayalananSut" oninput="calcRandimanPreview()" placeholder="Örn: 3200" />
+          <label>Sütün Çekildiği Merkez Depo *</label>
+          <select id="mayalamaDepoSelect"></select>
         </div>
+        <div>
+          <label>Mayalanan Çiğ Süt — Depodan Çıkan (Kg) *</label>
+          <input type="number" step="0.1" id="mayalananSut" placeholder="Örn: 1600" />
+        </div>
+        <div>
+          <button class="btn btn-warning btn-lg" onclick="saveMayalama()">Mayalama Kaydını Kaydet (Depodan Düş)</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mayalama Tarihi</th>
+              <th>Vardiya</th>
+              <th>Çekilen Depo</th>
+              <th>Mayalanan Süt (Kg)</th>
+              <th>Dolum / Mamül Tarihi</th>
+              <th>Ertesi Gün Çıkan Yoğurt</th>
+              <th>Gerçekleşen Süzme Oranı</th>
+            </tr>
+          </thead>
+          <tbody id="mayalamaListBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. ADIM: KOVALARA DOLUM & MAMÜL ÇIKIŞI (1 GÜN ÖNCE MAYALANAN SÜTTEN) -->
+    <div class="card" style="border-left:5px solid #059669;">
+      <h3>🥣 2. Adım: Kovalara Dolum & Mamül Alımı (1 Gün Önce Mayalanan Sütten)</h3>
+      <div id="dolumKaynakBilgiBox" class="info-banner" style="margin-bottom:12px;"></div>
+      <div class="grid-4" style="margin-bottom:12px;">
         <div>
           <label>10 Kg Normal Süzme (Adet)</label>
           <input type="number" id="adetNormal" oninput="calcRandimanPreview()" value="0" />
@@ -849,8 +895,6 @@
           <label>10 Kg Sert Süzme (Adet)</label>
           <input type="number" id="adetSert" oninput="calcRandimanPreview()" value="0" />
         </div>
-      </div>
-      <div class="grid-3" style="margin-bottom:12px;">
         <div>
           <label>2 Kg Kase Süzme (Adet)</label>
           <input type="number" id="adet2Kg" oninput="calcRandimanPreview()" value="0" />
@@ -859,9 +903,9 @@
           <label>900 Gr Kase Süzme (Adet)</label>
           <input type="number" id="adet900Gr" oninput="calcRandimanPreview()" value="0" />
         </div>
-        <div style="display:flex;align-items:end;">
-          <button class="btn btn-success btn-lg" onclick="saveYogurtUretim()">Vardiya Üretimini Kaydet (Stoktan Düş)</button>
-        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <button class="btn btn-success btn-lg" onclick="saveKovaDolum()">Kova Dolum / Mamül Kaydını Kaydet</button>
       </div>
 
       <div id="randimanAlertBox"></div>
@@ -870,8 +914,9 @@
         <table>
           <thead>
             <tr>
+              <th>Dolum Tarihi</th>
               <th>Vardiya</th>
-              <th>Mayalanan / Çıkan Süt</th>
+              <th>Kaynak Mayalama (1 Gün Önce)</th>
               <th>10Kg Normal</th>
               <th>10Kg Sert</th>
               <th>2Kg Kase</th>
@@ -887,13 +932,14 @@
 
     <!-- Depo Giren / Çıkan Süt Hareketleri -->
     <div class="card">
-      <h3>📋 Depo Giren / Çıkan Süt Hareketleri</h3>
+      <h3>📋 Seçili Tarih Depo Giren / Çıkan Süt Hareketleri</h3>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
               <th>Tarih</th>
               <th>Vardiya</th>
+              <th>Depo</th>
               <th>Hareket Yönü</th>
               <th>Kaynak / Açıklama</th>
               <th>Miktar (Kg)</th>
@@ -902,6 +948,25 @@
           <tbody id="depoHareketBody"></tbody>
         </table>
       </div>
+    </div>
+
+    <!-- Merkez Depo Tanımları (Ekle / Düzenle / Sil) -->
+    <div class="card">
+      <h3>🏢 Merkez Depo Tanımları (Ekle / Düzenle / Sil)</h3>
+      <div class="grid-3" style="align-items:end;gap:8px;">
+        <div>
+          <label>Depo Adı *</label>
+          <input type="text" id="newDepoInput" placeholder="Örn: MERKEZ SOĞUK DEPO 2" onkeydown="if(event.key==='Enter') addMerkezDepo()" />
+        </div>
+        <div>
+          <label>Depo Kapasitesi (Kg / L)</label>
+          <input type="number" id="newDepoCapInput" placeholder="Örn: 10000" value="10000" />
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="addMerkezDepo()">+ Merkez Depo Ekle</button>
+        </div>
+      </div>
+      <div id="depoChipList" class="chip-list"></div>
     </div>
   </div>
 
@@ -1447,13 +1512,16 @@
 
   const todayStr = () => new Date().toISOString().split('T')[0];
 
+  function shiftDateStr(baseStr, deltaDays) {
+    const d = new Date((baseStr || todayStr()) + 'T12:00:00');
+    d.setDate(d.getDate() + deltaDays);
+    return d.toISOString().split('T')[0];
+  }
+
   function shiftDateInput(inputId, deltaDays, callbackFn) {
     const el = document.getElementById(inputId);
     if (!el || el.hasAttribute('readonly')) return;
-    const baseStr = el.value || todayStr();
-    const d = new Date(baseStr + 'T12:00:00');
-    d.setDate(d.getDate() + deltaDays);
-    el.value = d.toISOString().split('T')[0];
+    el.value = shiftDateStr(el.value || todayStr(), deltaDays);
     if (typeof callbackFn === 'function') callbackFn();
   }
 
@@ -1791,6 +1859,37 @@
     return [...set].sort((a, b) => a.localeCompare(b, 'tr'));
   }
 
+  function parseDepoRecord(rawVal) {
+    const str = (rawVal || '').trim();
+    const [namePart, capPart] = str.split('|');
+    const ad = (namePart || '').trim().toUpperCase();
+    const cap = parseFloat(capPart) || 10000;
+    return { ad, cap };
+  }
+
+  function getDistinctDepolar() {
+    const list = [];
+    allTanimlar.filter(t => t.tip === 'DEPO').forEach(t => {
+      const parsed = parseDepoRecord(t.deger);
+      if (parsed.ad && !list.some(x => x.ad === parsed.ad)) {
+        list.push({ id: t.id, ad: parsed.ad, cap: parsed.cap, raw: t.deger });
+      }
+    });
+    if (!list.length) {
+      list.push({ id: null, ad: 'MERKEZ ANA DEPO', cap: 15000, raw: 'MERKEZ ANA DEPO|15000' });
+    }
+    return list;
+  }
+
+  function extractDepoFromNot(notStr, defaultDepoAd = 'MERKEZ ANA DEPO') {
+    const s = (notStr || '').trim();
+    const m = s.match(/^\[DEPO:([^\]]+)\]\s*(.*)$/i);
+    if (m) {
+      return { depo: m[1].trim().toUpperCase(), cleanNot: (m[2] || '').trim() };
+    }
+    return { depo: defaultDepoAd, cleanNot: s };
+  }
+
   function getDistinctPlakalar() {
     const set = new Set();
     allTanimlar.filter(t => t.tip === 'PLAKA').forEach(t => {
@@ -2033,6 +2132,77 @@
         gruplar.map(g => `<option value="${g}">${g}</option>`).join('');
       sutGrup.value = cur;
     }
+
+    const depolar = getDistinctDepolar();
+    const depoChipBox = document.getElementById('depoChipList');
+    if (depoChipBox) {
+      depoChipBox.innerHTML = depolar.map(d => `
+        <div class="chip-item">
+          <span>🏭 ${d.ad} <small style="color:#0f4c81;">(Kapasite: ${d.cap.toLocaleString('tr-TR')} Kg)</small></span>
+          ${d.id ? `
+            <button type="button" class="chip-btn" title="Düzenle" onclick="editMerkezDepo('${d.id}', '${d.raw.replace(/'/g, '')}')">✏️</button>
+            <button type="button" class="chip-btn" title="Sil" onclick="deleteMerkezDepo('${d.id}', '${d.ad.replace(/'/g, '')}')">🗑️</button>
+          ` : '<small style="color:#64748b;">(Varsayılan)</small>'}
+        </div>
+      `).join('');
+    }
+
+    const depoFilterSel = document.getElementById('depoFilterSelect');
+    if (depoFilterSel) {
+      const cur = depoFilterSel.value || 'TUMU';
+      depoFilterSel.innerHTML = `<option value="TUMU">Tüm Merkez Depolar (${depolar.length} Depo)</option>` +
+        depolar.map(d => `<option value="${d.ad}">${d.ad}</option>`).join('');
+      if ([...depoFilterSel.options].some(o => o.value === cur)) depoFilterSel.value = cur;
+    }
+
+    ['kantarDepoSelect', 'mayalamaDepoSelect'].forEach(selId => {
+      const el = document.getElementById(selId);
+      if (!el) return;
+      const cur = el.value;
+      el.innerHTML = depolar.map(d => `<option value="${d.ad}">${d.ad} (${d.cap.toLocaleString('tr-TR')} Kg)</option>`).join('');
+      if ([...el.options].some(o => o.value === cur)) el.value = cur;
+    });
+  }
+
+  async function addMerkezDepo() {
+    const ad = (document.getElementById('newDepoInput').value || '').trim().toUpperCase();
+    const cap = parseFloat(document.getElementById('newDepoCapInput').value) || 10000;
+    if (!ad) return showToast('Lütfen depo adı girin.', true);
+
+    const storedVal = `${ad}|${cap}`;
+    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'DEPO', deger: storedVal }]);
+    if (error) return showToast('Depo ekleme hatası: ' + error.message, true);
+
+    document.getElementById('newDepoInput').value = '';
+    showToast(`"${ad}" merkez deposu eklendi.`);
+    await refreshMasterData();
+    loadDepoData();
+  }
+
+  async function editMerkezDepo(id, rawVal) {
+    const { ad, cap } = parseDepoRecord(rawVal);
+    const yeniAd = prompt('Merkez Depo Adı:', ad);
+    if (!yeniAd || !yeniAd.trim()) return;
+    const yeniCapStr = prompt('Depo Kapasitesi (Kg):', String(cap));
+    if (!yeniCapStr) return;
+    const yeniCap = parseFloat(yeniCapStr) || cap;
+
+    const storedVal = `${yeniAd.trim().toUpperCase()}|${yeniCap}`;
+    const { error } = await sbClient.from('sistem_tanimlari').update({ deger: storedVal }).eq('id', id);
+    if (error) return showToast('Depo güncelleme hatası: ' + error.message, true);
+
+    showToast('Merkez depo güncellendi.');
+    await refreshMasterData();
+    loadDepoData();
+  }
+
+  async function deleteMerkezDepo(id, ad) {
+    if (!confirm(`"${ad}" deposunu silmek istediğinize emin misiniz?`)) return;
+    const { error } = await sbClient.from('sistem_tanimlari').delete().eq('id', id);
+    if (error) return showToast('Depo silme hatası: ' + error.message, true);
+    showToast(`"${ad}" deposu silindi.`);
+    await refreshMasterData();
+    loadDepoData();
   }
 
   async function addSistemTanim(tip) {
@@ -2506,29 +2676,35 @@
   }
 
   // ==========================================
-  // MERKEZ KANTAR & SÜZME YOĞURT
+  // MERKEZ KANTAR & SÜZME YOĞURT (1 GÜN SONRA DOLUM MANTIĞI)
   // ==========================================
+  let currentOncekiGunMayalananSut = 0;
+
   async function saveKantar() {
     const tarih = document.getElementById('depoTarih').value;
     const vardiya = document.getElementById('depoVardiya').value;
+    const depo = (document.getElementById('kantarDepoSelect').value || 'MERKEZ ANA DEPO').trim().toUpperCase();
     const plaka = document.getElementById('kantarPlaka').value;
     const kantarKg = parseFloat(document.getElementById('kantarKg').value);
-    const not = document.getElementById('kantarNot').value;
+    const rawNot = document.getElementById('kantarNot').value.trim();
 
     if (isNaN(kantarKg) || kantarKg <= 0) return showToast('Geçerli kantar tartımı girin.', true);
+    const encodedNot = `[DEPO:${depo}] ${rawNot}`.trim();
+
     const { error } = await sbClient.from('merkez_kantar').upsert([{
       tarih, vardiya, plaka, kantar_kg: kantarKg,
-      aciklama_notu: not, depocu_kullanici: currentUser.kullanici_adi
+      aciklama_notu: encodedNot, depocu_kullanici: currentUser.kullanici_adi
     }], { onConflict: 'tarih,vardiya,plaka' });
 
     if (error) return showToast('Kantar kayıt hatası: ' + error.message, true);
     document.getElementById('kantarKg').value = '';
-    showToast('Kantar tartımı kaydedildi.');
+    document.getElementById('kantarNot').value = '';
+    showToast(`Kantar tartımı kaydedildi (${depo}).`);
     loadDepoData();
   }
 
   function calcRandimanPreview() {
-    const sut = parseFloat(document.getElementById('mayalananSut').value) || 0;
+    const sut = currentOncekiGunMayalananSut || 0;
     const n = parseInt(document.getElementById('adetNormal').value) || 0;
     const s = parseInt(document.getElementById('adetSert').value) || 0;
     const k2 = parseInt(document.getElementById('adet2Kg').value) || 0;
@@ -2536,79 +2712,201 @@
 
     const toplamYogurtKg = (n * 10) + (s * 10) + (k2 * 2) + (k9 * 0.9);
     const box = document.getElementById('randimanAlertBox');
-    if (sut <= 0 || toplamYogurtKg <= 0) {
+    if (toplamYogurtKg <= 0) {
       box.innerHTML = '';
+      return;
+    }
+    if (sut <= 0) {
+      box.innerHTML = `<div class="alert-danger">⚠️ 1 gün önce (aynı vardiyada) mayalanmış süt kaydı bulunamadı! Çıkan yoğurt: <strong>${toplamYogurtKg.toFixed(1)} Kg</strong>. Önce 1 gün önceki tarihe gidip mayalanan sütü girin.</div>`;
       return;
     }
     const oran = sut / toplamYogurtKg;
     if (oran > 3.20) {
-      box.innerHTML = `<div class="alert-danger">⚠️ DİKKAT: SÜZME YOĞURT ORANI 3,20 ÜZERİNDE! (${oran.toFixed(2)} Kg süt / 1 Kg yoğurt — Toplam Çıkan: ${toplamYogurtKg.toFixed(1)} Kg)</div>`;
+      box.innerHTML = `<div class="alert-danger">⚠️ DİKKAT: SÜZME YOĞURT ORANI 3,20 ÜZERİNDE! (${sut.toFixed(1)} Kg mayalanan süt / ${toplamYogurtKg.toFixed(1)} Kg yoğurt = <strong>${oran.toFixed(2)}</strong>)</div>`;
     } else {
-      box.innerHTML = `<div class="alert-ok">✅ Süzme Yoğurt Oranı Normal: ${oran.toFixed(2)} (Toplam Çıkan Yoğurt: ${toplamYogurtKg.toFixed(1)} Kg)</div>`;
+      box.innerHTML = `<div class="alert-ok">✅ Süzme Yoğurt Oranı Normal: <strong>${oran.toFixed(2)}</strong> (1 gün önce mayalanan: ${sut.toFixed(1)} Kg / Çıkan yoğurt: ${toplamYogurtKg.toFixed(1)} Kg)</div>`;
     }
   }
 
-  async function saveYogurtUretim() {
+  async function saveMayalama() {
     const tarih = document.getElementById('depoTarih').value;
     const vardiya = document.getElementById('depoVardiya').value;
+    const depo = (document.getElementById('mayalamaDepoSelect').value || 'MERKEZ ANA DEPO').trim().toUpperCase();
     const sut = parseFloat(document.getElementById('mayalananSut').value);
+
+    if (isNaN(sut) || sut <= 0) return showToast('Mayalanan süt miktarını girin.', true);
+
+    const { data: existing } = await sbClient
+      .from('yogurt_uretim')
+      .select('*')
+      .eq('tarih', tarih)
+      .eq('vardiya', vardiya)
+      .maybeSingle();
+
+    const payload = {
+      tarih,
+      vardiya,
+      mayalanan_sut_kg: sut,
+      normal_10kg_adet: existing?.normal_10kg_adet || 0,
+      sert_10kg_adet: existing?.sert_10kg_adet || 0,
+      kase_2kg_adet: existing?.kase_2kg_adet || 0,
+      kase_900g_adet: existing?.kase_900g_adet || 0,
+      depocu_kullanici: `[DEPO:${depo}] ${currentUser.kullanici_adi}`
+    };
+
+    const { error } = await sbClient.from('yogurt_uretim').upsert([payload], { onConflict: 'tarih,vardiya' });
+    if (error) return showToast('Mayalama kayıt hatası: ' + error.message, true);
+
+    showToast(`✅ ${tarih} (${vardiya}) mayalama kaydedildi (${depo} deposundan ${sut.toFixed(1)} Kg düşüldü).`);
+    loadDepoData();
+  }
+
+  async function saveKovaDolum() {
+    const tarih = document.getElementById('depoTarih').value;
+    const vardiya = document.getElementById('depoVardiya').value;
     const n = parseInt(document.getElementById('adetNormal').value) || 0;
     const s = parseInt(document.getElementById('adetSert').value) || 0;
     const k2 = parseInt(document.getElementById('adet2Kg').value) || 0;
     const k9 = parseInt(document.getElementById('adet900Gr').value) || 0;
 
-    if (isNaN(sut) || sut <= 0) return showToast('Mayalanan süt miktarını girin.', true);
-    const { error } = await sbClient.from('yogurt_uretim').upsert([{
-      tarih, vardiya, mayalanan_sut_kg: sut,
-      normal_10kg_adet: n, sert_10kg_adet: s,
-      kase_2kg_adet: k2, kase_900g_adet: k9,
-      depocu_kullanici: currentUser.kullanici_adi
-    }], { onConflict: 'tarih,vardiya' });
+    const toplamYogurt = (n * 10) + (s * 10) + (k2 * 2) + (k9 * 0.9);
+    if (toplamYogurt <= 0) return showToast('En az bir kova/kase adedi girin.', true);
 
-    if (error) return showToast('Üretim kayıt hatası: ' + error.message, true);
-    showToast('Vardiya süzme yoğurt üretimi kaydedildi.');
+    const { data: existing } = await sbClient
+      .from('yogurt_uretim')
+      .select('*')
+      .eq('tarih', tarih)
+      .eq('vardiya', vardiya)
+      .maybeSingle();
+
+    const payload = {
+      tarih,
+      vardiya,
+      mayalanan_sut_kg: existing?.mayalanan_sut_kg || 0,
+      normal_10kg_adet: n,
+      sert_10kg_adet: s,
+      kase_2kg_adet: k2,
+      kase_900g_adet: k9,
+      depocu_kullanici: existing?.depocu_kullanici || currentUser.kullanici_adi
+    };
+
+    const { error } = await sbClient.from('yogurt_uretim').upsert([payload], { onConflict: 'tarih,vardiya' });
+    if (error) return showToast('Kova dolum kayıt hatası: ' + error.message, true);
+
+    showToast(`✅ ${tarih} (${vardiya}) kova dolumu kaydedildi (1 gün önceki mayalamaya göre randıman hesaplandı).`);
     loadDepoData();
   }
 
   async function loadDepoData() {
     const tarih = document.getElementById('depoTarih').value;
     const vardiya = document.getElementById('depoVardiya').value;
+    const oncekiTarih = shiftDateStr(tarih, -1);
+    const sonrakiTarih = shiftDateStr(tarih, 1);
+
     const tarihLabel = tarih ? tarih.split('-').reverse().join('.') : '-';
+    const oncekiLabel = oncekiTarih.split('-').reverse().join('.');
+    const sonrakiLabel = sonrakiTarih.split('-').reverse().join('.');
+
+    const depolar = getDistinctDepolar();
+    const defaultDepoAd = depolar[0]?.ad || 'MERKEZ ANA DEPO';
+    const seciliDepoFiltre = (document.getElementById('depoFilterSelect')?.value || 'TUMU').toUpperCase();
 
     const [
       { data: sutRows },
       { data: gunKantarRows },
       { data: gunUretimRows },
+      { data: oncekiGunUretimRows },
+      { data: sonrakiGunUretimRows },
       { data: kantarUptoDateRows },
       { data: uretimUptoDateRows }
     ] = await Promise.all([
       sbClient.from('sut_girisleri').select('*').eq('tarih', tarih).eq('vardiya', vardiya),
       sbClient.from('merkez_kantar').select('*').eq('tarih', tarih).order('vardiya', { ascending: true }),
       sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih).order('vardiya', { ascending: true }),
-      sbClient.from('merkez_kantar').select('kantar_kg').lte('tarih', tarih),
-      sbClient.from('yogurt_uretim').select('mayalanan_sut_kg').lte('tarih', tarih)
+      sbClient.from('yogurt_uretim').select('*').eq('tarih', oncekiTarih).order('vardiya', { ascending: true }),
+      sbClient.from('yogurt_uretim').select('*').eq('tarih', sonrakiTarih).order('vardiya', { ascending: true }),
+      sbClient.from('merkez_kantar').select('kantar_kg, aciklama_notu').lte('tarih', tarih),
+      sbClient.from('yogurt_uretim').select('mayalanan_sut_kg, depocu_kullanici').lte('tarih', tarih)
     ]);
 
-    const gunAlinanSutKg = (gunKantarRows || []).reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
-    const gunMayalananSutKg = (gunUretimRows || []).reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
+    // Her depo için o tarihe kadar biriken stok hesapla
+    const depoGirenMap = {};
+    const depoCikanMap = {};
+    depolar.forEach(d => { depoGirenMap[d.ad] = 0; depoCikanMap[d.ad] = 0; });
 
-    const oTariheKadarGirenKg = (kantarUptoDateRows || []).reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
-    const oTariheKadarCikanKg = (uretimUptoDateRows || []).reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
-    const oTarihtekiDepoStokKg = oTariheKadarGirenKg - oTariheKadarCikanKg;
+    (kantarUptoDateRows || []).forEach(r => {
+      const { depo } = extractDepoFromNot(r.aciklama_notu, defaultDepoAd);
+      depoGirenMap[depo] = (depoGirenMap[depo] || 0) + Number(r.kantar_kg || 0);
+    });
+    (uretimUptoDateRows || []).forEach(r => {
+      const { depo } = extractDepoFromNot(r.depocu_kullanici, defaultDepoAd);
+      depoCikanMap[depo] = (depoCikanMap[depo] || 0) + Number(r.mayalanan_sut_kg || 0);
+    });
 
-    const vardiyaKantarRows = (gunKantarRows || []).filter(k => k.vardiya === vardiya);
-    const vardiyaGirenKg = vardiyaKantarRows.reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
-    const vardiyaCikanKg = (gunUretimRows || [])
-      .filter(u => u.vardiya === vardiya)
-      .reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
+    // Seçili depo filtresine göre gün içi ve kümülatif değerler
+    const filteredGunKantar = (gunKantarRows || []).filter(k => {
+      if (seciliDepoFiltre === 'TUMU') return true;
+      return extractDepoFromNot(k.aciklama_notu, defaultDepoAd).depo === seciliDepoFiltre;
+    });
+    const filteredGunUretim = (gunUretimRows || []).filter(u => {
+      if (seciliDepoFiltre === 'TUMU') return true;
+      return extractDepoFromNot(u.depocu_kullanici, defaultDepoAd).depo === seciliDepoFiltre;
+    });
+
+    const gunAlinanSutKg = filteredGunKantar.reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
+    const gunMayalananSutKg = filteredGunUretim.reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
+
+    let oTarihtekiDepoStokKg = 0;
+    if (seciliDepoFiltre === 'TUMU') {
+      const topG = Object.values(depoGirenMap).reduce((a, b) => a + b, 0);
+      const topC = Object.values(depoCikanMap).reduce((a, b) => a + b, 0);
+      oTarihtekiDepoStokKg = topG - topC;
+    } else {
+      oTarihtekiDepoStokKg = (depoGirenMap[seciliDepoFiltre] || 0) - (depoCikanMap[seciliDepoFiltre] || 0);
+    }
+
+    // Seçili tarih & vardiyada mayalanan süt inputunu doldur
+    const seciliVardiyaUretim = (gunUretimRows || []).find(u => u.vardiya === vardiya);
+    const mayalananInput = document.getElementById('mayalananSut');
+    if (mayalananInput) {
+      mayalananInput.value = seciliVardiyaUretim && Number(seciliVardiyaUretim.mayalanan_sut_kg) > 0
+        ? Number(seciliVardiyaUretim.mayalanan_sut_kg)
+        : '';
+    }
+    if (seciliVardiyaUretim) {
+      const { depo: dAd } = extractDepoFromNot(seciliVardiyaUretim.depocu_kullanici, defaultDepoAd);
+      const mayDepoSel = document.getElementById('mayalamaDepoSelect');
+      if (mayDepoSel && [...mayDepoSel.options].some(o => o.value === dAd)) mayDepoSel.value = dAd;
+    }
+
+    // 1 GÜN ÖNCE MAYALANAN SÜT (Dolum / Mamül Randıman Kaynağı)
+    const oncekiVardiyaUretim = (oncekiGunUretimRows || []).find(u => u.vardiya === vardiya);
+    currentOncekiGunMayalananSut = oncekiVardiyaUretim ? Number(oncekiVardiyaUretim.mayalanan_sut_kg || 0) : 0;
+
+    // Seçili tarih & vardiyanın kova dolum adetlerini forma yükle
+    document.getElementById('adetNormal').value = seciliVardiyaUretim?.normal_10kg_adet || 0;
+    document.getElementById('adetSert').value = seciliVardiyaUretim?.sert_10kg_adet || 0;
+    document.getElementById('adet2Kg').value = seciliVardiyaUretim?.kase_2kg_adet || 0;
+    document.getElementById('adet900Gr').value = seciliVardiyaUretim?.kase_900g_adet || 0;
+
+    const dolumInfoBox = document.getElementById('dolumKaynakBilgiBox');
+    if (dolumInfoBox) {
+      dolumInfoBox.innerHTML = currentOncekiGunMayalananSut > 0
+        ? `🔗 <strong>${tarihLabel} (${vardiya}) Kova Dolumu:</strong> 1 gün önce <strong>${oncekiLabel} (${vardiya})</strong> vardiyasında mayalanan <strong>${currentOncekiGunMayalananSut.toFixed(1)} Kg</strong> çiğ sütten mamül alınmaktadır.`
+        : `⚠️ <strong>${tarihLabel} (${vardiya}) Kova Dolumu:</strong> 1 gün önce (<strong>${oncekiLabel} ${vardiya}</strong>) mayalanmış süt kaydı görünmüyor. Doğru süzme oranı için önce ${oncekiLabel} tarihine mayalama kaydı girin.`;
+    }
+    calcRandimanPreview();
+
+    const bugunCikanYogurtKg = filteredGunUretim.reduce((acc, u) =>
+      acc + (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9), 0);
 
     document.getElementById('depoStokKpiGrid').innerHTML = `
       <div class="kpi-box">
-        <div class="lbl">${tarihLabel} Alınan Süt (Gün İçi Giren)</div>
+        <div class="lbl">${tarihLabel} Alınan Süt (Depoya Giren)</div>
         <div class="val" style="color:#0f4c81;">${gunAlinanSutKg.toFixed(1)} Kg</div>
       </div>
       <div class="kpi-box">
-        <div class="lbl">${tarihLabel} Mayalanan Süt (Gün İçi Çıkan)</div>
+        <div class="lbl">${tarihLabel} Mayalanan Süt (Depodan Çıkan)</div>
         <div class="val" style="color:#d97706;">${gunMayalananSutKg.toFixed(1)} Kg</div>
       </div>
       <div class="kpi-box" style="border:2px solid ${oTarihtekiDepoStokKg < 0 ? '#dc2626' : '#059669'};">
@@ -2616,11 +2914,27 @@
         <div class="val" style="color:${oTarihtekiDepoStokKg < 0 ? '#dc2626' : '#059669'};">${oTarihtekiDepoStokKg.toFixed(1)} Kg</div>
       </div>
       <div class="kpi-box">
-        <div class="lbl">Seçili Vardiya (${vardiya}) Giren / Çıkan</div>
-        <div class="val" style="font-size:1.05rem;">+${vardiyaGirenKg.toFixed(1)} / -${vardiyaCikanKg.toFixed(1)} Kg</div>
+        <div class="lbl">${tarihLabel} Kovalara Dolumu Yapılan Yoğurt</div>
+        <div class="val" style="color:#1e293b;">${bugunCikanYogurtKg.toFixed(1)} Kg</div>
       </div>
     `;
 
+    // Her deponun ayrı stok kartı
+    const depoCardsBox = document.getElementById('depoBazliStokCards');
+    if (depoCardsBox) {
+      depoCardsBox.innerHTML = depolar.map(d => {
+        const stok = (depoGirenMap[d.ad] || 0) - (depoCikanMap[d.ad] || 0);
+        const pct = d.cap > 0 ? Math.max(0, Math.min(100, Math.round((stok / d.cap) * 100))) : 0;
+        return `<div class="kpi-box" style="background:#fff;border-left:4px solid ${stok < 0 ? '#dc2626' : '#0f4c81'};">
+          <div class="lbl">🏢 ${d.ad}</div>
+          <div class="val" style="font-size:1.15rem;color:${stok < 0 ? '#dc2626' : '#0f4c81'};">${stok.toFixed(1)} Kg</div>
+          <div style="font-size:0.75rem;color:#64748b;margin-top:2px;">Kapasite: ${d.cap.toLocaleString('tr-TR')} Kg (%${pct})</div>
+        </div>`;
+      }).join('');
+    }
+
+    // Kantar Listesi
+    const vardiyaKantarRows = (gunKantarRows || []).filter(k => k.vardiya === vardiya);
     const sahaByPlaka = {};
     (sutRows || []).forEach(r => { sahaByPlaka[r.plaka] = (sahaByPlaka[r.plaka] || 0) + Number(r.miktar_kg); });
 
@@ -2631,52 +2945,97 @@
           const kRec = vardiyaKantarRows.find(k => k.plaka === p);
           const kantar = kRec ? Number(kRec.kantar_kg) : 0;
           const fark = kRec ? (kantar - saha) : 0;
+          const { depo, cleanNot } = kRec ? extractDepoFromNot(kRec.aciklama_notu, defaultDepoAd) : { depo: '-', cleanNot: '' };
           return `<tr>
+            <td><span class="badge badge-navy">${depo}</span></td>
             <td><strong>${p}</strong></td>
             <td>${saha.toFixed(1)} Kg</td>
             <td>${kRec ? kantar.toFixed(1) + ' Kg' : '-'}</td>
             <td>${kRec ? `<span class="badge ${fark < -5 ? 'badge-red' : 'badge-green'}">${fark.toFixed(1)} Kg</span>` : '-'}</td>
-            <td>${kRec?.aciklama_notu || ''}</td>
+            <td>${cleanNot}</td>
           </tr>`;
         }).join('')
-      : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Bu tarih ve vardiya için henüz kantar kaydı yok.</td></tr>';
+      : '<tr><td colspan="6" style="text-align:center;color:#64748b;">Bu tarih ve vardiya için henüz kantar kaydı yok.</td></tr>';
 
-    document.getElementById('uretimListBody').innerHTML = (gunUretimRows || []).length
-      ? (gunUretimRows || []).map(u => {
-          const topKg = (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
-          const oran = topKg > 0 ? (Number(u.mayalanan_sut_kg) / topKg) : 0;
+    // 1. Adım Tablosu: Bugün Mayalanan Sütler & Ertesi Gün (Tarih + 1) Alınan Mamül Karşılığı
+    const mayalananList = (gunUretimRows || []).filter(u => Number(u.mayalanan_sut_kg || 0) > 0);
+    document.getElementById('mayalamaListBody').innerHTML = mayalananList.length
+      ? mayalananList.map(u => {
+          const { depo } = extractDepoFromNot(u.depocu_kullanici, defaultDepoAd);
+          const maySut = Number(u.mayalanan_sut_kg || 0);
+          const ertesiRec = (sonrakiGunUretimRows || []).find(s => s.vardiya === u.vardiya);
+          const ertesiYogurtKg = ertesiRec
+            ? (ertesiRec.normal_10kg_adet * 10) + (ertesiRec.sert_10kg_adet * 10) + (ertesiRec.kase_2kg_adet * 2) + (ertesiRec.kase_900g_adet * 0.9)
+            : 0;
+          const oran = ertesiYogurtKg > 0 ? (maySut / ertesiYogurtKg) : 0;
+
           return `<tr>
+            <td><strong>${tarihLabel}</strong></td>
             <td><strong>${u.vardiya}</strong></td>
-            <td><strong>${Number(u.mayalanan_sut_kg).toFixed(1)} Kg</strong></td>
+            <td><span class="badge badge-navy">${depo}</span></td>
+            <td><strong style="color:#b45309;">${maySut.toFixed(1)} Kg</strong></td>
+            <td>${sonrakiLabel} (${u.vardiya})</td>
+            <td>${ertesiYogurtKg > 0 ? `<strong>${ertesiYogurtKg.toFixed(1)} Kg</strong>` : '<span style="color:#64748b;">Henüz dolum girilmedi</span>'}</td>
+            <td>${ertesiYogurtKg > 0
+              ? `<span class="badge ${oran > 3.20 ? 'badge-red' : 'badge-green'}">${oran.toFixed(2)} ${oran > 3.20 ? '⚠️ YÜKSEK' : ''}</span>`
+              : '-'}</td>
+          </tr>`;
+        }).join('')
+      : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Seçili tarihte mayalanan süt kaydı yok.</td></tr>';
+
+    // 2. Adım Tablosu: Bugün Kovalara Dolumu Yapılan Yoğurtlar (1 Gün Önceki Mayalamaya Bölünür!)
+    const dolumList = (gunUretimRows || []).filter(u =>
+      ((u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9)) > 0
+    );
+    document.getElementById('uretimListBody').innerHTML = dolumList.length
+      ? dolumList.map(u => {
+          const topKg = (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
+          const oncekiRec = (oncekiGunUretimRows || []).find(o => o.vardiya === u.vardiya);
+          const oncekiMaySut = oncekiRec ? Number(oncekiRec.mayalanan_sut_kg || 0) : 0;
+          const oran = (topKg > 0 && oncekiMaySut > 0) ? (oncekiMaySut / topKg) : 0;
+
+          return `<tr>
+            <td><strong>${tarihLabel}</strong></td>
+            <td><strong>${u.vardiya}</strong></td>
+            <td>${oncekiMaySut > 0
+              ? `<strong>${oncekiMaySut.toFixed(1)} Kg</strong> <small style="color:#64748b;">(${oncekiLabel})</small>`
+              : `<span class="badge badge-red">⚠️ ${oncekiLabel} mayalama yok</span>`}</td>
             <td>${u.normal_10kg_adet}</td>
             <td>${u.sert_10kg_adet}</td>
             <td>${u.kase_2kg_adet}</td>
             <td>${u.kase_900g_adet}</td>
             <td><strong>${topKg.toFixed(1)} Kg</strong></td>
-            <td><span class="badge ${oran > 3.20 ? 'badge-red' : 'badge-green'}">${oran.toFixed(2)} ${oran > 3.20 ? '⚠️ YÜKSEK' : ''}</span></td>
+            <td>${oncekiMaySut > 0
+              ? `<span class="badge ${oran > 3.20 ? 'badge-red' : 'badge-green'}">${oran.toFixed(2)} ${oran > 3.20 ? '⚠️ YÜKSEK' : ''}</span>`
+              : '-'}</td>
           </tr>`;
         }).join('')
-      : '<tr><td colspan="8" style="text-align:center;color:#64748b;">Bu tarih için henüz mayalama / üretim kaydı yok.</td></tr>';
+      : '<tr><td colspan="9" style="text-align:center;color:#64748b;">Bu tarihte kovalara dolum / mamül kaydı yok.</td></tr>';
 
+    // Depo Hareketleri Tablosu
     const hareketler = [];
-    (gunKantarRows || []).forEach(k => {
+    filteredGunKantar.forEach(k => {
       if (Number(k.kantar_kg || 0) > 0) {
+        const { depo, cleanNot } = extractDepoFromNot(k.aciklama_notu, defaultDepoAd);
         hareketler.push({
           tarih: k.tarih || '',
           vardiya: k.vardiya || '',
+          depo,
           yon: 'GİREN',
-          aciklama: `${k.plaka || 'Araç'}${k.aciklama_notu ? ' — ' + k.aciklama_notu : ''}`,
+          aciklama: `${k.plaka || 'Araç'}${cleanNot ? ' — ' + cleanNot : ''}`,
           miktar: Number(k.kantar_kg || 0)
         });
       }
     });
-    (gunUretimRows || []).forEach(u => {
+    filteredGunUretim.forEach(u => {
       if (Number(u.mayalanan_sut_kg || 0) > 0) {
+        const { depo } = extractDepoFromNot(u.depocu_kullanici, defaultDepoAd);
         hareketler.push({
           tarih: u.tarih || '',
           vardiya: u.vardiya || '',
+          depo,
           yon: 'ÇIKAN',
-          aciklama: 'Süzme Yoğurt Mayalama',
+          aciklama: `Süzme Yoğurt Mayalama (Dolumu: ${sonrakiLabel})`,
           miktar: Number(u.mayalanan_sut_kg || 0)
         });
       }
@@ -2688,11 +3047,12 @@
       ? hareketler.map(h => `<tr>
           <td><strong>${h.tarih}</strong></td>
           <td>${h.vardiya}</td>
+          <td><span class="badge badge-navy">${h.depo}</span></td>
           <td>${h.yon === 'GİREN' ? '<span class="badge badge-green">⬇️ GİREN (+Süt)</span>' : '<span class="badge badge-amber">⬆️ ÇIKAN (-Mayalanan)</span>'}</td>
           <td>${h.aciklama}</td>
           <td><strong style="color:${h.yon === 'GİREN' ? '#15803d' : '#b45309'};">${h.yon === 'GİREN' ? '+' : '-'}${h.miktar.toFixed(1)} Kg</strong></td>
         </tr>`).join('')
-      : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Seçili tarihte giren veya çıkan süt hareketi bulunmuyor.</td></tr>';
+      : '<tr><td colspan="6" style="text-align:center;color:#64748b;">Seçili tarihte giren veya çıkan süt hareketi bulunmuyor.</td></tr>';
   }
 
   // ==========================================
@@ -2828,11 +3188,13 @@
 
   async function renderGunlukAnaliz() {
     const tarih = document.getElementById('analizTarih').value;
+    const oncekiTarih = shiftDateStr(tarih, -1);
     const tarife = getEffectiveTarife(tarih);
 
-    const [{ data: sutRows }, { data: uretimRows }] = await Promise.all([
+    const [{ data: sutRows }, { data: uretimRows }, { data: oncekiUretimRows }] = await Promise.all([
       sbClient.from('sut_girisleri').select('*').eq('tarih', tarih),
-      sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih)
+      sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih),
+      sbClient.from('yogurt_uretim').select('*').eq('tarih', oncekiTarih)
     ]);
 
     let topSutKg = 0, topSutTutar = 0;
@@ -2846,12 +3208,13 @@
     });
     const ortSutFiyat = topSutKg > 0 ? (topSutTutar / topSutKg) : 0;
 
-    let mayalananTop = 0, cikanYogurtTop = 0;
+    // Seçili tarihte dolumu yapılan yoğurt, 1 gün önce (oncekiTarih) mayalanan sütten elde edilir
+    const oncekiMayalananTop = (oncekiUretimRows || []).reduce((acc, u) => acc + Number(u.mayalanan_sut_kg || 0), 0);
+    let cikanYogurtTop = 0;
     (uretimRows || []).forEach(u => {
-      mayalananTop += Number(u.mayalanan_sut_kg || 0);
       cikanYogurtTop += (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
     });
-    const suzmeOrani = cikanYogurtTop > 0 ? (mayalananTop / cikanYogurtTop) : 3.20;
+    const suzmeOrani = (cikanYogurtTop > 0 && oncekiMayalananTop > 0) ? (oncekiMayalananTop / cikanYogurtTop) : 3.20;
 
     const sabitGider = tarife
       ? Number(tarife.dogalgaz) + Number(tarife.elektrik) + Number(tarife.mazot) + Number(tarife.iscilik) + Number(tarife.yemek) + Number(tarife.su)
