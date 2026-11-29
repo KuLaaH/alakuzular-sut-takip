@@ -1573,10 +1573,14 @@
   // ==========================================
   // TANK, DEPO, GRUP & PLAKA YARDIMCILARI
   // ==========================================
+  function normalizeKey(str) {
+    return (str || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim();
+  }
+
   function parsePlakaRecord(rawVal) {
     const str = (rawVal || '').trim();
     const [pPart, tPart] = str.split('|');
-    const plaka = (pPart || '').trim().toUpperCase();
+    const plaka = normalizeKey(pPart);
     let tanks = [3000, 2500, 2500];
     if (tPart) {
       const parsed = tPart.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x) && x > 0);
@@ -1585,28 +1589,32 @@
     return { plaka, tanks };
   }
 
+  function findPlakaDbRecord(plakaStr) {
+    const target = normalizeKey(plakaStr);
+    return allTanimlar.find(t => normalizeKey(t.tip) === 'PLAKA' && parsePlakaRecord(t.deger).plaka === target) || null;
+  }
+
   function getTanksForPlaka(plakaStr) {
-    const clean = (plakaStr || '').trim().toUpperCase();
-    const rec = allTanimlar.find(t => t.tip === 'PLAKA' && parsePlakaRecord(t.deger).plaka === clean);
+    const rec = findPlakaDbRecord(plakaStr);
     return rec ? parsePlakaRecord(rec.deger).tanks : [3000, 2500, 2500];
   }
 
   function getDistinctGruplar() {
     const set = new Set(['GENEL']);
-    allTanimlar.filter(t => t.tip === 'GRUP').forEach(t => { if (t.deger?.trim()) set.add(t.deger.trim().toUpperCase()); });
-    allMustahsiller.forEach(m => { if (m.grup?.trim()) set.add(m.grup.trim().toUpperCase()); });
+    allTanimlar.filter(t => normalizeKey(t.tip) === 'GRUP').forEach(t => { if (t.deger?.trim()) set.add(normalizeKey(t.deger)); });
+    allMustahsiller.forEach(m => { if (m.grup?.trim()) set.add(normalizeKey(m.grup)); });
     return [...set].sort((a, b) => a.localeCompare(b, 'tr'));
   }
 
   function parseDepoRecord(rawVal) {
     const str = (rawVal || '').trim();
     const [namePart, capPart] = str.split('|');
-    return { ad: (namePart || '').trim().toUpperCase(), cap: parseFloat(capPart) || 10000 };
+    return { ad: normalizeKey(namePart), cap: parseFloat(capPart) || 15000 };
   }
 
   function getDistinctDepolar() {
     const list = [];
-    allTanimlar.filter(t => t.tip === 'DEPO').forEach(t => {
+    allTanimlar.filter(t => normalizeKey(t.tip) === 'DEPO').forEach(t => {
       const parsed = parseDepoRecord(t.deger);
       if (parsed.ad && !list.some(x => x.ad === parsed.ad)) {
         list.push({ id: t.id, ad: parsed.ad, cap: parsed.cap, raw: t.deger });
@@ -1667,7 +1675,7 @@
           sbClient.from('sistem_tanimlari').select('*').order('deger', { ascending: true }),
           sbClient.from('fiyat_donemleri').select('*').order('baslangic_tarihi', { ascending: false }),
           sbClient.from('sut_girisleri').select('mustahsil_id, miktar_lt, tarih').order('tarih', { ascending: false }).limit(800),
-          sbClient.from('urun_tanimlari').select('*').eq('aktif', true).order('urun_adi', { ascending: true })
+          sbClient.from('urun_tanimlari').select('*').order('urun_adi', { ascending: true })
         ]);
 
         allMustahsiller = mData || [];
@@ -1676,7 +1684,34 @@
         allTanimlar = tanimData || [];
         allFiyatDonemleri = donemData || [];
         allSutHistoryCache = histSutData || [];
-        allUrunler = urunData || [];
+        allUrunler = (urunData || []).filter(u => u.aktif !== false);
+
+        // Eğer sistemde tanımlı temel ürünler (10 Kg Normal, 10 Kg Sert, 2 Kg Kase, 900 Gr Kase) eksikse veritabanına otomatik ekle
+        if (isAdminUser() && allUrunler.length === 0 && !(urunData || []).length) {
+          const defaultProducts = [
+            { urun_adi: '10 Kg Normal Süzme', birim_agirlik_kg: 10, mevcut_stok_adet: 0, aktif: true },
+            { urun_adi: '10 Kg Sert Süzme', birim_agirlik_kg: 10, mevcut_stok_adet: 0, aktif: true },
+            { urun_adi: '2 Kg Kase Süzme', birim_agirlik_kg: 2, mevcut_stok_adet: 0, aktif: true },
+            { urun_adi: '900 Gr Kase Süzme', birim_agirlik_kg: 0.9, mevcut_stok_adet: 0, aktif: true }
+          ];
+          const { data: insertedUrunler } = await sbClient.from('urun_tanimlari').insert(defaultProducts).select();
+          if (insertedUrunler && insertedUrunler.length) {
+            allUrunler = insertedUrunler;
+          }
+        }
+
+        // Eğer sistem_tanimlari içinde hiç DEPO kaydı yoksa MERKEZ ANA DEPO'yu veritabanına kaydet ki düzenlenip silinebilsin
+        if (isAdminUser() && !allTanimlar.some(t => normalizeKey(t.tip) === 'DEPO')) {
+          const { data: insDepo } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'DEPO', deger: 'MERKEZ ANA DEPO|15000' }]).select();
+          if (insDepo && insDepo.length) allTanimlar.push(...insDepo);
+        }
+
+        // Eğer sistem_tanimlari içinde hiç PLAKA kaydı yoksa kullanıcıya atanmış veya varsayılan plakaları veritabanına kaydet
+        if (isAdminUser() && !allTanimlar.some(t => normalizeKey(t.tip) === 'PLAKA')) {
+          const seedPlakalar = getDistinctPlakalar().map(p => ({ tip: 'PLAKA', deger: `${p}|3000,2500,2500` }));
+          const { data: insPlaka } = await sbClient.from('sistem_tanimlari').insert(seedPlakalar).select();
+          if (insPlaka && insPlaka.length) allTanimlar.push(...insPlaka);
+        }
 
         localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify({
           allMustahsiller, allTarifeler, allUsers, allTanimlar, allFiyatDonemleri, allSutHistoryCache, allUrunler
@@ -1809,20 +1844,21 @@
     if (plakaTbody) {
       plakaTbody.innerHTML = plakalar.length
         ? plakalar.map(p => {
-            const dbRec = allTanimlar.find(t => t.tip === 'PLAKA' && parsePlakaRecord(t.deger).plaka === p);
+            const dbRec = findPlakaDbRecord(p);
             const tanks = getTanksForPlaka(p);
             const topCap = tanks.reduce((a, b) => a + b, 0);
             const tankBadges = tanks.map((lt, idx) => `<span class="badge badge-blue">Tank ${idx + 1}: ${lt.toLocaleString('tr-TR')} L</span>`).join(' ');
+            const safePlaka = p.replace(/'/g, '');
             return `<tr>
               <td><strong>🚛 ${p}</strong></td>
               <td><span class="badge badge-navy">${tanks.length} Tank</span></td>
               <td>${tankBadges}</td>
               <td><strong>${topCap.toLocaleString('tr-TR')} L</strong></td>
               <td style="white-space:nowrap;">
-                ${dbRec ? `
-                  <button type="button" class="btn btn-primary btn-sm" onclick="startEditPlakaTanks('${dbRec.id}')">Düzenle</button>
-                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteSistemTanim('${dbRec.id}', 'PLAKA', '${p}')">Sil</button>
-                ` : '<span style="font-size:0.78rem;color:#64748b;">Varsayılan</span>'}
+                <button type="button" class="btn btn-primary btn-sm" onclick="startEditPlakaByName('${safePlaka}', '${dbRec ? dbRec.id : ''}')">Düzenle</button>
+                ${dbRec
+                  ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteSistemTanim('${dbRec.id}', 'PLAKA', '${safePlaka}')">Sil</button>`
+                  : `<button type="button" class="btn btn-outline btn-sm" onclick="persistDefaultPlaka('${safePlaka}')">DB'ye Kaydet</button>`}
               </td>
             </tr>`;
           }).join('')
@@ -1851,16 +1887,19 @@
     const depolar = getDistinctDepolar();
     const depoTbody = document.getElementById('depoManagementTableBody');
     if (depoTbody) {
-      depoTbody.innerHTML = depolar.map(d => `<tr>
-        <td><strong>🏢 ${d.ad}</strong></td>
-        <td><strong>${d.cap.toLocaleString('tr-TR')} L</strong></td>
-        <td style="white-space:nowrap;">
-          ${d.id ? `
-            <button type="button" class="btn btn-primary btn-sm" onclick="startEditMerkezDepo('${d.id}')">Düzenle</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteMerkezDepo('${d.id}', '${d.ad.replace(/'/g, '')}')">Sil</button>
-          ` : '<span style="font-size:0.78rem;color:#64748b;">Varsayılan</span>'}
-        </td>
-      </tr>`).join('');
+      depoTbody.innerHTML = depolar.map(d => {
+        const safeAd = d.ad.replace(/'/g, '');
+        return `<tr>
+          <td><strong>🏢 ${d.ad}</strong></td>
+          <td><strong>${d.cap.toLocaleString('tr-TR')} L</strong></td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="startEditMerkezDepoByData('${d.id || ''}', '${safeAd}', ${d.cap})">Düzenle</button>
+            ${d.id
+              ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteMerkezDepo('${d.id}', '${safeAd}')">Sil</button>`
+              : `<button type="button" class="btn btn-outline btn-sm" onclick="persistDefaultDepo('${safeAd}', ${d.cap})">DB'ye Kaydet</button>`}
+          </td>
+        </tr>`;
+      }).join('');
     }
 
     const depoFilterSel = document.getElementById('depoFilterSelect');
@@ -1879,17 +1918,22 @@
     });
   }
 
-  function startEditMerkezDepo(id) {
+  async function persistDefaultDepo(ad, cap) {
     if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
-    const rec = allTanimlar.find(t => String(t.id) === String(id) && t.tip === 'DEPO');
-    if (!rec) return;
-    const { ad, cap } = parseDepoRecord(rec.deger);
-    document.getElementById('editDepoId').value = rec.id;
-    document.getElementById('newDepoInput').value = ad;
-    document.getElementById('newDepoCapInput').value = cap;
-    document.getElementById('depoFormTitle').textContent = '✏️ Merkez Depo & Kapasite Güncelle';
+    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'DEPO', deger: `${normalizeKey(ad)}|${cap || 15000}` }]);
+    if (error) return showToast('Depo kayıt hatası: ' + error.message, true);
+    showToast(`"${ad}" veritabanına kaydedildi.`);
+    await refreshMasterData();
+  }
+
+  function startEditMerkezDepoByData(id, ad, cap) {
+    if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
+    document.getElementById('editDepoId').value = id || '';
+    document.getElementById('newDepoInput').value = ad || '';
+    document.getElementById('newDepoCapInput').value = cap || 15000;
+    document.getElementById('depoFormTitle').textContent = id ? '✏️ Merkez Depo & Kapasite Güncelle' : '✏️ Varsayılan Depoyu Özelleştir & Kaydet';
     const btn = document.getElementById('btnSaveDepo');
-    btn.textContent = '💾 Depo Bilgisini Güncelle';
+    btn.textContent = '💾 Depo Bilgisini Kaydet / Güncelle';
     btn.className = 'btn btn-success';
     document.getElementById('btnCancelDepoEdit').classList.remove('hidden');
     document.getElementById('newDepoInput').focus();
@@ -1973,18 +2017,26 @@
     grid.innerHTML = html;
   }
 
-  function startEditPlakaTanks(id) {
+  async function persistDefaultPlaka(plakaStr) {
     if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
-    const rec = allTanimlar.find(t => String(t.id) === String(id) && t.tip === 'PLAKA');
-    if (!rec) return;
-    const { plaka, tanks } = parsePlakaRecord(rec.deger);
-    document.getElementById('editPlakaId').value = rec.id;
-    document.getElementById('newPlakaInput').value = plaka;
-    document.getElementById('newPlakaTankCount').value = tanks.length;
-    renderTankCapacityInputs(tanks);
-    document.getElementById('plakaFormTitle').textContent = '✏️ Araç Plakası & Tank Kapasitelerini Düzenle';
+    const tanks = getTanksForPlaka(plakaStr);
+    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'PLAKA', deger: `${normalizeKey(plakaStr)}|${tanks.join(',')}` }]);
+    if (error) return showToast('Araç kayıt hatası: ' + error.message, true);
+    showToast(`"${plakaStr}" veritabanına kaydedildi.`);
+    await refreshMasterData();
+  }
+
+  function startEditPlakaByName(plakaStr, id = '') {
+    if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
+    const rec = id ? allTanimlar.find(t => String(t.id) === String(id)) : findPlakaDbRecord(plakaStr);
+    const parsed = rec ? parsePlakaRecord(rec.deger) : { plaka: normalizeKey(plakaStr), tanks: getTanksForPlaka(plakaStr) };
+    document.getElementById('editPlakaId').value = rec ? rec.id : '';
+    document.getElementById('newPlakaInput').value = parsed.plaka;
+    document.getElementById('newPlakaTankCount').value = parsed.tanks.length;
+    renderTankCapacityInputs(parsed.tanks);
+    document.getElementById('plakaFormTitle').textContent = rec ? '✏️ Araç Plakası & Tank Kapasitelerini Düzenle' : '✏️ Aracı Veritabanına Kaydet & Tankları Düzenle';
     const btn = document.getElementById('btnSavePlaka');
-    btn.textContent = '💾 Aracı & Tankları Güncelle';
+    btn.textContent = '💾 Aracı & Tankları Kaydet / Güncelle';
     btn.className = 'btn btn-success';
     document.getElementById('btnCancelPlakaEdit').classList.remove('hidden');
     document.getElementById('newPlakaInput').focus();
@@ -3247,6 +3299,8 @@
   // ==========================================
   async function loadUsersList() {
     syncAdminOnlySections();
+    renderTanimlarUI();
+    renderDinamikUrunTable();
     const { data, error } = await sbClient.from('kullanicilar').select('*').order('created_at', { ascending: true });
     if (error) return showToast('Kullanıcı listesi hatası: ' + error.message, true);
     allUsers = data || [];
