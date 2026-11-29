@@ -324,6 +324,31 @@
     input:disabled, select:disabled { background: #f1f5f9; color: #334155; font-weight: 700; cursor: not-allowed; }
     .input-xl { font-size: 1.35rem; font-weight: 700; padding: 14px; text-align: center; }
 
+    .date-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .date-nav-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+      line-height: 1;
+    }
+    .date-nav-btn:hover:not(:disabled) {
+      background: #e2e8f0;
+      border-color: var(--primary);
+    }
+    .date-nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     .vardiya-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -699,7 +724,11 @@
       <div class="grid-3" style="gap:10px;align-items:center;">
         <div>
           <label>Tarih</label>
-          <input type="date" id="sutTarih" onchange="loadSutGirisleri()" />
+          <div class="date-nav-group" style="width:100%;">
+            <button type="button" class="date-nav-btn" id="sutTarihPrevBtn" onclick="shiftDateInput('sutTarih', -1, loadSutGirisleri)" title="Önceki Gün">◀</button>
+            <input type="date" id="sutTarih" onchange="loadSutGirisleri()" style="flex:1;" />
+            <button type="button" class="date-nav-btn" id="sutTarihNextBtn" onclick="shiftDateInput('sutTarih', 1, loadSutGirisleri)" title="Sonraki Gün">▶</button>
+          </div>
         </div>
         <div>
           <label>Aktif Vardiya (Saat Kuralı)</label>
@@ -756,7 +785,11 @@
       <div class="card-header-flex">
         <h3>🏭 Merkez Depo Süt Stok & Hareket Özeti</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <input type="date" id="depoTarih" onchange="loadDepoData()" style="width:auto;" />
+          <div class="date-nav-group">
+            <button type="button" class="date-nav-btn" id="depoTarihPrevBtn" onclick="shiftDateInput('depoTarih', -1, loadDepoData)" title="Önceki Gün">◀</button>
+            <input type="date" id="depoTarih" onchange="loadDepoData()" style="width:auto;" />
+            <button type="button" class="date-nav-btn" id="depoTarihNextBtn" onclick="shiftDateInput('depoTarih', 1, loadDepoData)" title="Sonraki Gün">▶</button>
+          </div>
           <select id="depoVardiya" onchange="loadDepoData()" style="width:auto;">
             <option value="SABAH">SABAH</option>
             <option value="AKSAM">AKŞAM</option>
@@ -997,7 +1030,11 @@
       <div class="grid-3" style="margin-bottom:12px;align-items:end;">
         <div>
           <label>Analiz Edilecek Tarih</label>
-          <input type="date" id="analizTarih" onchange="renderGunlukAnaliz()" />
+          <div class="date-nav-group" style="width:100%;">
+            <button type="button" class="date-nav-btn" onclick="shiftDateInput('analizTarih', -1, renderGunlukAnaliz)" title="Önceki Gün">◀</button>
+            <input type="date" id="analizTarih" onchange="renderGunlukAnaliz()" style="flex:1;" />
+            <button type="button" class="date-nav-btn" onclick="shiftDateInput('analizTarih', 1, renderGunlukAnaliz)" title="Sonraki Gün">▶</button>
+          </div>
         </div>
         <div id="aktifTarifeBilgi" style="grid-column:span 2;font-size:0.86rem;color:#334155;"></div>
       </div>
@@ -1410,6 +1447,16 @@
 
   const todayStr = () => new Date().toISOString().split('T')[0];
 
+  function shiftDateInput(inputId, deltaDays, callbackFn) {
+    const el = document.getElementById(inputId);
+    if (!el || el.hasAttribute('readonly')) return;
+    const baseStr = el.value || todayStr();
+    const d = new Date(baseStr + 'T12:00:00');
+    d.setDate(d.getDate() + deltaDays);
+    el.value = d.toISOString().split('T')[0];
+    if (typeof callbackFn === 'function') callbackFn();
+  }
+
   function nowTimeStr() {
     const d = new Date();
     return d.toTimeString().slice(0, 5); // HH:MM
@@ -1645,9 +1692,17 @@
     if (!canSeeHistory) {
       document.getElementById('sutTarih').setAttribute('readonly', true);
       document.getElementById('depoTarih').setAttribute('readonly', true);
+      ['sutTarihPrevBtn', 'sutTarihNextBtn', 'depoTarihPrevBtn', 'depoTarihNextBtn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = true;
+      });
     } else {
       document.getElementById('sutTarih').removeAttribute('readonly');
       document.getElementById('depoTarih').removeAttribute('readonly');
+      ['sutTarihPrevBtn', 'sutTarihNextBtn', 'depoTarihPrevBtn', 'depoTarihNextBtn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = false;
+      });
     }
 
     if (!canSeePriceAndProfit) {
@@ -2518,42 +2573,47 @@
   async function loadDepoData() {
     const tarih = document.getElementById('depoTarih').value;
     const vardiya = document.getElementById('depoVardiya').value;
+    const tarihLabel = tarih ? tarih.split('-').reverse().join('.') : '-';
 
     const [
       { data: sutRows },
-      { data: vardiyaKantarRows },
-      { data: vardiyaUretimRows },
-      { data: allKantarRows },
-      { data: allUretimRows }
+      { data: gunKantarRows },
+      { data: gunUretimRows },
+      { data: kantarUptoDateRows },
+      { data: uretimUptoDateRows }
     ] = await Promise.all([
       sbClient.from('sut_girisleri').select('*').eq('tarih', tarih).eq('vardiya', vardiya),
-      sbClient.from('merkez_kantar').select('*').eq('tarih', tarih).eq('vardiya', vardiya),
+      sbClient.from('merkez_kantar').select('*').eq('tarih', tarih).order('vardiya', { ascending: true }),
       sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih).order('vardiya', { ascending: true }),
-      sbClient.from('merkez_kantar').select('*').order('tarih', { ascending: false }).limit(200),
-      sbClient.from('yogurt_uretim').select('*').order('tarih', { ascending: false }).limit(200)
+      sbClient.from('merkez_kantar').select('kantar_kg').lte('tarih', tarih),
+      sbClient.from('yogurt_uretim').select('mayalanan_sut_kg').lte('tarih', tarih)
     ]);
 
-    const toplamGirenKg = (allKantarRows || []).reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
-    const toplamCikanKg = (allUretimRows || []).reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
-    const mevcutDepoStokKg = toplamGirenKg - toplamCikanKg;
+    const gunAlinanSutKg = (gunKantarRows || []).reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
+    const gunMayalananSutKg = (gunUretimRows || []).reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
 
-    const vardiyaGirenKg = (vardiyaKantarRows || []).reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
-    const vardiyaCikanKg = (vardiyaUretimRows || [])
+    const oTariheKadarGirenKg = (kantarUptoDateRows || []).reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
+    const oTariheKadarCikanKg = (uretimUptoDateRows || []).reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
+    const oTarihtekiDepoStokKg = oTariheKadarGirenKg - oTariheKadarCikanKg;
+
+    const vardiyaKantarRows = (gunKantarRows || []).filter(k => k.vardiya === vardiya);
+    const vardiyaGirenKg = vardiyaKantarRows.reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
+    const vardiyaCikanKg = (gunUretimRows || [])
       .filter(u => u.vardiya === vardiya)
       .reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
 
     document.getElementById('depoStokKpiGrid').innerHTML = `
       <div class="kpi-box">
-        <div class="lbl">Depoda Biriken Toplam Süt (Giren)</div>
-        <div class="val" style="color:#0f4c81;">${toplamGirenKg.toFixed(1)} Kg</div>
+        <div class="lbl">${tarihLabel} Alınan Süt (Gün İçi Giren)</div>
+        <div class="val" style="color:#0f4c81;">${gunAlinanSutKg.toFixed(1)} Kg</div>
       </div>
       <div class="kpi-box">
-        <div class="lbl">Mayalanan / Depodan Çıkan Süt</div>
-        <div class="val" style="color:#d97706;">${toplamCikanKg.toFixed(1)} Kg</div>
+        <div class="lbl">${tarihLabel} Mayalanan Süt (Gün İçi Çıkan)</div>
+        <div class="val" style="color:#d97706;">${gunMayalananSutKg.toFixed(1)} Kg</div>
       </div>
-      <div class="kpi-box" style="border:2px solid ${mevcutDepoStokKg < 0 ? '#dc2626' : '#059669'};">
-        <div class="lbl">Depodaki Güncel Kalan Süt</div>
-        <div class="val" style="color:${mevcutDepoStokKg < 0 ? '#dc2626' : '#059669'};">${mevcutDepoStokKg.toFixed(1)} Kg</div>
+      <div class="kpi-box" style="border:2px solid ${oTarihtekiDepoStokKg < 0 ? '#dc2626' : '#059669'};">
+        <div class="lbl">${tarihLabel} Depoda Kalan Süt Miktarı</div>
+        <div class="val" style="color:${oTarihtekiDepoStokKg < 0 ? '#dc2626' : '#059669'};">${oTarihtekiDepoStokKg.toFixed(1)} Kg</div>
       </div>
       <div class="kpi-box">
         <div class="lbl">Seçili Vardiya (${vardiya}) Giren / Çıkan</div>
@@ -2564,11 +2624,11 @@
     const sahaByPlaka = {};
     (sutRows || []).forEach(r => { sahaByPlaka[r.plaka] = (sahaByPlaka[r.plaka] || 0) + Number(r.miktar_kg); });
 
-    const allPlakalar = [...new Set([...Object.keys(sahaByPlaka), ...(vardiyaKantarRows || []).map(k => k.plaka)])];
+    const allPlakalar = [...new Set([...Object.keys(sahaByPlaka), ...vardiyaKantarRows.map(k => k.plaka)])];
     document.getElementById('kantarListBody').innerHTML = allPlakalar.length
       ? allPlakalar.map(p => {
           const saha = sahaByPlaka[p] || 0;
-          const kRec = (vardiyaKantarRows || []).find(k => k.plaka === p);
+          const kRec = vardiyaKantarRows.find(k => k.plaka === p);
           const kantar = kRec ? Number(kRec.kantar_kg) : 0;
           const fark = kRec ? (kantar - saha) : 0;
           return `<tr>
@@ -2581,8 +2641,8 @@
         }).join('')
       : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Bu tarih ve vardiya için henüz kantar kaydı yok.</td></tr>';
 
-    document.getElementById('uretimListBody').innerHTML = (vardiyaUretimRows || []).length
-      ? (vardiyaUretimRows || []).map(u => {
+    document.getElementById('uretimListBody').innerHTML = (gunUretimRows || []).length
+      ? (gunUretimRows || []).map(u => {
           const topKg = (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
           const oran = topKg > 0 ? (Number(u.mayalanan_sut_kg) / topKg) : 0;
           return `<tr>
@@ -2599,7 +2659,7 @@
       : '<tr><td colspan="8" style="text-align:center;color:#64748b;">Bu tarih için henüz mayalama / üretim kaydı yok.</td></tr>';
 
     const hareketler = [];
-    (allKantarRows || []).forEach(k => {
+    (gunKantarRows || []).forEach(k => {
       if (Number(k.kantar_kg || 0) > 0) {
         hareketler.push({
           tarih: k.tarih || '',
@@ -2610,7 +2670,7 @@
         });
       }
     });
-    (allUretimRows || []).forEach(u => {
+    (gunUretimRows || []).forEach(u => {
       if (Number(u.mayalanan_sut_kg || 0) > 0) {
         hareketler.push({
           tarih: u.tarih || '',
@@ -2622,7 +2682,7 @@
       }
     });
 
-    hareketler.sort((a, b) => (b.tarih || '').localeCompare(a.tarih || '') || (b.vardiya || '').localeCompare(a.vardiya || ''));
+    hareketler.sort((a, b) => (a.vardiya || '').localeCompare(b.vardiya || ''));
 
     document.getElementById('depoHareketBody').innerHTML = hareketler.length
       ? hareketler.map(h => `<tr>
@@ -2632,7 +2692,7 @@
           <td>${h.aciklama}</td>
           <td><strong style="color:${h.yon === 'GİREN' ? '#15803d' : '#b45309'};">${h.yon === 'GİREN' ? '+' : '-'}${h.miktar.toFixed(1)} Kg</strong></td>
         </tr>`).join('')
-      : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Henüz giren veya çıkan süt hareketi bulunmuyor.</td></tr>';
+      : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Seçili tarihte giren veya çıkan süt hareketi bulunmuyor.</td></tr>';
   }
 
   // ==========================================
