@@ -1665,8 +1665,7 @@
           { data: uData },
           { data: tanimData },
           { data: donemData },
-          { data: histSutData },
-          { data: urunData }
+          { data: histSutData }
         ] = await Promise.all([
           sbClient.from('mustahsiller').select('*').order('cari_kodu', { ascending: true }),
           sbClient.from('maliyet_tarifeleri').select('*').order('gecerlilik_tarihi', { ascending: false }),
