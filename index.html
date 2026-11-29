@@ -699,24 +699,7 @@
     <div class="card" style="border-left:5px solid #059669;">
       <h3>🥣 2. Adım: Kovalara Dolum & Mamül Alımı (Kg & Adet Stok)</h3>
       <div id="dolumKaynakBilgiBox" class="info-banner" style="margin-bottom:12px;"></div>
-      <div class="grid-4" style="margin-bottom:12px;">
-        <div>
-          <label>10 Kg Normal Süzme (Adet)</label>
-          <input type="number" id="adetNormal" oninput="calcRandimanPreview()" value="0" />
-        </div>
-        <div>
-          <label>10 Kg Sert Süzme (Adet)</label>
-          <input type="number" id="adetSert" oninput="calcRandimanPreview()" value="0" />
-        </div>
-        <div>
-          <label>2 Kg Kase Süzme (Adet)</label>
-          <input type="number" id="adet2Kg" oninput="calcRandimanPreview()" value="0" />
-        </div>
-        <div>
-          <label>900 Gr Kase Süzme (Adet)</label>
-          <input type="number" id="adet900Gr" oninput="calcRandimanPreview()" value="0" />
-        </div>
-      </div>
+      <div id="dinamikDolumInputsGrid" class="grid-4" style="margin-bottom:12px;"></div>
       <div style="margin-bottom:12px;">
         <button class="btn btn-success btn-lg" onclick="saveKovaDolum()">Kova Dolum / Mamül Kaydını Kaydet</button>
       </div>
@@ -896,39 +879,18 @@
     </div>
   </div>
 
-  <!-- 4. MÜSTAHSİL, FİYAT DÖNEMLERİ, ARAÇ/TANKLAR & TOPLU RAPOR -->
+  <!-- 4. MÜSTAHSİL, FİYAT DÖNEMLERİ & TOPLU RAPOR -->
   <div id="tab-yonetim" class="tab-panel hidden">
-    <div class="grid-2">
-      <div class="card">
-        <h3>Müstahsil Grupları (Ekle / Düzenle / Sil)</h3>
-        <div style="display:flex;gap:8px;align-items:end;">
-          <div style="flex:1;">
-            <label>Yeni Grup Adı</label>
-            <input type="text" id="newGrupInput" placeholder="Örn: LADİK SOĞUK" onkeydown="if(event.key==='Enter') addSistemTanim('GRUP')" />
-          </div>
-          <button type="button" class="btn btn-success" onclick="addSistemTanim('GRUP')">+ Grup Ekle</button>
+    <div class="card">
+      <h3>Müstahsil Grupları (Ekle / Düzenle / Sil)</h3>
+      <div style="display:flex;gap:8px;align-items:end;">
+        <div style="flex:1;">
+          <label>Yeni Grup Adı</label>
+          <input type="text" id="newGrupInput" placeholder="Örn: LADİK SOĞUK" onkeydown="if(event.key==='Enter') addSistemTanim('GRUP')" />
         </div>
-        <div id="grupChipList" class="chip-list"></div>
+        <button type="button" class="btn btn-success" onclick="addSistemTanim('GRUP')">+ Grup Ekle</button>
       </div>
-
-      <div class="card">
-        <h3>Araç Plakaları & Dinamik Tank Kapasiteleri (Litre)</h3>
-        <div class="grid-3" style="align-items:end;gap:8px;">
-          <div>
-            <label>Araç Plakası</label>
-            <input type="text" id="newPlakaInput" placeholder="Örn: 42 ALK 03" />
-          </div>
-          <div>
-            <label>Tank Kapasiteleri (L)</label>
-            <input type="text" id="newPlakaTankInput" placeholder="Örn: 3000, 2500, 2500" value="3000, 2500, 2500" />
-          </div>
-          <div>
-            <button type="button" class="btn btn-primary" style="width:100%;" onclick="addPlakaWithTanks()">+ Plaka Ekle</button>
-          </div>
-        </div>
-        <div style="font-size:0.78rem;color:#64748b;margin-top:4px;">Tank kapasitelerini virgülle ayırarak yazın (1'den 10'a kadar dinamik tank).</div>
-        <div id="plakaChipList" class="chip-list"></div>
-      </div>
+      <div id="grupChipList" class="chip-list"></div>
     </div>
 
     <div class="card">
@@ -1024,12 +986,13 @@
     </div>
   </div>
 
-  <!-- 5. DİNAMİK KULLANICI, BÖLÜM YETKİ & YÖNETİCİ SİSTEM AYARLARI -->
+  <!-- 5. DİNAMİK KULLANICI, YETKİ & MERKEZİ SİSTEM AYARLARI -->
   <div id="tab-kullanicilar" class="tab-panel hidden">
-    <div class="card">
+    <!-- 1. KULLANICI OLUŞTURMA & YETKİ YÖNETİMİ -->
+    <div class="card" style="border-left:5px solid #0f4c81;">
       <div class="card-header-flex">
-        <h3>Kayıtlı Kullanıcılar & Açık Modül Yetkileri</h3>
-        <button type="button" class="btn btn-success" onclick="openUserModal()">+ Yeni Kullanıcı Ekle</button>
+        <h3>1️⃣ Kullanıcı Oluşturma & Yetki Yönetimi</h3>
+        <button type="button" class="btn btn-success" onclick="openUserModal()">+ Yeni Kullanıcı Oluştur</button>
       </div>
       <div style="overflow-x:auto;">
         <table>
@@ -1049,44 +1012,102 @@
       </div>
     </div>
 
-    <div id="adminOnlySystemSettingsPanel" class="card hidden" style="border:2px solid #0f4c81;">
-      <div class="card-header-flex">
-        <h3>⚙️ Yönetici Sistem Ayarları (Yeni Ürün & Merkez Depo Tanımları)</h3>
-        <span class="badge badge-amber">Sadece Yönetici</span>
+    <div id="adminOnlySystemSettingsPanel" class="hidden">
+      <!-- 2. ARAÇ OLUŞTURMA (PLAKA, TANK SAYISI VE HER TANKIN LİTRESİ) -->
+      <div class="card" style="border-left:5px solid #0284c7;">
+        <div class="card-header-flex">
+          <h3 id="plakaFormTitle">2️⃣ Araç Oluşturma & Tank Kapasiteleri (Plaka / Tank Sayısı / Litre)</h3>
+          <button type="button" id="btnCancelPlakaEdit" class="btn btn-outline btn-sm hidden" onclick="cancelPlakaEdit()">Düzenlemeyi İptal Et</button>
+        </div>
+        <input type="hidden" id="editPlakaId" />
+        <div class="grid-3" style="align-items:end;gap:10px;margin-bottom:10px;">
+          <div>
+            <label>Araç Plakası *</label>
+            <input type="text" id="newPlakaInput" placeholder="Örn: 42 ALK 03" />
+          </div>
+          <div>
+            <label>Tank Sayısı (Adet) *</label>
+            <input type="number" id="newPlakaTankCount" min="1" max="12" value="3" oninput="renderTankCapacityInputs()" />
+          </div>
+          <div>
+            <button type="button" id="btnSavePlaka" class="btn btn-primary" style="width:100%;" onclick="saveOrUpdatePlakaWithTanks()">+ Aracı & Tankları Kaydet</button>
+          </div>
+        </div>
+        <div id="dynamicTankInputsGrid" class="grid-4" style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin-bottom:12px;"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Araç Plakası</th>
+                <th>Tank Sayısı</th>
+                <th>Tank Bazlı Kapasiteler (Litre)</th>
+                <th>Toplam Araç Kapasitesi</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="plakaManagementTableBody"></tbody>
+          </table>
+        </div>
       </div>
+
       <div class="grid-2">
-        <div class="card" style="margin-bottom:0;background:#f8fafc;">
-          <div class="card-header-flex" style="margin-bottom:8px;padding-bottom:6px;">
-            <h3 id="urunFormTitle" style="border:none;margin:0;padding:0;">📦 Yeni Ürün Tanımla</h3>
+        <!-- 3. SÜTTEN ELDE EDİLEN ÜRÜNLER -->
+        <div class="card" style="margin-bottom:0;border-left:5px solid #059669;">
+          <div class="card-header-flex">
+            <h3 id="urunFormTitle">3️⃣ Sütten Elde Edilen Ürünler</h3>
             <button type="button" id="btnCancelUrunEdit" class="btn btn-outline btn-sm hidden" onclick="cancelUrunEdit()">İptal</button>
           </div>
           <input type="hidden" id="editUrunId" />
-          <div class="grid-2" style="align-items:end;gap:8px;">
+          <div class="grid-2" style="align-items:end;gap:8px;margin-bottom:10px;">
             <div><label>Ürün Adı *</label><input type="text" id="newUrunAd" placeholder="Örn: 5 Kg Kova Süzme" /></div>
             <div><label>Birim Ağırlık (Kg) *</label><input type="number" step="0.01" id="newUrunKg" placeholder="Örn: 5" /></div>
           </div>
-          <div style="margin-top:10px;">
-            <button type="button" id="btnSaveUrun" class="btn btn-primary" style="width:100%;" onclick="saveOrUpdateDinamikUrun()">+ Ürün Ekle</button>
+          <button type="button" id="btnSaveUrun" class="btn btn-success" style="width:100%;margin-bottom:12px;" onclick="saveOrUpdateDinamikUrun()">+ Ürün Ekle</button>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ürün Adı</th>
+                  <th>Birim Ağırlık (Kg)</th>
+                  <th>Mevcut Stok</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="urunManagementTableBody"></tbody>
+            </table>
           </div>
-          <div id="urunYonetimListWrap" style="margin-top:12px;"></div>
         </div>
 
-        <div class="card" style="margin-bottom:0;background:#f8fafc;">
-          <h3>🏢 Merkez Depo Tanımları (Ekle / Düzenle / Sil)</h3>
-          <div class="grid-3" style="align-items:end;gap:8px;">
+        <!-- 4. MERKEZ DEPO AÇMA, DÜZENLEME, SİLME & KAPASİTE BELİRLEME -->
+        <div class="card" style="margin-bottom:0;border-left:5px solid #d97706;">
+          <div class="card-header-flex">
+            <h3 id="depoFormTitle">4️⃣ Merkez Depo Tanımları & Kapasite (Litre)</h3>
+            <button type="button" id="btnCancelDepoEdit" class="btn btn-outline btn-sm hidden" onclick="cancelDepoEdit()">İptal</button>
+          </div>
+          <input type="hidden" id="editDepoId" />
+          <div class="grid-2" style="align-items:end;gap:8px;margin-bottom:10px;">
             <div>
               <label>Depo Adı *</label>
-              <input type="text" id="newDepoInput" placeholder="Örn: MERKEZ SOĞUK DEPO 2" onkeydown="if(event.key==='Enter') addMerkezDepo()" />
+              <input type="text" id="newDepoInput" placeholder="Örn: MERKEZ SOĞUK DEPO 2" onkeydown="if(event.key==='Enter') saveOrUpdateMerkezDepo()" />
             </div>
             <div>
-              <label>Depo Kapasitesi (Litre)</label>
-              <input type="number" id="newDepoCapInput" placeholder="Örn: 10000" value="10000" />
-            </div>
-            <div>
-              <button type="button" class="btn btn-primary" style="width:100%;" onclick="addMerkezDepo()">+ Merkez Depo Ekle</button>
+              <label>Depo Kapasitesi (Litre) *</label>
+              <input type="number" id="newDepoCapInput" placeholder="Örn: 15000" value="15000" />
             </div>
           </div>
-          <div id="depoChipList" class="chip-list"></div>
+          <button type="button" id="btnSaveDepo" class="btn btn-warning" style="width:100%;margin-bottom:12px;" onclick="saveOrUpdateMerkezDepo()">+ Merkez Depo Ekle</button>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Merkez Depo Adı</th>
+                  <th>Kapasite (Litre)</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="depoManagementTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -1784,15 +1805,31 @@
       }).join('');
     }
 
-    const plakaBox = document.getElementById('plakaChipList');
-    if (plakaBox) {
-      plakaBox.innerHTML = plakalar.map(p => {
-        const dbRec = allTanimlar.find(t => t.tip === 'PLAKA' && parsePlakaRecord(t.deger).plaka === p);
-        const tanks = getTanksForPlaka(p);
-        return `<div class="chip-item"><span>🚛 ${p} <small style="color:#0f4c81;">(${tanks.length} Tank: ${tanks.join('/')}L)</small></span>${dbRec ? `
-          <button type="button" class="chip-btn" onclick="editPlakaTanks('${dbRec.id}', '${dbRec.deger}')">✏️</button>
-          <button type="button" class="chip-btn" onclick="deleteSistemTanim('${dbRec.id}', 'PLAKA', '${p}')">🗑️</button>` : ''}</div>`;
-      }).join('');
+    const plakaTbody = document.getElementById('plakaManagementTableBody');
+    if (plakaTbody) {
+      plakaTbody.innerHTML = plakalar.length
+        ? plakalar.map(p => {
+            const dbRec = allTanimlar.find(t => t.tip === 'PLAKA' && parsePlakaRecord(t.deger).plaka === p);
+            const tanks = getTanksForPlaka(p);
+            const topCap = tanks.reduce((a, b) => a + b, 0);
+            const tankBadges = tanks.map((lt, idx) => `<span class="badge badge-blue">Tank ${idx + 1}: ${lt.toLocaleString('tr-TR')} L</span>`).join(' ');
+            return `<tr>
+              <td><strong>🚛 ${p}</strong></td>
+              <td><span class="badge badge-navy">${tanks.length} Tank</span></td>
+              <td>${tankBadges}</td>
+              <td><strong>${topCap.toLocaleString('tr-TR')} L</strong></td>
+              <td style="white-space:nowrap;">
+                ${dbRec ? `
+                  <button type="button" class="btn btn-primary btn-sm" onclick="startEditPlakaTanks('${dbRec.id}')">Düzenle</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteSistemTanim('${dbRec.id}', 'PLAKA', '${p}')">Sil</button>
+                ` : '<span style="font-size:0.78rem;color:#64748b;">Varsayılan</span>'}
+              </td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Henüz tanımlı araç bulunmuyor.</td></tr>';
+    }
+    if (document.getElementById('dynamicTankInputsGrid') && !document.getElementById('dynamicTankInputsGrid').innerHTML.trim()) {
+      renderTankCapacityInputs();
     }
 
     const mGrup = document.getElementById('mGrup');
@@ -1812,13 +1849,18 @@
     }
 
     const depolar = getDistinctDepolar();
-    const depoChipBox = document.getElementById('depoChipList');
-    if (depoChipBox) {
-      depoChipBox.innerHTML = depolar.map(d => `<div class="chip-item">
-        <span>🏭 ${d.ad} <small style="color:#0f4c81;">(Kapasite: ${d.cap.toLocaleString('tr-TR')} L)</small></span>
-        ${d.id ? `<button type="button" class="chip-btn" onclick="editMerkezDepo('${d.id}', '${d.raw.replace(/'/g, '')}')">✏️</button>
-        <button type="button" class="chip-btn" onclick="deleteMerkezDepo('${d.id}', '${d.ad.replace(/'/g, '')}')">🗑️</button>` : '<small style="color:#64748b;">(Varsayılan)</small>'}
-      </div>`).join('');
+    const depoTbody = document.getElementById('depoManagementTableBody');
+    if (depoTbody) {
+      depoTbody.innerHTML = depolar.map(d => `<tr>
+        <td><strong>🏢 ${d.ad}</strong></td>
+        <td><strong>${d.cap.toLocaleString('tr-TR')} L</strong></td>
+        <td style="white-space:nowrap;">
+          ${d.id ? `
+            <button type="button" class="btn btn-primary btn-sm" onclick="startEditMerkezDepo('${d.id}')">Düzenle</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteMerkezDepo('${d.id}', '${d.ad.replace(/'/g, '')}')">Sil</button>
+          ` : '<span style="font-size:0.78rem;color:#64748b;">Varsayılan</span>'}
+        </td>
+      </tr>`).join('');
     }
 
     const depoFilterSel = document.getElementById('depoFilterSelect');
@@ -1837,29 +1879,52 @@
     });
   }
 
-  async function addMerkezDepo() {
+  function startEditMerkezDepo(id) {
     if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
-    const ad = (document.getElementById('newDepoInput').value || '').trim().toUpperCase();
-    const cap = parseFloat(document.getElementById('newDepoCapInput').value) || 10000;
-    if (!ad) return showToast('Lütfen depo adı girin.', true);
-    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'DEPO', deger: `${ad}|${cap}` }]);
-    if (error) return showToast('Depo ekleme hatası: ' + error.message, true);
-    document.getElementById('newDepoInput').value = '';
-    showToast(`"${ad}" merkez deposu eklendi.`);
-    await refreshMasterData();
-    loadDepoData();
+    const rec = allTanimlar.find(t => String(t.id) === String(id) && t.tip === 'DEPO');
+    if (!rec) return;
+    const { ad, cap } = parseDepoRecord(rec.deger);
+    document.getElementById('editDepoId').value = rec.id;
+    document.getElementById('newDepoInput').value = ad;
+    document.getElementById('newDepoCapInput').value = cap;
+    document.getElementById('depoFormTitle').textContent = '✏️ Merkez Depo & Kapasite Güncelle';
+    const btn = document.getElementById('btnSaveDepo');
+    btn.textContent = '💾 Depo Bilgisini Güncelle';
+    btn.className = 'btn btn-success';
+    document.getElementById('btnCancelDepoEdit').classList.remove('hidden');
+    document.getElementById('newDepoInput').focus();
   }
 
-  async function editMerkezDepo(id, rawVal) {
+  function cancelDepoEdit() {
+    document.getElementById('editDepoId').value = '';
+    document.getElementById('newDepoInput').value = '';
+    document.getElementById('newDepoCapInput').value = '15000';
+    document.getElementById('depoFormTitle').textContent = '4️⃣ Merkez Depo Tanımları & Kapasite (Litre)';
+    const btn = document.getElementById('btnSaveDepo');
+    btn.textContent = '+ Merkez Depo Ekle';
+    btn.className = 'btn btn-warning';
+    document.getElementById('btnCancelDepoEdit').classList.add('hidden');
+  }
+
+  async function saveOrUpdateMerkezDepo() {
     if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
-    const { ad, cap } = parseDepoRecord(rawVal);
-    const yeniAd = prompt('Merkez Depo Adı:', ad);
-    if (!yeniAd?.trim()) return;
-    const yeniCapStr = prompt('Depo Kapasitesi (Litre):', String(cap));
-    if (!yeniCapStr) return;
-    const { error } = await sbClient.from('sistem_tanimlari').update({ deger: `${yeniAd.trim().toUpperCase()}|${parseFloat(yeniCapStr) || cap}` }).eq('id', id);
-    if (error) return showToast('Depo güncelleme hatası: ' + error.message, true);
-    showToast('Merkez depo güncellendi.');
+    const editId = (document.getElementById('editDepoId').value || '').trim();
+    const ad = (document.getElementById('newDepoInput').value || '').trim().toUpperCase();
+    const cap = parseFloat(document.getElementById('newDepoCapInput').value);
+    if (!ad || isNaN(cap) || cap <= 0) return showToast('Lütfen geçerli depo adı ve kapasite (Litre) girin.', true);
+
+    if (editId) {
+      const { error } = await sbClient.from('sistem_tanimlari').update({ deger: `${ad}|${cap}` }).eq('id', editId);
+      if (error) return showToast('Depo güncelleme hatası: ' + error.message, true);
+      cancelDepoEdit();
+      showToast(`"${ad}" merkez deposu güncellendi.`);
+    } else {
+      const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'DEPO', deger: `${ad}|${cap}` }]);
+      if (error) return showToast('Depo ekleme hatası: ' + error.message, true);
+      document.getElementById('newDepoInput').value = '';
+      document.getElementById('newDepoCapInput').value = '15000';
+      showToast(`"${ad}" (${cap.toLocaleString('tr-TR')} L) merkez deposu eklendi.`);
+    }
     await refreshMasterData();
     loadDepoData();
   }
@@ -1869,6 +1934,7 @@
     if (!confirm(`"${ad}" deposunu silmek istediğinize emin misiniz?`)) return;
     const { error } = await sbClient.from('sistem_tanimlari').delete().eq('id', id);
     if (error) return showToast('Depo silme hatası: ' + error.message, true);
+    if (String(document.getElementById('editDepoId').value) === String(id)) cancelDepoEdit();
     showToast(`"${ad}" deposu silindi.`);
     await refreshMasterData();
     loadDepoData();
@@ -1885,16 +1951,81 @@
     await refreshMasterData();
   }
 
-  async function addPlakaWithTanks() {
-    const plaka = (document.getElementById('newPlakaInput').value || '').trim().toUpperCase();
-    const tankStr = (document.getElementById('newPlakaTankInput').value || '').trim();
-    if (!plaka) return showToast('Lütfen araç plakası girin.', true);
-    const tanks = tankStr.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x) && x > 0);
-    if (!tanks.length) return showToast('En az 1 geçerli tank kapasitesi (Litre) girin.', true);
-    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'PLAKA', deger: `${plaka}|${tanks.join(',')}` }]);
-    if (error) return showToast('Plaka ekleme hatası: ' + error.message, true);
+  function renderTankCapacityInputs(presetTanks = null) {
+    const grid = document.getElementById('dynamicTankInputsGrid');
+    const countInput = document.getElementById('newPlakaTankCount');
+    if (!grid || !countInput) return;
+
+    const existingVals = Array.from(grid.querySelectorAll('.plaka-tank-cap-input')).map(el => parseFloat(el.value) || 2500);
+    const count = Math.max(1, Math.min(12, parseInt(countInput.value) || (presetTanks ? presetTanks.length : 3)));
+    countInput.value = count;
+
+    let html = '';
+    for (let i = 0; i < count; i++) {
+      const val = (presetTanks && presetTanks[i] !== undefined)
+        ? presetTanks[i]
+        : (existingVals[i] !== undefined ? existingVals[i] : (i === 0 ? 3000 : 2500));
+      html += `<div>
+        <label>Tank ${i + 1} Kapasitesi (Litre) *</label>
+        <input type="number" step="50" min="50" class="plaka-tank-cap-input" value="${val}" placeholder="Örn: 2500" />
+      </div>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  function startEditPlakaTanks(id) {
+    if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
+    const rec = allTanimlar.find(t => String(t.id) === String(id) && t.tip === 'PLAKA');
+    if (!rec) return;
+    const { plaka, tanks } = parsePlakaRecord(rec.deger);
+    document.getElementById('editPlakaId').value = rec.id;
+    document.getElementById('newPlakaInput').value = plaka;
+    document.getElementById('newPlakaTankCount').value = tanks.length;
+    renderTankCapacityInputs(tanks);
+    document.getElementById('plakaFormTitle').textContent = '✏️ Araç Plakası & Tank Kapasitelerini Düzenle';
+    const btn = document.getElementById('btnSavePlaka');
+    btn.textContent = '💾 Aracı & Tankları Güncelle';
+    btn.className = 'btn btn-success';
+    document.getElementById('btnCancelPlakaEdit').classList.remove('hidden');
+    document.getElementById('newPlakaInput').focus();
+  }
+
+  function cancelPlakaEdit() {
+    document.getElementById('editPlakaId').value = '';
     document.getElementById('newPlakaInput').value = '';
-    showToast(`"${plaka}" (${tanks.length} tanklı) eklendi.`);
+    document.getElementById('newPlakaTankCount').value = '3';
+    renderTankCapacityInputs([3000, 2500, 2500]);
+    document.getElementById('plakaFormTitle').textContent = '2️⃣ Araç Oluşturma & Tank Kapasiteleri (Plaka / Tank Sayısı / Litre)';
+    const btn = document.getElementById('btnSavePlaka');
+    btn.textContent = '+ Aracı & Tankları Kaydet';
+    btn.className = 'btn btn-primary';
+    document.getElementById('btnCancelPlakaEdit').classList.add('hidden');
+  }
+
+  async function saveOrUpdatePlakaWithTanks() {
+    if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
+    const editId = (document.getElementById('editPlakaId').value || '').trim();
+    const plaka = (document.getElementById('newPlakaInput').value || '').trim().toUpperCase();
+    if (!plaka) return showToast('Lütfen araç plakası girin.', true);
+
+    const capInputs = Array.from(document.querySelectorAll('.plaka-tank-cap-input'));
+    const tanks = capInputs.map(el => parseFloat(el.value)).filter(v => !isNaN(v) && v > 0);
+    if (!tanks.length || tanks.length !== capInputs.length) {
+      return showToast('Tüm tanklar için geçerli litre kapasitesi girin.', true);
+    }
+
+    const encodedVal = `${plaka}|${tanks.join(',')}`;
+    if (editId) {
+      const { error } = await sbClient.from('sistem_tanimlari').update({ deger: encodedVal }).eq('id', editId);
+      if (error) return showToast('Araç güncelleme hatası: ' + error.message, true);
+      cancelPlakaEdit();
+      showToast(`"${plaka}" (${tanks.length} tank) güncellendi.`);
+    } else {
+      const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'PLAKA', deger: encodedVal }]);
+      if (error) return showToast('Araç ekleme hatası: ' + error.message, true);
+      cancelPlakaEdit();
+      showToast(`"${plaka}" (${tanks.length} tanklı) oluşturuldu.`);
+    }
     await refreshMasterData();
   }
 
@@ -1910,24 +2041,11 @@
     await refreshMasterData();
   }
 
-  async function editPlakaTanks(id, rawVal) {
-    const { plaka, tanks } = parsePlakaRecord(rawVal);
-    const yeniPlaka = prompt('Araç Plakası:', plaka);
-    if (!yeniPlaka?.trim()) return;
-    const yeniTanks = prompt('Tank Kapasiteleri (Litre, virgülle ayırın):', tanks.join(', '));
-    if (!yeniTanks) return;
-    const parsedTanks = yeniTanks.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x) && x > 0);
-    if (!parsedTanks.length) return showToast('Geçerli tank kapasitesi girin.', true);
-    const { error } = await sbClient.from('sistem_tanimlari').update({ deger: `${yeniPlaka.trim().toUpperCase()}|${parsedTanks.join(',')}` }).eq('id', id);
-    if (error) return showToast('Güncelleme hatası: ' + error.message, true);
-    showToast('Plaka ve tank kapasiteleri güncellendi.');
-    await refreshMasterData();
-  }
-
   async function deleteSistemTanim(id, tip, val) {
     if (!confirm(`"${val}" kaydını silmek istediğinize emin misiniz?`)) return;
     const { error } = await sbClient.from('sistem_tanimlari').delete().eq('id', id);
     if (error) return showToast('Silme hatası: ' + error.message, true);
+    if (tip === 'PLAKA' && String(document.getElementById('editPlakaId')?.value) === String(id)) cancelPlakaEdit();
     showToast(`"${val}" silindi.`);
     await refreshMasterData();
   }
@@ -2286,15 +2404,41 @@
     loadDepoData();
   }
 
+  function renderDinamikDolumInputs(presetByUrunId = {}, fallbackLegacy = null) {
+    const grid = document.getElementById('dinamikDolumInputsGrid');
+    if (!grid) return;
+    if (!allUrunler.length) {
+      grid.innerHTML = '<div style="color:#64748b;font-size:0.86rem;">Henüz ürün tanımlanmamış. Yönetici ayarlarından ürün ekleyin.</div>';
+      return;
+    }
+    grid.innerHTML = allUrunler.map(u => {
+      let val = presetByUrunId[u.id];
+      if (val === undefined && fallbackLegacy) {
+        if (/10\s*kg.*normal/i.test(u.urun_adi)) val = fallbackLegacy.normal_10kg_adet || 0;
+        else if (/10\s*kg.*sert/i.test(u.urun_adi)) val = fallbackLegacy.sert_10kg_adet || 0;
+        else if (/2\s*kg/i.test(u.urun_adi)) val = fallbackLegacy.kase_2kg_adet || 0;
+        else if (/900\s*gr/i.test(u.urun_adi)) val = fallbackLegacy.kase_900g_adet || 0;
+        else val = 0;
+      }
+      return `<div>
+        <label>${u.urun_adi} (${Number(u.birim_agirlik_kg || 0).toFixed(2)} Kg) — Adet</label>
+        <input type="number" min="0" class="dinamik-dolum-input" data-urun-id="${u.id}" data-birim-kg="${Number(u.birim_agirlik_kg || 0)}" data-urun-ad="${u.urun_adi}" oninput="calcRandimanPreview()" value="${val || 0}" />
+      </div>`;
+    }).join('');
+  }
+
   function calcRandimanPreview() {
     const sutLt = currentOncekiGunMayalananSutLt || 0;
-    const n = parseInt(document.getElementById('adetNormal').value) || 0;
-    const s = parseInt(document.getElementById('adetSert').value) || 0;
-    const k2 = parseInt(document.getElementById('adet2Kg').value) || 0;
-    const k9 = parseInt(document.getElementById('adet900Gr').value) || 0;
+    const inputs = Array.from(document.querySelectorAll('.dinamik-dolum-input'));
+    let toplamYogurtKg = 0;
+    inputs.forEach(inp => {
+      const adet = parseInt(inp.value) || 0;
+      const birimKg = parseFloat(inp.dataset.birimKg) || 0;
+      toplamYogurtKg += adet * birimKg;
+    });
 
-    const toplamYogurtKg = (n * 10) + (s * 10) + (k2 * 2) + (k9 * 0.9);
     const box = document.getElementById('randimanAlertBox');
+    if (!box) return;
     if (toplamYogurtKg <= 0) { box.innerHTML = ''; return; }
     if (sutLt <= 0) {
       box.innerHTML = `<div class="alert-danger">⚠️ 1 gün önce mayalanmış süt bulunamadı! Çıkan yoğurt: <strong>${toplamYogurtKg.toFixed(1)} Kg</strong>.</div>`;
@@ -2368,13 +2512,26 @@
   async function saveKovaDolum() {
     const tarih = document.getElementById('depoTarih').value;
     const vardiya = document.getElementById('depoVardiya').value;
-    const n = parseInt(document.getElementById('adetNormal').value) || 0;
-    const s = parseInt(document.getElementById('adetSert').value) || 0;
-    const k2 = parseInt(document.getElementById('adet2Kg').value) || 0;
-    const k9 = parseInt(document.getElementById('adet900Gr').value) || 0;
+    const inputs = Array.from(document.querySelectorAll('.dinamik-dolum-input'));
 
-    const toplamYogurtKg = (n * 10) + (s * 10) + (k2 * 2) + (k9 * 0.9);
-    if (toplamYogurtKg <= 0) return showToast('En az bir kova/kase adedi girin.', true);
+    let n = 0, s = 0, k2 = 0, k9 = 0, toplamYogurtKg = 0;
+    const mapById = {};
+
+    inputs.forEach(inp => {
+      const urunId = inp.dataset.urunId;
+      const adet = parseInt(inp.value) || 0;
+      const birimKg = parseFloat(inp.dataset.birimKg) || 0;
+      const ad = inp.dataset.urunAd || '';
+      mapById[urunId] = adet;
+      toplamYogurtKg += adet * birimKg;
+
+      if (/10\s*kg.*normal/i.test(ad)) n = adet;
+      else if (/10\s*kg.*sert/i.test(ad)) s = adet;
+      else if (/2\s*kg/i.test(ad)) k2 = adet;
+      else if (/900\s*gr/i.test(ad)) k9 = adet;
+    });
+
+    if (toplamYogurtKg <= 0) return showToast('En az bir ürün adedi girin.', true);
 
     const { data: existing } = await sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih).eq('vardiya', vardiya).maybeSingle();
     const payload = {
@@ -2387,19 +2544,9 @@
     const { data: savedUretim, error } = await sbClient.from('yogurt_uretim').upsert([payload], { onConflict: 'tarih,vardiya' }).select().single();
     if (error) return showToast('Kova dolum kayıt hatası: ' + error.message, true);
 
-    const mapById = {};
-    const nRec = allUrunler.find(u => /10\s*kg.*normal/i.test(u.urun_adi));
-    const sRec = allUrunler.find(u => /10\s*kg.*sert/i.test(u.urun_adi));
-    const k2Rec = allUrunler.find(u => /2\s*kg/i.test(u.urun_adi));
-    const k9Rec = allUrunler.find(u => /900\s*gr/i.test(u.urun_adi));
-    if (nRec) mapById[nRec.id] = n;
-    if (sRec) mapById[sRec.id] = s;
-    if (k2Rec) mapById[k2Rec.id] = k2;
-    if (k9Rec) mapById[k9Rec.id] = k9;
-
     await syncUretimKalemleriVeStok(savedUretim.id, tarih, mapById);
     await refreshMasterData();
-    showToast(`✅ ${tarih} (${vardiya}) kova dolumu ve ürün stokları kaydedildi.`);
+    showToast(`✅ ${tarih} (${vardiya}) dolum ve ürün stokları kaydedildi.`);
     loadDepoData();
   }
 
@@ -2431,7 +2578,7 @@
     document.getElementById('editUrunId').value = '';
     document.getElementById('newUrunAd').value = '';
     document.getElementById('newUrunKg').value = '';
-    document.getElementById('urunFormTitle').textContent = '📦 Yeni Ürün Tanımla';
+    document.getElementById('urunFormTitle').textContent = '3️⃣ Sütten Elde Edilen Ürünler';
     const btn = document.getElementById('btnSaveUrun');
     btn.textContent = '+ Ürün Ekle';
     btn.className = 'btn btn-primary';
@@ -2483,17 +2630,19 @@
   }
 
   function renderDinamikUrunTable() {
-    const listWrap = document.getElementById('urunYonetimListWrap');
-    if (listWrap) {
-      listWrap.innerHTML = allUrunler.length
-        ? `<div class="chip-list">` + allUrunler.map(u => `
-            <div class="chip-item">
-              <span>📦 ${u.urun_adi} <small style="color:#0f4c81;">(${Number(u.birim_agirlik_kg || 0).toFixed(2)} Kg)</small></span>
-              <button type="button" class="chip-btn" onclick="startEditDinamikUrun('${u.id}')" title="Ad ve Ağırlık Düzelt">✏️</button>
-              <button type="button" class="chip-btn" onclick="deleteDinamikUrun('${u.id}', '${(u.urun_adi || '').replace(/'/g, '')}')" title="Hareket Yoksa Sil">🗑️</button>
-            </div>
-          `).join('') + `</div>`
-        : `<div style="font-size:0.8rem;color:#64748b;">Henüz tanımlı ürün bulunmuyor.</div>`;
+    const mgmtTbody = document.getElementById('urunManagementTableBody');
+    if (mgmtTbody) {
+      mgmtTbody.innerHTML = allUrunler.length
+        ? allUrunler.map(u => `<tr>
+            <td><strong>📦 ${u.urun_adi}</strong></td>
+            <td>${Number(u.birim_agirlik_kg || 0).toFixed(2)} Kg</td>
+            <td>${Number(u.mevcut_stok_adet || 0)} Adet</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="startEditDinamikUrun('${u.id}')">Düzenle</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteDinamikUrun('${u.id}', '${(u.urun_adi || '').replace(/'/g, '')}')">Sil</button>
+            </td>
+          </tr>`).join('')
+        : '<tr><td colspan="4" style="text-align:center;color:#64748b;">Henüz tanımlı ürün bulunmuyor.</td></tr>';
     }
 
     const tbody = document.getElementById('dinamikUrunTableBody');
@@ -2616,10 +2765,12 @@
     const oncekiVardiyaUretim = (oncekiGunUretimRows || []).find(u => u.vardiya === vardiya);
     currentOncekiGunMayalananSutLt = oncekiVardiyaUretim ? Number(oncekiVardiyaUretim.mayalanan_sut_lt || 0) : 0;
 
-    document.getElementById('adetNormal').value = seciliVardiyaUretim?.normal_10kg_adet || 0;
-    document.getElementById('adetSert').value = seciliVardiyaUretim?.sert_10kg_adet || 0;
-    document.getElementById('adet2Kg').value = seciliVardiyaUretim?.kase_2kg_adet || 0;
-    document.getElementById('adet900Gr').value = seciliVardiyaUretim?.kase_900g_adet || 0;
+    let presetKalemMap = {};
+    if (seciliVardiyaUretim?.id) {
+      const { data: kalemRows } = await sbClient.from('yogurt_uretim_kalemleri').select('urun_id, uretilen_adet').eq('uretim_id', seciliVardiyaUretim.id);
+      (kalemRows || []).forEach(k => { presetKalemMap[k.urun_id] = Number(k.uretilen_adet || 0); });
+    }
+    renderDinamikDolumInputs(presetKalemMap, seciliVardiyaUretim || null);
 
     const dolumInfoBox = document.getElementById('dolumKaynakBilgiBox');
     if (dolumInfoBox) {
