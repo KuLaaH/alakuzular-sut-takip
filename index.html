@@ -1462,9 +1462,12 @@
     const p = document.getElementById('loginPass').value.trim();
     if (!u || !p) return showLoginError('Lütfen kullanıcı adı ve şifre girin.');
 
-    const { data, error } = await sbClient.from('kullanicilar').select('*').eq('kullanici_adi', u).eq('sifre', p).eq('aktif', true);
+    const { data, error } = await sbClient.from('kullanicilar').select('*').eq('kullanici_adi', u).eq('sifre', p);
     if (error) return showLoginError('Bağlantı/Veritabanı Hatası: ' + error.message);
-    if (!data || !data.length) return showLoginError('Kullanıcı adı veya şifre hatalı ya da hesap pasif.');
+    if (!data || !data.length) return showLoginError('Kullanıcı adı veya şifre hatalı.');
+    const activeUser = data.find(row => row.aktif === true || row.aktif === 'true' || row.aktif === 1);
+    if (!activeUser) return showLoginError('Bu kullanıcı hesabı pasif durumda.');
+    data[0] = activeUser;
 
     const user = data[0];
     if (!Array.isArray(user.yetkiler) || user.yetkiler.length === 0) {
@@ -1673,11 +1676,14 @@
           sbClient.from('sut_girisleri').select('mustahsil_id, miktar_lt, tarih').order('tarih', { ascending: false }).limit(800)
         ]);
 
-        const [
-          { data: urunData, error: urunErr }
-        ] = [
-          await sbClient.from('urun_tanimlari').select('*').order('urun_adi', { ascending: true })
-        ];
+        let urunData = null, urunErr = null;
+        try {
+          const uRes = await sbClient.from('urun_tanimlari').select('*').order('urun_adi', { ascending: true });
+          urunData = uRes.data;
+          urunErr = uRes.error;
+        } catch (uCatch) {
+          urunErr = uCatch;
+        }
 
         allMustahsiller = mData || [];
         allTarifeler = tData || [];
