@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alakuzular Gıda | Süt Toplama, Süzme Yoğurt & Maliyet Sistemi</title>
@@ -239,6 +240,72 @@
     }
     .tank-pill-btn.active { background: #172a45; border-color: #172a45; color: #fbbf24; }
 
+    /* DASHBOARD ÖZEL STİLLERİ */
+    .dash-hero {
+      background: linear-gradient(135deg, #0f1f36 0%, #0f4c81 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .dash-kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .dash-kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--primary);
+    }
+    .dash-kpi-card.green::before { background: #059669; }
+    .dash-kpi-card.amber::before { background: #d97706; }
+    .dash-kpi-card.indigo::before { background: #4f46e5; }
+    .dash-kpi-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .dash-kpi-value { font-size: 1.65rem; font-weight: 900; color: #0f172a; margin: 6px 0 3px; }
+    .dash-kpi-sub { font-size: 0.78rem; color: #475569; font-weight: 600; }
+
+    .dash-fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .fleet-vehicle-card {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      transition: 0.15s;
+    }
+    .fleet-vehicle-card:hover { border-color: #0f4c81; }
+    .fleet-tank-row { margin-top: 10px; }
+    .fleet-tank-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .fleet-tank-bar { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .fleet-tank-fill { height: 100%; background: linear-gradient(90deg, #0f4c81, #0284c7); border-radius: 999px; transition: width 0.3s ease; }
+    .fleet-tank-fill.warn { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .fleet-tank-fill.danger { background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .chart-box { position: relative; height: 270px; width: 100%; }
+
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
@@ -459,6 +526,81 @@
 <div id="appView" class="container hidden">
   <div class="tabs" id="navTabs"></div>
 
+  <!-- 0. YÖNETİCİ DASHBOARD (GRAFİKLİ FİLO & OPERASYON ÖZETİ) -->
+  <div id="tab-dashboard" class="tab-panel hidden">
+    <div class="dash-hero">
+      <div>
+        <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.8px;color:#fbbf24;text-transform:uppercase;">CANLI FİLO & ÜRETİM KONTROL MERKEZİ</div>
+        <h2 style="font-size:1.35rem;font-weight:800;margin-top:3px;">Yönetici Operasyon Dashboard</h2>
+        <div id="dashSubtitle" style="font-size:0.84rem;color:#cbd5e1;margin-top:2px;">Tüm araç tank dolulukları, vardiya süt akışı ve üretim performansı</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="date-nav-group">
+          <button type="button" class="date-nav-btn" onclick="shiftDateInput('dashTarih', -1, loadDashboardData)">◀</button>
+          <input type="date" id="dashTarih" onchange="loadDashboardData()" style="width:auto;font-weight:700;" />
+          <button type="button" class="date-nav-btn" onclick="shiftDateInput('dashTarih', 1, loadDashboardData)">▶</button>
+        </div>
+        <select id="dashVardiyaFilter" onchange="loadDashboardData()" style="width:auto;font-weight:700;">
+          <option value="TUMU">Tüm Gün (Sabah + Akşam)</option>
+          <option value="SABAH">☀️ Sadece Sabah Vardiyası</option>
+          <option value="AKSAM">🌙 Sadece Akşam Vardiyası</option>
+        </select>
+        <button type="button" class="btn btn-warning" onclick="loadDashboardData()">↻ Yenile</button>
+      </div>
+    </div>
+
+    <div class="dash-kpi-grid" id="dashKpiGrid"></div>
+
+    <div class="card">
+      <div class="card-header-flex">
+        <h3>🚛 Araç & Tank Bazlı Canlı Süt Doluluk Durumu</h3>
+        <span style="font-size:0.8rem;color:#64748b;">Bir aracın detayına veya süt listesine geçmek için kart üzerindeki butona tıklayın.</span>
+      </div>
+      <div id="dashFleetCardsGrid" class="dash-fleet-grid"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>📊 Araçlara Göre Toplanan Süt & Kapasite Karşılaştırması (L)</h3>
+        <div class="chart-box">
+          <canvas id="dashVehicleBarChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📈 Son 7 Günlük Süt Toplama Trendi (Sabah vs Akşam)</h3>
+        <div class="chart-box">
+          <canvas id="dashWeeklyTrendChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🥣 Seçili Gün Süt & Yoğurt Üretim Özeti</h3>
+        <div class="chart-box" style="height:240px;">
+          <canvas id="dashProductDoughnutChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🏆 En Çok Süt Teslim Eden İlk 7 Müstahsil (Seçili Tarih)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Müstahsil</th>
+                <th>Grup</th>
+                <th>Araç</th>
+                <th>Toplam (L)</th>
+              </tr>
+            </thead>
+            <tbody id="dashTopProducersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 1. SAHA SÜT TOPLAMA (LİTRE) -->
   <div id="tab-toplama" class="tab-panel hidden">
     <div class="route-status-bar">
@@ -473,8 +615,11 @@
     </div>
 
     <div class="card" style="border:2px solid #0f4c81;padding:16px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-        <h3 style="border:none;margin:0;padding:0;font-size:1.05rem;">⚡ Hızlı Süt Girişi (Litre)</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3 style="border:none;margin:0;padding:0;font-size:1.05rem;">⚡ Hızlı Süt Girişi (Litre)</h3>
+          <span id="activeFormVehicleBadge" class="badge badge-navy" style="font-size:0.8rem;">🚛 42 ALK 01</span>
+        </div>
         <button type="button" class="btn btn-primary" style="padding:10px 16px;font-size:0.95rem;" onclick="openQrScanner()">📷 QR Okut</button>
       </div>
 
@@ -557,7 +702,10 @@
           <div style="font-size:0.74rem;color:#64748b;margin-top:3px;">16:00 - 23:59 arası otomatik AKŞAM</div>
         </div>
         <div>
-          <label>Toplayıcı Araç Plakası</label>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <label style="margin:0;">Toplayıcı Araç Plakası</label>
+            <span id="sutPlakaLockStatus" style="font-size:0.74rem;font-weight:700;color:#64748b;"></span>
+          </div>
           <select id="sutPlaka" onchange="onSutPlakaChange()"></select>
         </div>
       </div>
@@ -565,7 +713,7 @@
 
     <div class="card">
       <div class="card-header-flex">
-        <h3>Seçili Vardiya Toplanan Süt Listesi (Litre)</h3>
+        <h3>Seçili Vardiya Toplanan Süt Listesi (Litre) — <span id="sutListPlakaBaslik" style="color:#0f172a;"></span></h3>
         <span style="font-size:0.82rem;color:#64748b;">Anormal artış olan kayıtlar kırmızı ile işaretlenir.</span>
       </div>
       <div id="sutOzetKpi" class="grid-3" style="margin-bottom:10px;"></div>
@@ -984,7 +1132,6 @@
 
   <!-- 5. DİNAMİK KULLANICI, YETKİ & MERKEZİ SİSTEM AYARLARI -->
   <div id="tab-kullanicilar" class="tab-panel hidden">
-    <!-- 1. KULLANICI OLUŞTURMA & YETKİ YÖNETİMİ -->
     <div class="card" style="border-left:5px solid #0f4c81;">
       <div class="card-header-flex">
         <h3>1️⃣ Kullanıcı Oluşturma & Yetki Yönetimi</h3>
@@ -1009,7 +1156,6 @@
     </div>
 
     <div id="adminOnlySystemSettingsPanel" class="hidden">
-      <!-- 2. ARAÇ OLUŞTURMA (PLAKA, TANK SAYISI VE HER TANKIN LİTRESİ) -->
       <div class="card" style="border-left:5px solid #0284c7;">
         <div class="card-header-flex">
           <h3 id="plakaFormTitle">2️⃣ Araç Oluşturma & Tank Kapasiteleri (Plaka / Tank Sayısı / Litre)</h3>
@@ -1047,7 +1193,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- 3. SÜTTEN ELDE EDİLEN ÜRÜNLER -->
         <div class="card" style="margin-bottom:0;border-left:5px solid #059669;">
           <div class="card-header-flex">
             <h3 id="urunFormTitle">3️⃣ Sütten Elde Edilen Ürünler</h3>
@@ -1074,7 +1219,6 @@
           </div>
         </div>
 
-        <!-- 4. MERKEZ DEPO AÇMA, DÜZENLEME, SİLME & KAPASİTE BELİRLEME -->
         <div class="card" style="margin-bottom:0;border-left:5px solid #d97706;">
           <div class="card-header-flex">
             <h3 id="depoFormTitle">4️⃣ Merkez Depo Tanımları & Kapasite (Litre)</h3>
@@ -1205,6 +1349,7 @@
       </div>
       <label>Bu Kullanıcıya Açılacak Bölümler ve Özel Yetkiler:</label>
       <div class="perm-grid">
+        <label class="perm-item"><input type="checkbox" class="u-perm" value="dashboard" /> Yönetici Dashboard (Grafikli)</label>
         <label class="perm-item"><input type="checkbox" class="u-perm" value="toplama" checked /> Saha Süt Toplama</label>
         <label class="perm-item"><input type="checkbox" class="u-perm" value="depo" /> Merkez Kantar & Süzme Yoğurt</label>
         <label class="perm-item"><input type="checkbox" class="u-perm" value="maliyet" /> Maliyet Tarifesi & Kâr Analizi</label>
@@ -1279,6 +1424,7 @@
   const MASTER_CACHE_KEY = 'alakuzular_master_cache_v2';
 
   const MODULE_LABELS = {
+    dashboard: "Yönetici Dashboard",
     toplama: "Saha Süt Toplama",
     depo: "Kantar & Yoğurt Üretim",
     maliyet: "Maliyet & Kâr Analizi",
@@ -1292,6 +1438,8 @@
   let allTarifeler = [];
   let allUsers = [];
   let allTanimlar = [];
+  let allAraclarDb = [];
+  let allAracTanklariDb = [];
   let allFiyatDonemleri = [];
   let allSutHistoryCache = [];
   let allUrunler = [];
@@ -1299,6 +1447,10 @@
   let html5QrInstance = null;
   let qrScanLocked = false;
   let currentOncekiGunMayalananSutLt = 0;
+
+  let dashVehicleChartInstance = null;
+  let dashWeeklyChartInstance = null;
+  let dashProductChartInstance = null;
 
   const todayStr = () => new Date().toISOString().split('T')[0];
 
@@ -1471,9 +1623,11 @@
 
     const user = data[0];
     if (!Array.isArray(user.yetkiler) || user.yetkiler.length === 0) {
-      if (user.rol === 'ADMIN') user.yetkiler = ['toplama', 'depo', 'maliyet', 'yonetim', 'kullanicilar', 'gecmis_tarih'];
+      if (user.rol === 'ADMIN') user.yetkiler = ['dashboard', 'toplama', 'depo', 'maliyet', 'yonetim', 'kullanicilar', 'gecmis_tarih'];
       else if (user.rol === 'DEPOCU') user.yetkiler = ['depo'];
       else user.yetkiler = ['toplama'];
+    } else if (user.rol === 'ADMIN' && !user.yetkiler.includes('dashboard')) {
+      user.yetkiler = ['dashboard', ...user.yetkiler];
     }
     currentUser = user;
     initApp();
@@ -1498,7 +1652,7 @@
     document.getElementById('logoutBtn').classList.remove('hidden');
 
     const today = todayStr();
-    ['sutTarih', 'depoTarih', 'tarifeBaslangic', 'tarifeBitis', 'analizTarih', 'raporBitis', 'donemBaslangic', 'donemBitis'].forEach(id => {
+    ['dashTarih', 'sutTarih', 'depoTarih', 'tarifeBaslangic', 'tarifeBitis', 'analizTarih', 'raporBitis', 'donemBaslangic', 'donemBitis'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = today;
     });
@@ -1528,8 +1682,8 @@
     syncAdminOnlySections();
 
     updateNetworkAndSyncUI();
-    buildTabs();
     await refreshMasterData();
+    buildTabs();
     await syncOfflineQueue();
   }
 
@@ -1537,22 +1691,32 @@
     const nav = document.getElementById('navTabs');
     nav.innerHTML = '';
     const candidateTabs = [
-      { id: 'toplama', label: 'Saha Süt Toplama (L)' },
-      { id: 'depo', label: 'Merkez Kantar & Süzme Yoğurt' },
-      { id: 'maliyet', label: 'Maliyet Tarifesi & Kâr Analizi' },
-      { id: 'yonetim', label: 'Müstahsiller & Toplu Rapor' },
-      { id: 'kullanicilar', label: 'Kullanıcı, Yetki & Sistem Ayarları' }
+      { id: 'dashboard', label: '📊 Yönetici Dashboard', show: isAdminUser() || hasPerm('dashboard') },
+      { id: 'toplama', label: 'Saha Süt Toplama (L)', show: hasPerm('toplama') },
+      { id: 'depo', label: 'Merkez Kantar & Süzme Yoğurt', show: hasPerm('depo') },
+      { id: 'maliyet', label: 'Maliyet Tarifesi & Kâr Analizi', show: hasPerm('maliyet') },
+      { id: 'yonetim', label: 'Müstahsiller & Toplu Rapor', show: hasPerm('yonetim') },
+      { id: 'kullanicilar', label: 'Kullanıcı, Yetki & Sistem Ayarları', show: hasPerm('kullanicilar') }
     ];
-    const allowedTabs = candidateTabs.filter(t => hasPerm(t.id));
+    const allowedTabs = candidateTabs.filter(t => t.show);
     allowedTabs.forEach((t, idx) => {
       const btn = document.createElement('button');
       btn.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+      btn.dataset.tabId = t.id;
       btn.textContent = t.label;
       btn.onclick = () => switchTab(t.id, btn);
       nav.appendChild(btn);
     });
-    if (allowedTabs.length) switchTab(allowedTabs[0].id, nav.firstChild);
-    else showToast('Hesabınıza tanımlı açık bölüm bulunmuyor.', true);
+    if (allowedTabs.length) {
+      // Toplayıcılar doğrudan Saha Süt Toplama ile başlasın, yöneticiler Dashboard veya ilk yetkili sekme ile
+      const defaultTab = (!isAdminUser() && hasPerm('toplama'))
+        ? allowedTabs.find(t => t.id === 'toplama') || allowedTabs[0]
+        : allowedTabs[0];
+      const targetBtn = [...nav.children].find(b => b.dataset.tabId === defaultTab.id) || nav.firstChild;
+      switchTab(defaultTab.id, targetBtn);
+    } else {
+      showToast('Hesabınıza tanımlı açık bölüm bulunmuyor.', true);
+    }
   }
 
   function switchTab(tabId, btnEl) {
@@ -1562,6 +1726,7 @@
     if (btnEl) btnEl.classList.add('active');
     syncAdminOnlySections();
 
+    if (tabId === 'dashboard') loadDashboardData();
     if (tabId === 'toplama') loadSutGirisleri();
     if (tabId === 'depo') loadDepoData();
     if (tabId === 'maliyet') { renderTarifeDonemleriTable(); renderGunlukAnaliz(); }
@@ -1570,7 +1735,7 @@
   }
 
   // ==========================================
-  // TANK, DEPO, GRUP & PLAKA YARDIMCILARI
+  // TANK, DEPO, GRUP & PLAKA YARDIMCILARI (araclar + arac_tanklari + sistem_tanimlari)
   // ==========================================
   function normalizeKey(str) {
     return (str || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim();
@@ -1594,8 +1759,43 @@
   }
 
   function getTanksForPlaka(plakaStr) {
-    const rec = findPlakaDbRecord(plakaStr);
+    const target = normalizeKey(plakaStr);
+    // 1. Öncelik: Supabase 'araclar' & 'arac_tanklari' tabloları
+    const aracObj = (allAraclarDb || []).find(a => normalizeKey(a.plaka) === target);
+    if (aracObj) {
+      const dbTanks = (allAracTanklariDb || [])
+        .filter(t => String(t.arac_id) === String(aracObj.id) && t.aktif !== false)
+        .sort((a, b) => Number(a.tank_no || 0) - Number(b.tank_no || 0));
+      if (dbTanks.length) {
+        return dbTanks.map(t => Number(t.kapasite_lt || 2500));
+      }
+    }
+    // 2. Öncelik: sistem_tanimlari (PLAKA)
+    const rec = findPlakaDbRecord(target);
     return rec ? parsePlakaRecord(rec.deger).tanks : [3000, 2500, 2500];
+  }
+
+  function getTankObjectsForPlaka(plakaStr) {
+    const target = normalizeKey(plakaStr);
+    const aracObj = (allAraclarDb || []).find(a => normalizeKey(a.plaka) === target);
+    if (aracObj) {
+      const dbTanks = (allAracTanklariDb || [])
+        .filter(t => String(t.arac_id) === String(aracObj.id) && t.aktif !== false)
+        .sort((a, b) => Number(a.tank_no || 0) - Number(b.tank_no || 0));
+      if (dbTanks.length) {
+        return dbTanks.map((t, idx) => ({
+          tank_no: Number(t.tank_no || idx + 1),
+          tank_adi: t.tank_adi || `Tank ${t.tank_no || idx + 1}`,
+          kapasite_lt: Number(t.kapasite_lt || 2500)
+        }));
+      }
+    }
+    const caps = getTanksForPlaka(target);
+    return caps.map((cap, idx) => ({
+      tank_no: idx + 1,
+      tank_adi: `Tank ${idx + 1}`,
+      kapasite_lt: Number(cap)
+    }));
   }
 
   function getDistinctGruplar() {
@@ -1632,13 +1832,16 @@
 
   function getDistinctPlakalar() {
     const set = new Set();
+    (allAraclarDb || []).filter(a => a.aktif !== false).forEach(a => {
+      if (a.plaka?.trim()) set.add(normalizeKey(a.plaka));
+    });
     allTanimlar.filter(t => t.tip === 'PLAKA').forEach(t => {
       const { plaka } = parsePlakaRecord(t.deger);
       if (plaka) set.add(plaka);
     });
     allUsers.forEach(u => {
       if (u.atanan_plaka?.trim()) {
-        u.atanan_plaka.split(',').forEach(p => { if (p.trim()) set.add(p.trim().toUpperCase()); });
+        u.atanan_plaka.split(',').forEach(p => { if (p.trim()) set.add(normalizeKey(p)); });
       }
     });
     if (!set.size) { set.add('42 ALK 01'); set.add('42 ALK 02'); }
@@ -1665,14 +1868,18 @@
           { data: uData },
           { data: tanimData },
           { data: donemData },
-          { data: histSutData }
+          { data: histSutData },
+          { data: aracData },
+          { data: aracTankData }
         ] = await Promise.all([
           sbClient.from('mustahsiller').select('*').order('cari_kodu', { ascending: true }),
           sbClient.from('maliyet_tarifeleri').select('*').order('gecerlilik_tarihi', { ascending: false }),
           sbClient.from('kullanicilar').select('*'),
           sbClient.from('sistem_tanimlari').select('*').order('deger', { ascending: true }),
           sbClient.from('fiyat_donemleri').select('*').order('baslangic_tarihi', { ascending: false }),
-          sbClient.from('sut_girisleri').select('mustahsil_id, miktar_lt, tarih').order('tarih', { ascending: false }).limit(800)
+          sbClient.from('sut_girisleri').select('mustahsil_id, miktar_lt, tarih').order('tarih', { ascending: false }).limit(800),
+          sbClient.from('araclar').select('*').order('plaka', { ascending: true }),
+          sbClient.from('arac_tanklari').select('*').order('tank_no', { ascending: true })
         ]);
 
         let urunData = null, urunErr = null;
@@ -1690,6 +1897,8 @@
         allTanimlar = tanimData || [];
         allFiyatDonemleri = donemData || [];
         allSutHistoryCache = histSutData || [];
+        allAraclarDb = aracData || [];
+        allAracTanklariDb = aracTankData || [];
 
         const useFallbackUrunStore = !!urunErr;
         if (!useFallbackUrunStore) {
@@ -1705,7 +1914,6 @@
             if (insertedUrunler && insertedUrunler.length) allUrunler = insertedUrunler;
           }
         } else {
-          // urun_tanimlari tablosu yoksa sistem_tanimlari (tip = 'URUN') üzerinden veritabanında sakla ve çek
           let urunTanimRows = allTanimlar.filter(t => normalizeKey(t.tip) === 'URUN');
           if (!urunTanimRows.length) {
             const seedUrunler = [
@@ -1733,21 +1941,19 @@
           }).filter(u => u.urun_adi);
         }
 
-        // Eğer sistem_tanimlari içinde hiç DEPO kaydı yoksa MERKEZ ANA DEPO'yu veritabanına kaydet ki düzenlenip silinebilsin
         if (isAdminUser() && !allTanimlar.some(t => normalizeKey(t.tip) === 'DEPO')) {
           const { data: insDepo } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'DEPO', deger: 'MERKEZ ANA DEPO|15000' }]).select();
           if (insDepo && insDepo.length) allTanimlar.push(...insDepo);
         }
 
-        // Eğer sistem_tanimlari içinde hiç PLAKA kaydı yoksa kullanıcıya atanmış veya varsayılan plakaları veritabanına kaydet
         if (isAdminUser() && !allTanimlar.some(t => normalizeKey(t.tip) === 'PLAKA')) {
-          const seedPlakalar = getDistinctPlakalar().map(p => ({ tip: 'PLAKA', deger: `${p}|3000,2500,2500` }));
+          const seedPlakalar = getDistinctPlakalar().map(p => ({ tip: 'PLAKA', deger: `${p}|${getTanksForPlaka(p).join(',')}` }));
           const { data: insPlaka } = await sbClient.from('sistem_tanimlari').insert(seedPlakalar).select();
           if (insPlaka && insPlaka.length) allTanimlar.push(...insPlaka);
         }
 
         localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify({
-          allMustahsiller, allTarifeler, allUsers, allTanimlar, allFiyatDonemleri, allSutHistoryCache, allUrunler
+          allMustahsiller, allTarifeler, allUsers, allTanimlar, allAraclarDb, allAracTanklariDb, allFiyatDonemleri, allSutHistoryCache, allUrunler
         }));
         lastSyncTimeStr = nowTimeStr();
       } catch (e) {
@@ -1759,18 +1965,31 @@
 
     const allKnownPlakalar = getDistinctPlakalar();
     const assignedPlakalar = currentUser.atanan_plaka
-      ? currentUser.atanan_plaka.split(',').map(p => p.trim().toUpperCase()).filter(Boolean)
+      ? currentUser.atanan_plaka.split(',').map(p => normalizeKey(p)).filter(Boolean)
       : [];
 
     const sutPlakaSel = document.getElementById('sutPlaka');
-    if (assignedPlakalar.length) {
+    const lockStatusEl = document.getElementById('sutPlakaLockStatus');
+
+    if (assignedPlakalar.length && !isAdminUser()) {
+      // TOPLAYICI KULLANICI (örn. toplayici2 -> 42 ALK 02): Kendi plakasına kilitlenir!
       sutPlakaSel.innerHTML = assignedPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
       sutPlakaSel.value = assignedPlakalar[0];
       sutPlakaSel.disabled = assignedPlakalar.length === 1;
+      if (lockStatusEl) {
+        lockStatusEl.textContent = assignedPlakalar.length === 1 ? '🔒 Kullanıcı plakasına kilitli' : 'Yetkili plakalar';
+        lockStatusEl.style.color = '#b45309';
+      }
     } else {
+      // YÖNETİCİ (ADMIN): Tüm araçlar arasında geçiş yapabilir
+      const prevSelected = normalizeKey(sutPlakaSel.value);
       sutPlakaSel.innerHTML = allKnownPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
-      sutPlakaSel.value = allKnownPlakalar[0] || '42 ALK 01';
+      sutPlakaSel.value = (prevSelected && allKnownPlakalar.includes(prevSelected)) ? prevSelected : (allKnownPlakalar[0] || '42 ALK 01');
       sutPlakaSel.disabled = false;
+      if (lockStatusEl) {
+        lockStatusEl.textContent = '🔓 Yönetici: Plakalar arası geçiş açık';
+        lockStatusEl.style.color = '#059669';
+      }
     }
 
     const kp = document.getElementById('kantarPlaka');
@@ -1797,6 +2016,8 @@
       allTarifeler = c.allTarifeler || [];
       allUsers = c.allUsers || [];
       allTanimlar = c.allTanimlar || [];
+      allAraclarDb = c.allAraclarDb || [];
+      allAracTanklariDb = c.allAracTanklariDb || [];
       allFiyatDonemleri = c.allFiyatDonemleri || [];
       allSutHistoryCache = c.allSutHistoryCache || [];
       allUrunler = c.allUrunler || [];
@@ -1816,17 +2037,297 @@
   }
 
   function renderTankSelectorButtons() {
-    const plaka = document.getElementById('sutPlaka').value;
-    const tanks = getTanksForPlaka(plaka);
-    const activeTank = parseInt(document.getElementById('sutTankNo').value) || 1;
+    const plaka = normalizeKey(document.getElementById('sutPlaka').value);
+    const tankObjs = getTankObjectsForPlaka(plaka);
+    let activeTank = parseInt(document.getElementById('sutTankNo').value) || 1;
+    if (!tankObjs.some(t => t.tank_no === activeTank)) {
+      activeTank = tankObjs[0]?.tank_no || 1;
+      document.getElementById('sutTankNo').value = String(activeTank);
+    }
     const box = document.getElementById('tankSelectorPills');
     if (!box) return;
-    box.innerHTML = tanks.map((cap, idx) => {
-      const tNo = idx + 1;
-      return `<button type="button" class="tank-pill-btn ${tNo === activeTank ? 'active' : ''}" onclick="selectSutTank(${tNo})">
-        🛢️ Tank ${tNo} <span style="font-size:0.75rem;opacity:0.85;">(${cap.toLocaleString('tr-TR')} L)</span>
+    box.innerHTML = tankObjs.map(t => {
+      return `<button type="button" class="tank-pill-btn ${t.tank_no === activeTank ? 'active' : ''}" onclick="selectSutTank(${t.tank_no})">
+        🛢️ ${t.tank_adi} <span style="font-size:0.75rem;opacity:0.85;">(${t.kapasite_lt.toLocaleString('tr-TR')} L)</span>
       </button>`;
     }).join('');
+  }
+
+  // ==========================================
+  // YÖNETİCİ DASHBOARD (GRAFİKLER & FİLO DURUMU)
+  // ==========================================
+  function jumpToVehicleFromDashboard(plaka) {
+    const sutPlakaSel = document.getElementById('sutPlaka');
+    if (sutPlakaSel) {
+      if (![...sutPlakaSel.options].some(o => o.value === plaka)) {
+        sutPlakaSel.innerHTML += `<option value="${plaka}">${plaka}</option>`;
+      }
+      sutPlakaSel.value = plaka;
+    }
+    const dashDate = document.getElementById('dashTarih')?.value;
+    if (dashDate) document.getElementById('sutTarih').value = dashDate;
+    document.getElementById('sutTankNo').value = '1';
+    renderTankSelectorButtons();
+
+    const toplamaBtn = [...document.getElementById('navTabs').children].find(b => b.dataset.tabId === 'toplama');
+    switchTab('toplama', toplamaBtn);
+  }
+
+  async function loadDashboardData() {
+    if (!isAdminUser() && !hasPerm('dashboard')) return;
+    const tarih = document.getElementById('dashTarih').value || todayStr();
+    const vardiyaFiltre = document.getElementById('dashVardiyaFilter').value || 'TUMU';
+    const tarihLabel = formatTurkishDate(tarih);
+    const oncekiTarih = shiftDateStr(tarih, -1);
+
+    const subEl = document.getElementById('dashSubtitle');
+    if (subEl) subEl.textContent = `${tarihLabel} • ${vardiyaFiltre === 'TUMU' ? 'Sabah + Akşam Vardiyaları' : vardiyaFiltre + ' Vardiyası'}`;
+
+    const start7Days = shiftDateStr(tarih, -6);
+
+    const [
+      { data: daySutRows },
+      { data: weeklySutRows },
+      { data: dayUretimRows },
+      { data: prevUretimRows }
+    ] = await Promise.all([
+      sbClient.from('sut_girisleri').select('*').eq('tarih', tarih),
+      sbClient.from('sut_girisleri').select('tarih, vardiya, plaka, miktar_lt').gte('tarih', start7Days).lte('tarih', tarih),
+      sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih),
+      sbClient.from('yogurt_uretim').select('*').eq('tarih', oncekiTarih)
+    ]);
+
+    const filteredSut = (daySutRows || []).filter(r => vardiyaFiltre === 'TUMU' || r.vardiya === vardiyaFiltre);
+    const allVehicles = getDistinctPlakalar();
+
+    // Genel KPI hesapları
+    let totalMilkLt = 0;
+    let totalAmountTl = 0;
+    const producerSet = new Set();
+    let totalFleetCapLt = 0;
+
+    allVehicles.forEach(p => {
+      totalFleetCapLt += getTanksForPlaka(p).reduce((a, b) => a + b, 0);
+    });
+
+    filteredSut.forEach(r => {
+      const lt = Number(r.miktar_lt || 0);
+      const fiyat = (r.birim_fiyat !== null && r.birim_fiyat !== undefined) ? Number(r.birim_fiyat) : getEffectiveMustahsilPrice(r.mustahsil_id, r.tarih);
+      totalMilkLt += lt;
+      totalAmountTl += lt * fiyat;
+      if (r.mustahsil_id) producerSet.add(r.mustahsil_id);
+    });
+
+    const fleetPct = totalFleetCapLt > 0 ? Math.min(100, Math.round((totalMilkLt / totalFleetCapLt) * 100)) : 0;
+    const avgPrice = totalMilkLt > 0 ? (totalAmountTl / totalMilkLt) : 0;
+
+    document.getElementById('dashKpiGrid').innerHTML = `
+      <div class="dash-kpi-card">
+        <div class="dash-kpi-title">Toplam Toplanan Süt</div>
+        <div class="dash-kpi-value">${totalMilkLt.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L</div>
+        <div class="dash-kpi-sub">${filteredSut.length} teslimat fişi • Ort. ${avgPrice.toFixed(2)} ₺/L</div>
+      </div>
+      <div class="dash-kpi-card amber">
+        <div class="dash-kpi-title">Filo Tank Doluluk Oranı</div>
+        <div class="dash-kpi-value">%${fleetPct}</div>
+        <div class="dash-kpi-sub">${totalMilkLt.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} / ${totalFleetCapLt.toLocaleString('tr-TR')} L kapasite</div>
+      </div>
+      <div class="dash-kpi-card green">
+        <div class="dash-kpi-title">Teslimat Yapan Müstahsil</div>
+        <div class="dash-kpi-value">${producerSet.size} / ${allMustahsiller.length}</div>
+        <div class="dash-kpi-sub">Aktif ${allVehicles.length} toplama aracı</div>
+      </div>
+      <div class="dash-kpi-card indigo">
+        <div class="dash-kpi-title">Günlük Süt Hakediş Tutarı</div>
+        <div class="dash-kpi-value">${totalAmountTl.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺</div>
+        <div class="dash-kpi-sub">Seçili tarih & vardiya toplamı</div>
+      </div>
+    `;
+
+    // Araç & Tank Kartları
+    const vehicleTotalsForChart = [];
+    const vehicleCapsForChart = [];
+
+    document.getElementById('dashFleetCardsGrid').innerHTML = allVehicles.map(plaka => {
+      const vRows = filteredSut.filter(r => normalizeKey(r.plaka) === plaka);
+      const vTotalLt = vRows.reduce((s, r) => s + Number(r.miktar_lt || 0), 0);
+      const tankObjs = getTankObjectsForPlaka(plaka);
+      const vTotalCap = tankObjs.reduce((s, t) => s + t.kapasite_lt, 0);
+      const vProducers = new Set(vRows.map(r => r.mustahsil_id).filter(Boolean)).size;
+      const aracInfo = (allAraclarDb || []).find(a => normalizeKey(a.plaka) === plaka);
+
+      vehicleTotalsForChart.push(vTotalLt);
+      vehicleCapsForChart.push(vTotalCap);
+
+      const tankRowsHtml = tankObjs.map(t => {
+        const tFilled = vRows
+          .filter(r => Number(r.tank_no || 1) === t.tank_no)
+          .reduce((s, r) => s + Number(r.miktar_lt || 0), 0);
+        const pct = t.kapasite_lt > 0 ? Math.min(100, Math.round((tFilled / t.kapasite_lt) * 100)) : 0;
+        const fillClass = pct >= 90 ? 'danger' : (pct >= 70 ? 'warn' : '');
+        return `<div class="fleet-tank-row">
+          <div class="fleet-tank-head">
+            <span>🛢️ ${t.tank_adi}</span>
+            <span>${tFilled.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} / ${t.kapasite_lt.toLocaleString('tr-TR')} L (%${pct})</span>
+          </div>
+          <div class="fleet-tank-bar"><div class="fleet-tank-fill ${fillClass}" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+
+      return `<div class="fleet-vehicle-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
+          <div>
+            <div class="tr-plate-badge" style="font-size:0.95rem;">
+              <div class="tr-plate-blue">TR</div>
+              <div class="tr-plate-text">${plaka}</div>
+            </div>
+            <div style="font-size:0.78rem;color:#64748b;margin-top:4px;font-weight:600;">
+              ${aracInfo?.aciklama || 'Süt Toplama Aracı'} • ${vProducers} Üretici • ${vRows.length} Fiş
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:1.25rem;font-weight:900;color:#059669;">${vTotalLt.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} L</div>
+            <button type="button" class="btn btn-primary btn-sm" style="margin-top:4px;" onclick="jumpToVehicleFromDashboard('${plaka}')">Araca Geç →</button>
+          </div>
+        </div>
+        ${tankRowsHtml}
+      </div>`;
+    }).join('');
+
+    // Grafik 1: Araçlara Göre Süt vs Kapasite Bar Chart
+    const barCtx = document.getElementById('dashVehicleBarChart');
+    if (barCtx && typeof Chart !== 'undefined') {
+      if (dashVehicleChartInstance) dashVehicleChartInstance.destroy();
+      dashVehicleChartInstance = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: allVehicles,
+          datasets: [
+            {
+              label: 'Toplanan Süt (L)',
+              data: vehicleTotalsForChart,
+              backgroundColor: '#0f4c81',
+              borderRadius: 6
+            },
+            {
+              label: 'Toplam Tank Kapasitesi (L)',
+              data: vehicleCapsForChart,
+              backgroundColor: '#cbd5e1',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    // Grafik 2: Son 7 Günlük Sabah vs Akşam Trendi
+    const trendCtx = document.getElementById('dashWeeklyTrendChart');
+    if (trendCtx && typeof Chart !== 'undefined') {
+      const labels7 = [];
+      const sabah7 = [];
+      const aksam7 = [];
+      for (let i = 6; i >= 0; i--) {
+        const dStr = shiftDateStr(tarih, -i);
+        const dt = new Date(dStr + 'T12:00:00');
+        labels7.push(dt.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }));
+        const rowsDay = (weeklySutRows || []).filter(r => r.tarih === dStr);
+        sabah7.push(rowsDay.filter(r => r.vardiya === 'SABAH').reduce((s, r) => s + Number(r.miktar_lt || 0), 0));
+        aksam7.push(rowsDay.filter(r => r.vardiya === 'AKSAM').reduce((s, r) => s + Number(r.miktar_lt || 0), 0));
+      }
+      if (dashWeeklyChartInstance) dashWeeklyChartInstance.destroy();
+      dashWeeklyChartInstance = new Chart(trendCtx, {
+        type: 'line',
+        data: {
+          labels: labels7,
+          datasets: [
+            {
+              label: 'Sabah Vardiyası (L)',
+              data: sabah7,
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.15)',
+              tension: 0.35,
+              fill: true
+            },
+            {
+              label: 'Akşam Vardiyası (L)',
+              data: aksam7,
+              borderColor: '#0f4c81',
+              backgroundColor: 'rgba(15, 76, 129, 0.15)',
+              tension: 0.35,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    // Grafik 3: Üretim & Süt Dağılımı Doughnut
+    const prodCtx = document.getElementById('dashProductDoughnutChart');
+    if (prodCtx && typeof Chart !== 'undefined') {
+      const mayalananBugun = (dayUretimRows || []).reduce((s, u) => s + Number(u.mayalanan_sut_lt || 0), 0);
+      const mayalananDun = (prevUretimRows || []).reduce((s, u) => s + Number(u.mayalanan_sut_lt || 0), 0);
+      const cikanYogurtKg = (dayUretimRows || []).reduce((s, u) => s + (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9), 0);
+
+      if (dashProductChartInstance) dashProductChartInstance.destroy();
+      dashProductChartInstance = new Chart(prodCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Bugün Toplanan Süt (L)', 'Bugün Mayalanan Süt (L)', 'Bugün Çıkan Yoğurt (Kg)'],
+          datasets: [{
+            data: [totalMilkLt, mayalananBugun, cikanYogurtKg],
+            backgroundColor: ['#0f4c81', '#d97706', '#059669'],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right' },
+            title: {
+              display: true,
+              text: mayalananDun > 0 ? `Dün Mayalanan: ${mayalananDun.toFixed(0)} L → Bugün Yoğurt: ${cikanYogurtKg.toFixed(0)} Kg` : 'Günlük Süt & Yoğurt Hacmi'
+            }
+          }
+        }
+      });
+    }
+
+    // En Çok Süt Teslim Eden Müstahsiller Tablosu
+    const mstSumMap = {};
+    const mstPlakaMap = {};
+    filteredSut.forEach(r => {
+      if (!r.mustahsil_id) return;
+      mstSumMap[r.mustahsil_id] = (mstSumMap[r.mustahsil_id] || 0) + Number(r.miktar_lt || 0);
+      mstPlakaMap[r.mustahsil_id] = r.plaka || '-';
+    });
+
+    const topList = Object.entries(mstSumMap)
+      .map(([id, lt]) => ({ id, lt, mst: allMustahsiller.find(m => m.id === id) || {} }))
+      .sort((a, b) => b.lt - a.lt)
+      .slice(0, 7);
+
+    document.getElementById('dashTopProducersBody').innerHTML = topList.length
+      ? topList.map((item, idx) => `<tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td><strong>${item.mst.ad_soyad || '-'}</strong> <small style="color:#64748b;">(${item.mst.cari_kodu || ''})</small></td>
+          <td><span class="badge badge-blue">${item.mst.grup || 'GENEL'}</span></td>
+          <td><span class="badge badge-navy">${mstPlakaMap[item.id] || '-'}</span></td>
+          <td><strong style="color:#059669;">${item.lt.toFixed(1)} L</strong></td>
+        </tr>`).join('')
+      : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Seçili tarih ve vardiyada henüz teslimat kaydı yok.</td></tr>';
   }
 
   // ==========================================
@@ -2103,14 +2604,29 @@
     if (editId) {
       const { error } = await sbClient.from('sistem_tanimlari').update({ deger: encodedVal }).eq('id', editId);
       if (error) return showToast('Araç güncelleme hatası: ' + error.message, true);
-      cancelPlakaEdit();
-      showToast(`"${plaka}" (${tanks.length} tank) güncellendi.`);
     } else {
       const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'PLAKA', deger: encodedVal }]);
       if (error) return showToast('Araç ekleme hatası: ' + error.message, true);
-      cancelPlakaEdit();
-      showToast(`"${plaka}" (${tanks.length} tanklı) oluşturuldu.`);
     }
+
+    // Ayrıca Supabase 'araclar' & 'arac_tanklari' tablolarını da senkronize tut
+    try {
+      const { data: aracRow } = await sbClient.from('araclar').upsert([{ plaka, aktif: true }], { onConflict: 'plaka' }).select().single();
+      if (aracRow?.id) {
+        await sbClient.from('arac_tanklari').delete().eq('arac_id', aracRow.id);
+        const tankInserts = tanks.map((cap, idx) => ({
+          arac_id: aracRow.id,
+          tank_no: idx + 1,
+          tank_adi: `Tank ${idx + 1}`,
+          kapasite_lt: cap,
+          aktif: true
+        }));
+        await sbClient.from('arac_tanklari').insert(tankInserts);
+      }
+    } catch (_) {}
+
+    cancelPlakaEdit();
+    showToast(`"${plaka}" (${tanks.length} tank) kaydedildi.`);
     await refreshMasterData();
   }
 
@@ -2195,7 +2711,7 @@
   }
 
   // ==========================================
-  // SAHA SÜT TOPLAMA (miktar_lt)
+  // SAHA SÜT TOPLAMA (miktar_lt) - PLAKA TUTARLILIĞI DÜZELTİLDİ
   // ==========================================
   function clearMustahsilSearch() {
     document.getElementById('sutGrupFiltre').value = '';
@@ -2226,6 +2742,16 @@
     checkMustahsilAnomalyPreview();
   }
 
+  function resolveActiveCollectionPlate() {
+    const assigned = currentUser?.atanan_plaka
+      ? currentUser.atanan_plaka.split(',').map(p => normalizeKey(p)).filter(Boolean)
+      : [];
+    if (!isAdminUser() && assigned.length === 1) {
+      return assigned[0];
+    }
+    return normalizeKey(document.getElementById('sutPlaka')?.value) || assigned[0] || '42 ALK 01';
+  }
+
   async function saveSutGirisi() {
     const mustahsilId = document.getElementById('sutMustahsil').value;
     const miktarLt = parseFloat(document.getElementById('sutMiktar').value);
@@ -2235,9 +2761,7 @@
 
     if (!mustahsilId || isNaN(miktarLt) || miktarLt <= 0) return showToast('Geçerli müstahsil ve süt miktarı (Litre) girin.', true);
 
-    const userPlakalar = currentUser?.atanan_plaka ? currentUser.atanan_plaka.split(',').map(p => p.trim().toUpperCase()).filter(Boolean) : [];
-    const seciliPlaka = document.getElementById('sutPlaka').value.trim().toUpperCase();
-    const kayitPlaka = userPlakalar[0] || seciliPlaka || '42 ALK 01';
+    const kayitPlaka = resolveActiveCollectionPlate();
     const gecerliFiyat = getEffectiveMustahsilPrice(mustahsilId, tarih);
     const toplamaSaati = nowTimeStr();
     const anomaly = evaluateMilkAnomaly(mustahsilId, miktarLt);
@@ -2262,7 +2786,7 @@
       allSutHistoryCache.unshift({ mustahsil_id: mustahsilId, miktar_lt: miktarLt, tarih });
       document.getElementById('sutMiktar').value = '';
       document.getElementById('anomalyPreviewBox').innerHTML = '';
-      showToast(`📴 Çevrimdışı kaydedildi (${toplamaSaati} • ${miktarLt} L • Tank ${tankNo}).`);
+      showToast(`📴 Çevrimdışı kaydedildi (${toplamaSaati} • ${kayitPlaka} • ${miktarLt} L • Tank ${tankNo}).`);
       loadSutGirisleri();
       return;
     }
@@ -2290,14 +2814,27 @@
   async function loadSutGirisleri() {
     const tarih = document.getElementById('sutTarih').value;
     const vardiya = document.getElementById('sutVardiya').value;
-    const plakaFilter = document.getElementById('sutPlaka').value.trim().toUpperCase();
+    const plakaFilter = resolveActiveCollectionPlate();
+
+    // Alt select ile üst özet ve hızlı giriş rozeti her zaman aynı plakayı gösterir
+    const sutPlakaSel = document.getElementById('sutPlaka');
+    if (sutPlakaSel && normalizeKey(sutPlakaSel.value) !== plakaFilter) {
+      sutPlakaSel.value = plakaFilter;
+    }
 
     const titleEl = document.getElementById('navyCardTitle');
     const dateEl = document.getElementById('navyDateDisplay');
     const plateEl = document.getElementById('navyPlateDisplay');
+    const formBadgeEl = document.getElementById('activeFormVehicleBadge');
+    const listTitleEl = document.getElementById('sutListPlakaBaslik');
+
     if (titleEl) titleEl.textContent = `TOPLAMA ÖZETİ • ${vardiya === 'SABAH' ? 'SABAH VARDİYASI' : 'AKŞAM VARDİYASI'}`;
     if (dateEl) dateEl.textContent = formatTurkishDate(tarih);
-    if (plateEl) plateEl.textContent = plakaFilter || 'TÜM ARAÇLAR';
+    if (plateEl) plateEl.textContent = plakaFilter;
+    if (formBadgeEl) formBadgeEl.textContent = `🚛 ${plakaFilter}`;
+    if (listTitleEl) listTitleEl.textContent = plakaFilter;
+
+    renderTankSelectorButtons();
 
     let dbRows = [];
     if (navigator.onLine) {
@@ -2313,30 +2850,32 @@
     }
 
     const offlineRows = getOfflineQueue()
-      .filter(q => q.tarih === tarih && q.vardiya === vardiya && (!plakaFilter || q.plaka === plakaFilter))
+      .filter(q => q.tarih === tarih && q.vardiya === vardiya && (!plakaFilter || normalizeKey(q.plaka) === plakaFilter))
       .map(q => ({ ...q, _isOffline: true }));
 
     const rows = [...offlineRows, ...dbRows];
-    const tanks = getTanksForPlaka(plakaFilter);
-    const tankTotals = tanks.map(() => 0);
+    const tankObjs = getTankObjectsForPlaka(plakaFilter);
+    const tankTotals = {};
+    tankObjs.forEach(t => { tankTotals[t.tank_no] = 0; });
     const distinctProducers = new Set();
 
     rows.forEach(r => {
       if (r.mustahsil_id) distinctProducers.add(r.mustahsil_id);
-      const tIdx = Math.max(0, Math.min(tanks.length - 1, (parseInt(r.tank_no) || 1) - 1));
-      tankTotals[tIdx] += Number(r.miktar_lt || 0);
+      const tNo = parseInt(r.tank_no) || 1;
+      if (tankTotals[tNo] !== undefined) tankTotals[tNo] += Number(r.miktar_lt || 0);
+      else if (tankObjs.length) tankTotals[tankObjs[0].tank_no] += Number(r.miktar_lt || 0);
     });
 
     const activeTankNo = parseInt(document.getElementById('sutTankNo').value) || 1;
     const navyTankBox = document.getElementById('navyTankList');
     if (navyTankBox) {
-      navyTankBox.innerHTML = tanks.map((cap, idx) => {
-        const tNo = idx + 1;
-        const filled = tankTotals[idx] || 0;
+      navyTankBox.innerHTML = tankObjs.map(t => {
+        const filled = tankTotals[t.tank_no] || 0;
+        const cap = t.kapasite_lt;
         const pct = cap > 0 ? Math.min(100, Math.round((filled / cap) * 100)) : 0;
-        return `<div class="tank-row-item ${tNo === activeTankNo ? 'selected-tank' : ''}" onclick="selectSutTank(${tNo})">
+        return `<div class="tank-row-item ${t.tank_no === activeTankNo ? 'selected-tank' : ''}" onclick="selectSutTank(${t.tank_no})">
           <div class="tank-row-head">
-            <span>Tank ${tNo} ${tNo === activeTankNo ? '• (Aktif Seçili)' : ''}</span>
+            <span>${t.tank_adi} ${t.tank_no === activeTankNo ? '• (Aktif Seçili)' : ''}</span>
             <span>${filled.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} / ${cap.toLocaleString('tr-TR')} L • %${pct}</span>
           </div>
           <div class="tank-bar-bg"><div class="tank-bar-fill ${filled > cap ? 'full-danger' : ''}" style="width:${pct}%"></div></div>
@@ -2348,7 +2887,7 @@
     let topLt = 0, topTutar = 0;
     const tbody = document.getElementById('sutListBody');
 
-    tbody.innerHTML = rows.map(r => {
+    tbody.innerHTML = rows.length ? rows.map(r => {
       const m = allMustahsiller.find(x => x.id === r.mustahsil_id) || {};
       const lt = Number(r.miktar_lt || 0);
       const fiyat = (r.birim_fiyat !== null && r.birim_fiyat !== undefined) ? Number(r.birim_fiyat) : getEffectiveMustahsilPrice(r.mustahsil_id, r.tarih);
@@ -2379,7 +2918,7 @@
                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSutGirisi('${r.id}')">Sil</button>`}
         </td>
       </tr>`;
-    }).join('');
+    }).join('') : `<tr><td colspan="${showFinans ? 9 : 7}" style="text-align:center;color:#64748b;padding:16px;">${plakaFilter} aracı için bu tarih ve vardiyada henüz süt kaydı bulunmuyor.</td></tr>`;
 
     const prodEl = document.getElementById('navyProducerCount');
     const milkEl = document.getElementById('navyTotalMilk');
@@ -2388,7 +2927,7 @@
 
     const ortFiyat = topLt > 0 ? (topTutar / topLt) : 0;
     document.getElementById('sutOzetKpi').innerHTML = `
-      <div class="kpi-box"><div class="lbl">Vardiya Toplanan Süt</div><div class="val">${topLt.toFixed(1)} L</div></div>
+      <div class="kpi-box"><div class="lbl">${plakaFilter} Vardiya Toplanan Süt</div><div class="val">${topLt.toFixed(1)} L</div></div>
       ${showFinans ? `
         <div class="kpi-box"><div class="lbl">Ağırlıklı Ort. Süt Fiyatı</div><div class="val">${ortFiyat.toFixed(2)} ₺/L</div></div>
         <div class="kpi-box"><div class="lbl">Vardiya Süt Hakedişi</div><div class="val">${topTutar.toFixed(2)} ₺</div></div>
@@ -2425,6 +2964,7 @@
     const plakaSel = document.getElementById('editSutPlaka');
     if (data.plaka && ![...plakaSel.options].some(o => o.value === data.plaka)) plakaSel.innerHTML += `<option value="${data.plaka}">${data.plaka}</option>`;
     plakaSel.value = data.plaka;
+    plakaSel.disabled = !isAdmin;
 
     document.getElementById('editSutModal').classList.remove('hidden');
   }
@@ -2440,7 +2980,7 @@
     const mustahsilId = document.getElementById('editSutMustahsil').value;
     const miktarLt = parseFloat(document.getElementById('editSutMiktar').value);
     const fiyat = parseFloat(document.getElementById('editSutFiyat').value);
-    const plaka = document.getElementById('editSutPlaka').value;
+    const plaka = isAdmin ? document.getElementById('editSutPlaka').value : resolveActiveCollectionPlate();
     const tankNo = parseInt(document.getElementById('editSutTank').value) || 1;
 
     if (!mustahsilId || isNaN(miktarLt) || miktarLt <= 0) return showToast('Geçerli müstahsil ve süt miktarı (L) girin.', true);
@@ -2465,7 +3005,7 @@
   }
 
   // ==========================================
-  // MERKEZ KANTAR (kantar_lt) & SÜZME YOĞURT (mayalanan_sut_lt + KG + STOK)
+  // MERKEZ KANTAR & SÜZME YOĞURT ÜRETİM
   // ==========================================
   async function saveKantar() {
     const tarih = document.getElementById('depoTarih').value;
@@ -2640,7 +3180,7 @@
       sbClient.from('yogurt_uretim_kalemleri').select('id').eq('urun_id', urunId).limit(1),
       sbClient.from('urun_stok_hareketleri').select('id').eq('urun_id', urunId).limit(1)
     ]);
-    if (e1 || e2) return true; // Hata durumunda rapor bütünlüğünü korumak için silmeyi engelle
+    if (e1 || e2) return true;
     return ((kalemler && kalemler.length > 0) || (hareketler && hareketler.length > 0));
   }
 
@@ -3241,7 +3781,7 @@
   }
 
   // ==========================================
-  // MÜSTAHSİL CRUD & TOPLU RAPOR (miktar_lt)
+  // MÜSTAHSİL CRUD & TOPLU RAPOR
   // ==========================================
   async function saveMustahsil() {
     const cari = document.getElementById('mCari').value.trim();
