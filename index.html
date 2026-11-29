@@ -32,9 +32,7 @@
       --card: #ffffff;
       --primary: #0f4c81;
       --primary-dark: #093256;
-      --navy-card: #172a45;
       --accent: #059669;
-      --gold: #f59e0b;
       --danger: #dc2626;
       --warning: #d97706;
       --text: #0f172a;
@@ -127,7 +125,6 @@
     }
     .card-header-flex h3 { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
 
-    /* MODERN TANK & TOPLAMA DASHBOARD KARTI (GÖRSEL TASARIM) */
     .route-status-bar {
       display: flex;
       justify-content: space-between;
@@ -180,18 +177,8 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    .navy-title-lbl {
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: #f59e0b;
-      text-transform: uppercase;
-    }
-    .navy-date-sub {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
+    .navy-title-lbl { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.8px; color: #f59e0b; text-transform: uppercase; }
+    .navy-date-sub { font-size: 0.92rem; color: #cbd5e1; margin-top: 2px; }
     .tr-plate-badge {
       display: inline-flex;
       align-items: stretch;
@@ -203,20 +190,9 @@
       font-weight: 900;
       font-size: 1.05rem;
       letter-spacing: 0.8px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
     }
-    .tr-plate-blue {
-      background: #1d4ed8;
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 4px 6px;
-      display: flex;
-      align-items: flex-end;
-    }
-    .tr-plate-text {
-      padding: 6px 14px;
-    }
+    .tr-plate-blue { background: #1d4ed8; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 4px 6px; display: flex; align-items: flex-end; }
+    .tr-plate-text { padding: 6px 14px; }
     .navy-metrics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -225,26 +201,12 @@
       border-bottom: 1px solid rgba(255,255,255,0.12);
       margin-bottom: 16px;
     }
-    .navy-metric-lbl {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #94a3b8;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-    .navy-metric-val {
-      font-size: 1.75rem;
-      font-weight: 900;
-      margin-top: 2px;
-    }
+    .navy-metric-lbl { font-size: 0.75rem; font-weight: 700; color: #94a3b8; letter-spacing: 0.5px; text-transform: uppercase; }
+    .navy-metric-val { font-size: 1.75rem; font-weight: 900; margin-top: 2px; }
     .navy-metric-val.gold { color: #fbbf24; }
     .navy-metric-val.white { color: #ffffff; }
 
-    .tank-list-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .tank-list-wrap { display: flex; flex-direction: column; gap: 12px; }
     .tank-row-item {
       background: rgba(255,255,255,0.05);
       border: 1.5px solid rgba(255,255,255,0.1);
@@ -254,38 +216,13 @@
       transition: 0.15s;
     }
     .tank-row-item:hover { background: rgba(255,255,255,0.09); }
-    .tank-row-item.selected-tank {
-      border-color: #f59e0b;
-      background: rgba(245, 158, 11, 0.14);
-    }
-    .tank-row-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-    .tank-bar-bg {
-      width: 100%;
-      height: 9px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .tank-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .tank-row-item.selected-tank { border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); }
+    .tank-row-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; margin-bottom: 7px; }
+    .tank-bar-bg { width: 100%; height: 9px; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden; }
+    .tank-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 999px; transition: width 0.25s ease; }
     .tank-bar-fill.full-danger { background: linear-gradient(90deg, #ef4444, #f87171); }
 
-    .tank-selector-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .tank-selector-pills { display: flex; gap: 8px; flex-wrap: wrap; }
     .tank-pill-btn {
       flex: 1;
       min-width: 90px;
@@ -300,11 +237,7 @@
       text-align: center;
       transition: 0.15s;
     }
-    .tank-pill-btn.active {
-      background: #172a45;
-      border-color: #172a45;
-      color: #fbbf24;
-    }
+    .tank-pill-btn.active { background: #172a45; border-color: #172a45; color: #fbbf24; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
@@ -324,11 +257,7 @@
     input:disabled, select:disabled { background: #f1f5f9; color: #334155; font-weight: 700; cursor: not-allowed; }
     .input-xl { font-size: 1.35rem; font-weight: 700; padding: 14px; text-align: center; }
 
-    .date-nav-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .date-nav-group { display: inline-flex; align-items: center; gap: 4px; }
     .date-nav-btn {
       border: 1.5px solid var(--border);
       background: #f8fafc;
@@ -338,38 +267,10 @@
       font-weight: 800;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: 0.15s;
       line-height: 1;
     }
-    .date-nav-btn:hover:not(:disabled) {
-      background: #e2e8f0;
-      border-color: var(--primary);
-    }
-    .date-nav-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .vardiya-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .vardiya-btn {
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      background: #f8fafc;
-      color: #334155;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .vardiya-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .date-nav-btn:hover:not(:disabled) { background: #e2e8f0; border-color: var(--primary); }
+    .date-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .perm-grid {
       display: grid;
@@ -381,15 +282,7 @@
       border: 1px solid #e2e8f0;
       margin: 8px 0 14px;
     }
-    .perm-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #1e293b;
-      cursor: pointer;
-    }
+    .perm-item { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; color: #1e293b; cursor: pointer; }
     .perm-item input { width: 17px; height: 17px; cursor: pointer; }
 
     .btn {
@@ -415,43 +308,13 @@
     .btn-outline:hover { background: #f8fafc; }
     .btn-lg { width: 100%; padding: 14px; font-size: 1.05rem; }
 
-    .kpi-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px;
-    }
+    .kpi-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
     .kpi-box .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .kpi-box .val { font-size: 1.35rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
 
-    .alert-danger {
-      background: #fef2f2;
-      border: 2px solid var(--danger);
-      color: #991b1b;
-      padding: 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      margin: 12px 0;
-    }
-    .alert-ok {
-      background: #ecfdf5;
-      border: 1.5px solid #10b981;
-      color: #065f46;
-      padding: 12px;
-      border-radius: 10px;
-      font-weight: 600;
-      margin: 12px 0;
-    }
-    .info-banner {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
+    .alert-danger { background: #fef2f2; border: 2px solid var(--danger); color: #991b1b; padding: 14px; border-radius: 10px; font-weight: 700; margin: 12px 0; }
+    .alert-ok { background: #ecfdf5; border: 1.5px solid #10b981; color: #065f46; padding: 12px; border-radius: 10px; font-weight: 600; margin: 12px 0; }
+    .info-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; margin-bottom: 12px; line-height: 1.45; }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
     th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: middle; }
@@ -459,26 +322,14 @@
     tr:nth-child(even) { background: #f8fafc; }
     tr.anomaly-row { background: #fef2f2 !important; }
 
-    .badge {
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      display: inline-block;
-      margin: 2px 2px 2px 0;
-    }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin: 2px 2px 2px 0; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
     .badge-red { background: #fee2e2; color: #b91c1c; }
     .badge-green { background: #dcfce7; color: #15803d; }
     .badge-amber { background: #fef3c7; color: #b45309; }
     .badge-navy { background: #e2e8f0; color: #0f172a; }
 
-    .chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .chip-item {
       display: inline-flex;
       align-items: center;
@@ -491,14 +342,7 @@
       font-weight: 700;
       color: #0f172a;
     }
-    .chip-btn {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      font-size: 0.85rem;
-      padding: 2px 4px;
-      border-radius: 4px;
-    }
+    .chip-btn { border: none; background: transparent; cursor: pointer; font-size: 0.85rem; padding: 2px 4px; border-radius: 4px; }
     .chip-btn:hover { background: #e2e8f0; }
 
     .modal-backdrop {
@@ -521,11 +365,6 @@
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
-      animation: modalFadeIn 0.16s ease-out;
-    }
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .modal-header {
       padding: 16px 20px;
@@ -537,16 +376,7 @@
       border-radius: 14px 14px 0 0;
     }
     .modal-header h3 { color: var(--primary); font-size: 1.08rem; margin: 0; }
-    .modal-close {
-      background: transparent;
-      border: none;
-      font-size: 1.35rem;
-      line-height: 1;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
+    .modal-close { background: transparent; border: none; font-size: 1.35rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px 8px; border-radius: 6px; }
     .modal-close:hover { background: #e2e8f0; color: var(--text); }
     .modal-body { padding: 20px; }
     .modal-footer {
@@ -560,9 +390,7 @@
       border-radius: 0 0 14px 14px;
     }
 
-    .mobile-sticky-qr-bar {
-      display: none;
-    }
+    .mobile-sticky-qr-bar { display: none; }
     @media (max-width: 768px) {
       body { padding-bottom: 76px; }
       .mobile-sticky-qr-bar {
@@ -631,10 +459,8 @@
 <div id="appView" class="container hidden">
   <div class="tabs" id="navTabs"></div>
 
-  <!-- 1. SAHA SÜT TOPLAMA (MOBİL ÖNCELİKLİ HIZLI GİRİŞ + TANK KARTI) -->
+  <!-- 1. SAHA SÜT TOPLAMA (LİTRE) -->
   <div id="tab-toplama" class="tab-panel hidden">
-
-    <!-- Üst Bağlantı & Senkronizasyon Çubuğu -->
     <div class="route-status-bar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="routeNetPill" class="net-pill net-online">📶 Çevrimiçi</span>
@@ -646,14 +472,12 @@
       </div>
     </div>
 
-    <!-- 1. EN ÜSTTE: TELEFON İÇİN HIZLI QR OKUTMA, MÜSTAHSİL & SÜT GİRİŞİ -->
     <div class="card" style="border:2px solid #0f4c81;padding:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-        <h3 style="border:none;margin:0;padding:0;font-size:1.05rem;">⚡ Hızlı Süt Girişi</h3>
+        <h3 style="border:none;margin:0;padding:0;font-size:1.05rem;">⚡ Hızlı Süt Girişi (Litre)</h3>
         <button type="button" class="btn btn-primary" style="padding:10px 16px;font-size:0.95rem;" onclick="openQrScanner()">📷 QR Okut</button>
       </div>
 
-      <!-- Müstahsil Hızlı Arama & Seçim (QR okutmadığında veya manuel seçimde) -->
       <div style="margin-bottom:12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
           <label style="margin:0;color:#0f4c81;">🔎 Müşteri / Müstahsil Hızlı Ara & Seç</label>
@@ -669,33 +493,29 @@
         <select id="sutMustahsil" onchange="checkMustahsilAnomalyPreview()" style="font-size:1rem;font-weight:700;padding:12px;border-color:#0f4c81;"></select>
       </div>
 
-      <!-- Tank Seçimi -->
       <div style="margin-bottom:12px;">
-        <label>Boşaltılacak Tank</label>
+        <label>Boşaltılacak Tank (Litre)</label>
         <input type="hidden" id="sutTankNo" value="1" />
         <div id="tankSelectorPills" class="tank-selector-pills"></div>
       </div>
 
-      <!-- Miktar & Kaydet -->
       <div class="grid-2" style="align-items:end;gap:10px;">
         <div>
-          <label>Süt Miktarı (KG / Litre)</label>
+          <label>Süt Miktarı (Litre / L)</label>
           <input type="number" step="0.1" inputmode="decimal" id="sutMiktar" class="input-xl" placeholder="0.0" oninput="checkMustahsilAnomalyPreview()" />
         </div>
         <div>
-          <button class="btn btn-success btn-lg" style="padding:15px;font-size:1.08rem;" onclick="saveSutGirisi()">✅ Süt Kaydını Kaydet</button>
+          <button class="btn btn-success btn-lg" style="padding:15px;font-size:1.08rem;" onclick="saveSutGirisi()">✅ Süt Kaydını Kaydet (L)</button>
         </div>
       </div>
 
-      <!-- Anormal Süt Artışı Canlı Uyarı Alanı -->
       <div id="anomalyPreviewBox"></div>
     </div>
 
-    <!-- 2. HEMEN ALTINDA: LACİVERT TANK DOLULUK & VARDİYA ÖZET KARTI -->
     <div class="navy-summary-card">
       <div class="navy-top-row">
         <div>
-          <div class="navy-title-lbl" id="navyCardTitle">BUGÜNKÜ TOPLAMA • SABAH VARDİYASI</div>
+          <div class="navy-title-lbl" id="navyCardTitle">TOPLAMA ÖZETİ • SABAH VARDİYASI</div>
           <div class="navy-date-sub" id="navyDateDisplay">-</div>
         </div>
         <div class="tr-plate-badge">
@@ -710,7 +530,7 @@
           <div class="navy-metric-val gold" id="navyProducerCount">0 / 0</div>
         </div>
         <div>
-          <div class="navy-metric-lbl">TOPLAM SÜT</div>
+          <div class="navy-metric-lbl">TOPLAM SÜT (LİTRE)</div>
           <div class="navy-metric-val white" id="navyTotalMilk">0,0 <span style="font-size:1rem;font-weight:700;">L</span></div>
         </div>
       </div>
@@ -718,7 +538,6 @@
       <div id="navyTankList" class="tank-list-wrap"></div>
     </div>
 
-    <!-- 3. TARİH, OTOMATİK VARDİYA BİLGİSİ & ARAÇ PLAKASI AYARI -->
     <input type="hidden" id="sutVardiya" value="SABAH" />
     <div class="card" style="padding:14px;">
       <div class="grid-3" style="gap:10px;align-items:center;">
@@ -744,10 +563,9 @@
       </div>
     </div>
 
-    <!-- Toplanan Süt Listesi -->
     <div class="card">
       <div class="card-header-flex">
-        <h3>Seçili Vardiya Toplanan Süt Listesi</h3>
+        <h3>Seçili Vardiya Toplanan Süt Listesi (Litre)</h3>
         <span style="font-size:0.82rem;color:#64748b;">Anormal artış olan kayıtlar kırmızı ile işaretlenir.</span>
       </div>
       <div id="sutOzetKpi" class="grid-3" style="margin-bottom:10px;"></div>
@@ -760,7 +578,7 @@
               <th>Müstahsil Adı</th>
               <th>Grup</th>
               <th>Plaka / Tank</th>
-              <th>Miktar (Kg)</th>
+              <th>Miktar (L)</th>
               <th class="finans-yetki">Birim Fiyat</th>
               <th class="finans-yetki">Hakediş</th>
               <th>İşlem</th>
@@ -771,19 +589,17 @@
       </div>
     </div>
 
-    <!-- MOBİL SABİT ALT HIZLI QR ÇUBUĞU -->
     <div id="mobileStickyQrBar" class="mobile-sticky-qr-bar">
       <button type="button" class="btn btn-primary" style="flex:2;padding:13px;font-size:1rem;border-radius:10px;" onclick="openQrScanner()">📷 Hızlı QR Okut</button>
       <button type="button" class="btn btn-outline" style="flex:1;padding:13px;font-size:0.9rem;border-radius:10px;" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ Üste Çık</button>
     </div>
   </div>
 
-  <!-- 2. MERKEZ KANTAR & SÜZME YOĞURT ÜRETİM -->
+  <!-- 2. MERKEZ KANTAR (LİTRE) & SÜZME YOĞURT ÜRETİM (LİTRE SÜT + KG ÜRÜN/STOK) -->
   <div id="tab-depo" class="tab-panel hidden">
-    <!-- Depo Stok Özet Kartı -->
     <div class="card" style="border:2px solid #0f4c81;">
       <div class="card-header-flex">
-        <h3>🏭 Merkez Depo Süt Stok & Hareket Özeti</h3>
+        <h3>🏭 Merkez Depo Süt Stok & Hareket Özeti (Litre)</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <select id="depoFilterSelect" onchange="loadDepoData()" style="width:auto;font-weight:700;border-color:#0f4c81;">
             <option value="TUMU">Tüm Merkez Depolar</option>
@@ -804,9 +620,8 @@
       <div id="depoBazliStokCards" class="grid-4" style="margin-top:12px;"></div>
     </div>
 
-    <!-- Merkez Kantar Tartımı -->
     <div class="card">
-      <h3>⚖️ Merkez Kantar Tartımı (Depoya Süt Girişi) & Plaka Fark Kontrolü</h3>
+      <h3>⚖️ Merkez Kantar Tartımı (Litre) & Plaka Fark Kontrolü</h3>
       <div class="grid-4" style="margin-bottom:12px;">
         <div>
           <label>Boşaltılacak Merkez Depo *</label>
@@ -817,15 +632,15 @@
           <select id="kantarPlaka"></select>
         </div>
         <div>
-          <label>Merkez Kantar Tartımı — Depoya Giren (Kg)</label>
-          <input type="number" step="0.1" id="kantarKg" placeholder="0.0" />
+          <label>Merkez Kantar — Depoya Giren (Litre)</label>
+          <input type="number" step="0.1" id="kantarLt" placeholder="0.0" />
         </div>
         <div>
           <label>Açıklama / Fire Notu</label>
           <input type="text" id="kantarNot" placeholder="Varsa fark açıklaması..." />
         </div>
       </div>
-      <button class="btn btn-primary btn-lg" onclick="saveKantar()">Kantar Tartımını Kaydet (Depoya Al)</button>
+      <button class="btn btn-primary btn-lg" onclick="saveKantar()">Kantar Tartımını Kaydet (Litre)</button>
 
       <div style="overflow-x:auto;margin-top:12px;">
         <table>
@@ -833,9 +648,9 @@
             <tr>
               <th>Hedef Depo</th>
               <th>Plaka</th>
-              <th>Saha Toplamı (Kg)</th>
-              <th>Merkez Kantar / Giren (Kg)</th>
-              <th>Fark (Kg)</th>
+              <th>Saha Toplamı (L)</th>
+              <th>Merkez Kantar (L)</th>
+              <th>Fark (L)</th>
               <th>Not</th>
             </tr>
           </thead>
@@ -844,11 +659,10 @@
       </div>
     </div>
 
-    <!-- 1. ADIM: SÜT MAYALAMA (DEPODAN SÜT ÇIKIŞI) -->
     <div class="card" style="border-left:5px solid #d97706;">
-      <h3>🥛 1. Adım: Süt Mayalama (Depodan Süt Çıkışı — Seçili Tarih)</h3>
+      <h3>🥛 1. Adım: Süt Mayalama (Depodan Süt Çıkışı — Litre)</h3>
       <div class="info-banner" style="margin-bottom:10px;">
-        <strong>Üretim Akışı:</strong> Seçili tarihte mayalamaya alınan çiğ süt depodan düşülür. Mayalanan bu sütün kovalara dolumu ve randıman hesabı <strong>ertesi gün (1 gün sonra)</strong> yapılır.
+        <strong>Üretim Akışı:</strong> Seçili tarihte mayalamaya alınan çiğ süt (<strong>Litre</strong>) depodan düşülür. Dolum ve randıman hesabı <strong>ertesi gün (1 gün sonra)</strong> <strong>Kg</strong> üzerinden yapılır.
       </div>
       <div class="grid-3" style="margin-bottom:12px;align-items:end;">
         <div>
@@ -856,11 +670,11 @@
           <select id="mayalamaDepoSelect"></select>
         </div>
         <div>
-          <label>Mayalanan Çiğ Süt — Depodan Çıkan (Kg) *</label>
+          <label>Mayalanan Çiğ Süt — Depodan Çıkan (Litre) *</label>
           <input type="number" step="0.1" id="mayalananSut" placeholder="Örn: 1600" />
         </div>
         <div>
-          <button class="btn btn-warning btn-lg" onclick="saveMayalama()">Mayalama Kaydını Kaydet (Depodan Düş)</button>
+          <button class="btn btn-warning btn-lg" onclick="saveMayalama()">Mayalama Kaydını Kaydet (Litre)</button>
         </div>
       </div>
 
@@ -871,10 +685,10 @@
               <th>Mayalama Tarihi</th>
               <th>Vardiya</th>
               <th>Çekilen Depo</th>
-              <th>Mayalanan Süt (Kg)</th>
+              <th>Mayalanan Süt (L)</th>
               <th>Dolum / Mamül Tarihi</th>
-              <th>Ertesi Gün Çıkan Yoğurt</th>
-              <th>Gerçekleşen Süzme Oranı</th>
+              <th>Ertesi Gün Çıkan Yoğurt (Kg)</th>
+              <th>Süzme Oranı (L/Kg)</th>
             </tr>
           </thead>
           <tbody id="mayalamaListBody"></tbody>
@@ -882,9 +696,8 @@
       </div>
     </div>
 
-    <!-- 2. ADIM: KOVALARA DOLUM & MAMÜL ÇIKIŞI (1 GÜN ÖNCE MAYALANAN SÜTTEN) -->
     <div class="card" style="border-left:5px solid #059669;">
-      <h3>🥣 2. Adım: Kovalara Dolum & Mamül Alımı (1 Gün Önce Mayalanan Sütten)</h3>
+      <h3>🥣 2. Adım: Kovalara Dolum & Mamül Alımı (Kg & Adet Stok)</h3>
       <div id="dolumKaynakBilgiBox" class="info-banner" style="margin-bottom:12px;"></div>
       <div class="grid-4" style="margin-bottom:12px;">
         <div>
@@ -916,7 +729,7 @@
             <tr>
               <th>Dolum Tarihi</th>
               <th>Vardiya</th>
-              <th>Kaynak Mayalama (1 Gün Önce)</th>
+              <th>Kaynak Mayalama (L)</th>
               <th>10Kg Normal</th>
               <th>10Kg Sert</th>
               <th>2Kg Kase</th>
@@ -930,9 +743,32 @@
       </div>
     </div>
 
-    <!-- Depo Giren / Çıkan Süt Hareketleri -->
     <div class="card">
-      <h3>📋 Seçili Tarih Depo Giren / Çıkan Süt Hareketleri</h3>
+      <h3>📦 Dinamik Ürün Kataloğu & Mamül Stok Hareketi (Adet / Kg)</h3>
+      <div class="grid-4" style="align-items:end;margin-bottom:12px;">
+        <div><label>Yeni Ürün Adı *</label><input type="text" id="newUrunAd" placeholder="Örn: 5 Kg Kova Süzme" /></div>
+        <div><label>Birim Ağırlık (Kg) *</label><input type="number" step="0.01" id="newUrunKg" placeholder="Örn: 5" /></div>
+        <div><label>Başlangıç Stok (Adet)</label><input type="number" id="newUrunStok" value="0" /></div>
+        <div><button type="button" class="btn btn-primary" style="width:100%;" onclick="addDinamikUrun()">+ Ürün Ekle</button></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ürün Adı</th>
+              <th>Birim Ağırlık (Kg)</th>
+              <th>Mevcut Stok (Adet)</th>
+              <th>Toplam Stok (Kg)</th>
+              <th>Hızlı Stok Hareketi (Adet)</th>
+            </tr>
+          </thead>
+          <tbody id="dinamikUrunTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Seçili Tarih Depo Giren / Çıkan Süt Hareketleri (Litre)</h3>
       <div style="overflow-x:auto;">
         <table>
           <thead>
@@ -942,7 +778,7 @@
               <th>Depo</th>
               <th>Hareket Yönü</th>
               <th>Kaynak / Açıklama</th>
-              <th>Miktar (Kg)</th>
+              <th>Miktar (L)</th>
             </tr>
           </thead>
           <tbody id="depoHareketBody"></tbody>
@@ -950,7 +786,6 @@
       </div>
     </div>
 
-    <!-- Merkez Depo Tanımları (Ekle / Düzenle / Sil) -->
     <div class="card">
       <h3>🏢 Merkez Depo Tanımları (Ekle / Düzenle / Sil)</h3>
       <div class="grid-3" style="align-items:end;gap:8px;">
@@ -959,7 +794,7 @@
           <input type="text" id="newDepoInput" placeholder="Örn: MERKEZ SOĞUK DEPO 2" onkeydown="if(event.key==='Enter') addMerkezDepo()" />
         </div>
         <div>
-          <label>Depo Kapasitesi (Kg / L)</label>
+          <label>Depo Kapasitesi (Litre)</label>
           <input type="number" id="newDepoCapInput" placeholder="Örn: 10000" value="10000" />
         </div>
         <div>
@@ -977,60 +812,23 @@
         <h3>📅 Tarih Aralıklı Gider, Kur & Satış Fiyatı Tarifesi</h3>
         <button type="button" id="btnCancelTarifeEdit" class="btn btn-outline btn-sm hidden" onclick="resetTarifeForm()">Düzenlemeyi İptal Et</button>
       </div>
-      <div class="info-banner">
-        <strong>Nasıl Çalışır?</strong><br/>
-        • Ayın farklı dönemlerinde değişen <strong>Euro kuru, günlük sabit giderler, kova maliyetleri ve satış fiyatlarını</strong> Başlangıç – Bitiş tarihi vererek tanımlayabilirsiniz.<br/>
-        • Aşağıdaki <strong>Kayıtlı Maliyet & Gider Dönemleri</strong> tablosundan geçmiş veya güncel dönemleri inceleyebilir, <strong>Düzenle</strong> veya <strong>Sil</strong> yapabilirsiniz.
-      </div>
       <input type="hidden" id="editTarifeId" />
       <div class="grid-4" style="margin-bottom:12px;">
-        <div>
-          <label>Başlangıç Tarihi *</label>
-          <input type="date" id="tarifeBaslangic" />
-        </div>
-        <div>
-          <label>Bitiş Tarihi *</label>
-          <input type="date" id="tarifeBitis" />
-        </div>
-        <div>
-          <label>Euro Kuru (₺) *</label>
-          <input type="number" step="0.0001" id="tarifeEuro" placeholder="Örn: 38.50" />
-        </div>
-        <div>
-          <label>Dönem Açıklaması</label>
-          <input type="text" id="tarifeAciklama" placeholder="Örn: Kasım 2. yarı tarife" />
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-bottom:12px;">
-        <div>
-          <label>Doğalgaz (Günlük ₺)</label>
-          <input type="number" step="0.01" id="tarifeDogalgaz" value="0" />
-        </div>
-        <div>
-          <label>Elektrik (Günlük ₺)</label>
-          <input type="number" step="0.01" id="tarifeElektrik" value="0" />
-        </div>
-        <div>
-          <label>Mazot (Günlük ₺)</label>
-          <input type="number" step="0.01" id="tarifeMazot" value="0" />
-        </div>
+        <div><label>Başlangıç Tarihi *</label><input type="date" id="tarifeBaslangic" /></div>
+        <div><label>Bitiş Tarihi *</label><input type="date" id="tarifeBitis" /></div>
+        <div><label>Euro Kuru (₺) *</label><input type="number" step="0.0001" id="tarifeEuro" placeholder="Örn: 38.50" /></div>
+        <div><label>Dönem Açıklaması</label><input type="text" id="tarifeAciklama" placeholder="Örn: Kasım 2. yarı tarife" /></div>
       </div>
       <div class="grid-3" style="margin-bottom:12px;">
-        <div>
-          <label>İşçilik (Günlük ₺)</label>
-          <input type="number" step="0.01" id="tarifeIscilik" value="0" />
-        </div>
-        <div>
-          <label>Yemek (Günlük ₺)</label>
-          <input type="number" step="0.01" id="tarifeYemek" value="0" />
-        </div>
-        <div>
-          <label>Su (Günlük ₺)</label>
-          <input type="number" step="0.01" id="tarifeSu" value="0" />
-        </div>
+        <div><label>Doğalgaz (Günlük ₺)</label><input type="number" step="0.01" id="tarifeDogalgaz" value="0" /></div>
+        <div><label>Elektrik (Günlük ₺)</label><input type="number" step="0.01" id="tarifeElektrik" value="0" /></div>
+        <div><label>Mazot (Günlük ₺)</label><input type="number" step="0.01" id="tarifeMazot" value="0" /></div>
       </div>
-
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div><label>İşçilik (Günlük ₺)</label><input type="number" step="0.01" id="tarifeIscilik" value="0" /></div>
+        <div><label>Yemek (Günlük ₺)</label><input type="number" step="0.01" id="tarifeYemek" value="0" /></div>
+        <div><label>Su (Günlük ₺)</label><input type="number" step="0.01" id="tarifeSu" value="0" /></div>
+      </div>
       <h4 style="font-size:0.92rem;color:#334155;margin:10px 0 8px;">Euro Endeksli Kova / Ambalaj Birim Maliyetleri (€ / Adet)</h4>
       <div class="grid-4" style="margin-bottom:14px;">
         <div><label>10 Kg Normal Kova (€)</label><input type="number" step="0.0001" id="kovaNormalEur" value="0" /></div>
@@ -1038,7 +836,6 @@
         <div><label>2 Kg Kova (€)</label><input type="number" step="0.0001" id="kova2KgEur" value="0" /></div>
         <div><label>900 Gr Kova (€)</label><input type="number" step="0.0001" id="kova900GrEur" value="0" /></div>
       </div>
-
       <h4 style="font-size:0.92rem;color:#334155;margin:10px 0 8px;">Toptan & Perakende Satış Fiyatları (₺ / Adet)</h4>
       <div class="grid-4" style="margin-bottom:14px;">
         <div>
@@ -1123,7 +920,7 @@
     </div>
   </div>
 
-  <!-- 4. MÜSTAHSİL, FİYAT DÖNEMLERİ, TANKLAR & TOPLU RAPOR -->
+  <!-- 4. MÜSTAHSİL, FİYAT DÖNEMLERİ, ARAÇ/TANKLAR & TOPLU RAPOR -->
   <div id="tab-yonetim" class="tab-panel hidden">
     <div class="grid-2">
       <div class="card">
@@ -1139,7 +936,7 @@
       </div>
 
       <div class="card">
-        <h3>Araç Plakaları & Tank Kapasiteleri (Ekle / Düzenle / Sil)</h3>
+        <h3>Araç Plakaları & Dinamik Tank Kapasiteleri (Litre)</h3>
         <div class="grid-3" style="align-items:end;gap:8px;">
           <div>
             <label>Araç Plakası</label>
@@ -1153,47 +950,23 @@
             <button type="button" class="btn btn-primary" style="width:100%;" onclick="addPlakaWithTanks()">+ Plaka Ekle</button>
           </div>
         </div>
-        <div style="font-size:0.78rem;color:#64748b;margin-top:4px;">Tank kapasitelerini virgülle ayırarak yazın (Örn: 3000, 2500, 2500 = 3 Tanklı Araç).</div>
+        <div style="font-size:0.78rem;color:#64748b;margin-top:4px;">Tank kapasitelerini virgülle ayırarak yazın (1'den 10'a kadar dinamik tank).</div>
         <div id="plakaChipList" class="chip-list"></div>
       </div>
     </div>
 
     <div class="card">
-      <h3>📅 Tarih Aralıklı Süt Fiyat Dönemleri (Geçmiş Bozulmaz)</h3>
-      <div class="info-banner">
-        <strong>Nasıl Çalışır?</strong><br/>
-        1) Süt girişi yapıldığı anda, o tarihte geçerli olan birim fiyat süt kaydının içine <strong>kalıcı olarak mühürlenir</strong>; ileriye dönük tanımladığınız fiyatlar geçmiş kayıtlarınızı asla değiştirmez.<br/>
-        2) Aşağıdan <strong>Başlangıç – Bitiş Tarihi</strong> seçerek dönemlik fiyat listesi oluşturabilir, dilerseniz sadece o tarih aralığındaki mevcut süt kayıtlarını sonradan güncelleyebilirsiniz.
-      </div>
+      <h3>📅 Tarih Aralıklı Süt Fiyat Dönemleri (₺ / Litre)</h3>
       <div class="grid-4" style="margin-bottom:10px;">
-        <div>
-          <label>Başlangıç Tarihi</label>
-          <input type="date" id="donemBaslangic" />
-        </div>
-        <div>
-          <label>Bitiş Tarihi</label>
-          <input type="date" id="donemBitis" />
-        </div>
-        <div>
-          <label>Hedef Grup</label>
-          <select id="donemGrupSelect"></select>
-        </div>
-        <div>
-          <label>Dönem Birim Fiyatı (₺/Kg)</label>
-          <input type="number" step="0.01" id="donemFiyatInput" placeholder="Örn: 17.25" />
-        </div>
+        <div><label>Başlangıç Tarihi</label><input type="date" id="donemBaslangic" /></div>
+        <div><label>Bitiş Tarihi</label><input type="date" id="donemBitis" /></div>
+        <div><label>Hedef Grup</label><select id="donemGrupSelect"></select></div>
+        <div><label>Dönem Birim Fiyatı (₺/L)</label><input type="number" step="0.01" id="donemFiyatInput" placeholder="Örn: 17.25" /></div>
       </div>
       <div class="grid-3" style="margin-bottom:12px;align-items:end;">
-        <div>
-          <label>Dönem Notu (İsteğe Bağlı)</label>
-          <input type="text" id="donemAciklamaInput" placeholder="Örn: Kasım 2. yarı zamlı tarife" />
-        </div>
-        <div>
-          <button type="button" class="btn btn-primary btn-lg" onclick="saveFiyatDonemi(false)">Fiyat Dönemini Kaydet</button>
-        </div>
-        <div>
-          <button type="button" class="btn btn-warning btn-lg" onclick="saveFiyatDonemi(true)">Kaydet & Bu Aralıktaki Sütleri Güncelle</button>
-        </div>
+        <div><label>Dönem Notu (İsteğe Bağlı)</label><input type="text" id="donemAciklamaInput" placeholder="Örn: Kasım 2. yarı zamlı tarife" /></div>
+        <div><button type="button" class="btn btn-primary btn-lg" onclick="saveFiyatDonemi(false)">Fiyat Dönemini Kaydet</button></div>
+        <div><button type="button" class="btn btn-warning btn-lg" onclick="saveFiyatDonemi(true)">Kaydet & Bu Aralıktaki Sütleri Güncelle</button></div>
       </div>
       <div style="overflow-x:auto;">
         <table>
@@ -1202,7 +975,7 @@
               <th>Başlangıç Tarihi</th>
               <th>Bitiş Tarihi</th>
               <th>Kapsam (Grup)</th>
-              <th>Birim Fiyat (₺/Kg)</th>
+              <th>Birim Fiyat (₺/L)</th>
               <th>Açıklama</th>
               <th>İşlem</th>
             </tr>
@@ -1224,7 +997,7 @@
         <div><label>Baba Adı</label><input type="text" id="mBaba" /></div>
         <div><label>Telefon</label><input type="text" id="mTel" placeholder="05xx..." /></div>
         <div><label>Müstahsil Grubu</label><select id="mGrup"></select></div>
-        <div><label>Varsayılan Kart Fiyatı (₺/Kg)</label><input type="number" step="0.01" id="mFiyat" value="16.50" /></div>
+        <div><label>Varsayılan Kart Fiyatı (₺/L)</label><input type="number" step="0.01" id="mFiyat" value="16.50" /></div>
       </div>
       <button class="btn btn-success" onclick="saveMustahsil()">Müstahsil Kaydet & QR Oluştur</button>
     </div>
@@ -1240,7 +1013,7 @@
               <th>Ad Soyad</th>
               <th>Grup</th>
               <th>TC / İşletme No</th>
-              <th>Varsayılan Fiyat (₺/Kg)</th>
+              <th>Varsayılan Fiyat (₺/L)</th>
               <th>İşlem</th>
             </tr>
           </thead>
@@ -1264,7 +1037,7 @@
               <th>Cari Kod</th>
               <th>Müstahsil</th>
               <th>Grup</th>
-              <th>Toplam Süt (Kg)</th>
+              <th>Toplam Süt (L)</th>
               <th>Ort. Birim Fiyat (₺)</th>
               <th>Toplam Hakediş (₺)</th>
             </tr>
@@ -1302,12 +1075,12 @@
   </div>
 </div>
 
-<!-- MÜSTAHSİL DÜZENLEME MODALI -->
+<!-- MODALLAR -->
 <div id="editMustahsilModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditMustahsilModal()">
   <div class="modal-dialog" style="max-width:560px;">
     <div class="modal-header">
       <h3>Müstahsil Kartını Düzenle</h3>
-      <button type="button" class="modal-close" onclick="closeEditMustahsilModal()" title="Kapat">&times;</button>
+      <button type="button" class="modal-close" onclick="closeEditMustahsilModal()">&times;</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="editMstId" />
@@ -1317,7 +1090,7 @@
       </div>
       <div class="grid-2" style="margin-bottom:12px;">
         <div><label>Müstahsil Grubu</label><select id="editMGrup"></select></div>
-        <div><label>Varsayılan Kart Fiyatı (₺/Kg)</label><input type="number" step="0.01" id="editMFiyat" /></div>
+        <div><label>Varsayılan Kart Fiyatı (₺/L)</label><input type="number" step="0.01" id="editMFiyat" /></div>
       </div>
       <div class="grid-2" style="margin-bottom:12px;">
         <div><label>TC Kimlik No</label><input type="text" id="editMTc" maxlength="11" /></div>
@@ -1335,12 +1108,11 @@
   </div>
 </div>
 
-<!-- SÜT GİRİŞ KAYDI DÜZENLEME MODALI -->
 <div id="editSutModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditSutModal()">
   <div class="modal-dialog" style="max-width:540px;">
     <div class="modal-header">
       <h3>Süt Giriş Kaydını Düzenle</h3>
-      <button type="button" class="modal-close" onclick="closeEditSutModal()" title="Kapat">&times;</button>
+      <button type="button" class="modal-close" onclick="closeEditSutModal()">&times;</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="editSutId" />
@@ -1359,8 +1131,8 @@
         <select id="editSutMustahsil"></select>
       </div>
       <div class="grid-3" style="margin-bottom:12px;">
-        <div><label>Süt Miktarı (Kg) *</label><input type="number" step="0.1" id="editSutMiktar" /></div>
-        <div id="editSutFiyatWrap"><label>Birim Fiyat (₺/Kg)</label><input type="number" step="0.01" id="editSutFiyat" /></div>
+        <div><label>Süt Miktarı (Litre) *</label><input type="number" step="0.1" id="editSutMiktar" /></div>
+        <div id="editSutFiyatWrap"><label>Birim Fiyat (₺/L)</label><input type="number" step="0.01" id="editSutFiyat" /></div>
         <div><label>Toplayıcı Plaka</label><select id="editSutPlaka"></select></div>
       </div>
       <div style="margin-bottom:12px;">
@@ -1380,38 +1152,22 @@
   </div>
 </div>
 
-<!-- KULLANICI EKLE / DÜZENLE MODAL PENCERESİ -->
 <div id="userModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUserModal()">
   <div class="modal-dialog">
     <div class="modal-header">
       <h3 id="userModalTitle">Yeni Kullanıcı Ekle</h3>
-      <button type="button" class="modal-close" onclick="closeUserModal()" title="Kapat">&times;</button>
+      <button type="button" class="modal-close" onclick="closeUserModal()">&times;</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="editUserId" />
       <div class="grid-2" style="margin-bottom:12px;">
-        <div>
-          <label>Ad Soyad / Ünvan *</label>
-          <input type="text" id="uAdSoyad" placeholder="Örn: Ahmet Yılmaz" />
-        </div>
-        <div>
-          <label>Kullanıcı Adı *</label>
-          <input type="text" id="uKullaniciAdi" placeholder="Örn: ahmet42" />
-        </div>
+        <div><label>Ad Soyad / Ünvan *</label><input type="text" id="uAdSoyad" placeholder="Örn: Ahmet Yılmaz" /></div>
+        <div><label>Kullanıcı Adı *</label><input type="text" id="uKullaniciAdi" placeholder="Örn: ahmet42" /></div>
       </div>
       <div class="grid-2" style="margin-bottom:14px;">
-        <div>
-          <label>Giriş Şifresi *</label>
-          <input type="text" id="uSifre" placeholder="Şifre belirleyin" />
-        </div>
-        <div>
-          <label>Atanan Plaka</label>
-          <select id="uPlaka">
-            <option value="">Tüm Plakalar (Kısıt Yok)</option>
-          </select>
-        </div>
+        <div><label>Giriş Şifresi *</label><input type="text" id="uSifre" placeholder="Şifre belirleyin" /></div>
+        <div><label>Atanan Plaka</label><select id="uPlaka"><option value="">Tüm Plakalar (Kısıt Yok)</option></select></div>
       </div>
-
       <label>Bu Kullanıcıya Açılacak Bölümler ve Özel Yetkiler:</label>
       <div class="perm-grid">
         <label class="perm-item"><input type="checkbox" class="u-perm" value="toplama" checked /> Saha Süt Toplama</label>
@@ -1421,7 +1177,6 @@
         <label class="perm-item"><input type="checkbox" class="u-perm" value="kullanicilar" /> Kullanıcı & Yetki Yönetimi</label>
         <label class="perm-item"><input type="checkbox" class="u-perm" value="gecmis_tarih" /> Geçmiş Tarih & Fiyat Görme Yetkisi</label>
       </div>
-
       <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
         <input type="checkbox" id="uAktif" checked style="width:18px;height:18px;" /> Hesap Aktif (Giriş Yapabilir)
       </label>
@@ -1433,12 +1188,11 @@
   </div>
 </div>
 
-<!-- QR KAMERA OKUYUCU -->
 <div id="qrModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeQrScanner()">
   <div class="modal-dialog" style="max-width:460px;">
     <div class="modal-header">
       <h3>📷 Müstahsil QR Kodu Okut</h3>
-      <button type="button" class="modal-close" onclick="closeQrScanner()" title="Kapat">&times;</button>
+      <button type="button" class="modal-close" onclick="closeQrScanner()">&times;</button>
     </div>
     <div class="modal-body">
       <div id="qrReaderBox" style="width:100%;border-radius:10px;overflow:hidden;background:#0f172a;"></div>
@@ -1456,12 +1210,11 @@
   </div>
 </div>
 
-<!-- MÜSTAHSİL KAPI QR AFİŞİ -->
 <div id="qrPrintModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeQrPrintModal()">
   <div class="modal-dialog" style="max-width:560px;">
     <div class="modal-header">
       <h3>🚪 Müstahsil Kapı QR Afişi</h3>
-      <button type="button" class="modal-close" onclick="closeQrPrintModal()" title="Kapat">&times;</button>
+      <button type="button" class="modal-close" onclick="closeQrPrintModal()">&times;</button>
     </div>
     <div class="modal-body">
       <div id="qrPrintArea" style="border:3px solid #0f4c81;border-radius:14px;padding:22px;text-align:center;background:#fff;">
@@ -1487,8 +1240,8 @@
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_BQ_BNqstu9zltJq8qMYMXw_8rIVJggf";
   const sbClient = window.supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  const OFFLINE_QUEUE_KEY = 'alakuzular_offline_sut_queue_v1';
-  const MASTER_CACHE_KEY = 'alakuzular_master_cache_v1';
+  const OFFLINE_QUEUE_KEY = 'alakuzular_offline_sut_queue_v2';
+  const MASTER_CACHE_KEY = 'alakuzular_master_cache_v2';
 
   const MODULE_LABELS = {
     toplama: "Saha Süt Toplama",
@@ -1506,9 +1259,11 @@
   let allTanimlar = [];
   let allFiyatDonemleri = [];
   let allSutHistoryCache = [];
+  let allUrunler = [];
   let lastSyncTimeStr = '';
   let html5QrInstance = null;
   let qrScanLocked = false;
+  let currentOncekiGunMayalananSutLt = 0;
 
   const todayStr = () => new Date().toISOString().split('T')[0];
 
@@ -1526,8 +1281,7 @@
   }
 
   function nowTimeStr() {
-    const d = new Date();
-    return d.toTimeString().slice(0, 5); // HH:MM
+    return new Date().toTimeString().slice(0, 5);
   }
 
   function formatTurkishDate(isoDate) {
@@ -1537,14 +1291,10 @@
   }
 
   // ==========================================
-  // ÇEVRİMİÇİ / ÇEVRİMDIŞI YÖNETİMİ
+  // ÇEVRİMİÇİ / ÇEVRİMDIŞI KUYRUK
   // ==========================================
   function getOfflineQueue() {
-    try {
-      return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]');
-    } catch (e) {
-      return [];
-    }
+    try { return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]'); } catch (e) { return []; }
   }
 
   function setOfflineQueue(list) {
@@ -1555,7 +1305,6 @@
   function updateNetworkAndSyncUI() {
     const isOnline = navigator.onLine;
     const queue = getOfflineQueue();
-
     const headerBadge = document.getElementById('headerNetBadge');
     const routePill = document.getElementById('routeNetPill');
     const syncPill = document.getElementById('routeSyncPill');
@@ -1563,80 +1312,52 @@
     const countSpan = document.getElementById('offlinePendingCount');
 
     if (headerBadge) {
-      headerBadge.innerHTML = isOnline
-        ? '<span class="dot-live"></span> Çevrimiçi'
-        : '<span class="dot-offline"></span> Çevrimdışı Mod';
+      headerBadge.innerHTML = isOnline ? '<span class="dot-live"></span> Çevrimiçi' : '<span class="dot-offline"></span> Çevrimdışı Mod';
     }
     if (routePill) {
       routePill.className = 'net-pill ' + (isOnline ? 'net-online' : 'net-offline');
       routePill.textContent = isOnline ? '📶 Çevrimiçi' : '📴 Çevrimdışı (Cihaza Kaydedilir)';
     }
     if (countSpan) countSpan.textContent = queue.length;
-
     if (queue.length > 0) {
       if (syncPill) syncPill.textContent = `⏳ ${queue.length} kayıt senkronizasyon bekliyor`;
       if (syncBtn && isOnline) syncBtn.classList.remove('hidden');
       else if (syncBtn) syncBtn.classList.add('hidden');
     } else {
       if (syncBtn) syncBtn.classList.add('hidden');
-      if (syncPill) {
-        syncPill.textContent = lastSyncTimeStr
-          ? `☁️ Tüm veriler gönderildi • ${lastSyncTimeStr}`
-          : '☁️ Tüm veriler gönderildi';
-      }
+      if (syncPill) syncPill.textContent = lastSyncTimeStr ? `☁️ Tüm veriler gönderildi • ${lastSyncTimeStr}` : '☁️ Tüm veriler gönderildi';
     }
   }
 
   async function syncOfflineQueue() {
-    if (!navigator.onLine) {
-      updateNetworkAndSyncUI();
-      return;
-    }
+    if (!navigator.onLine) return updateNetworkAndSyncUI();
     const queue = getOfflineQueue();
-    if (!queue.length) {
-      updateNetworkAndSyncUI();
-      return;
-    }
+    if (!queue.length) return updateNetworkAndSyncUI();
 
     const remaining = [];
     let syncedCount = 0;
-
     for (const item of queue) {
       const payload = { ...item };
       delete payload._local_id;
       const { error } = await sbClient.from('sut_girisleri').insert([payload]);
-      if (error) {
-        remaining.push(item);
-      } else {
-        syncedCount++;
-      }
+      if (error) remaining.push(item);
+      else syncedCount++;
     }
-
     setOfflineQueue(remaining);
     if (syncedCount > 0) {
       lastSyncTimeStr = nowTimeStr();
       updateNetworkAndSyncUI();
-      showToast(`☁️ İnternet bağlandı: ${syncedCount} çevrimdışı süt kaydı aktarıldı.`);
+      showToast(`☁️ İnternet bağlandı: ${syncedCount} çevrimdışı süt kaydı (L) aktarıldı.`);
       if (currentUser) loadSutGirisleri();
     }
   }
 
-  window.addEventListener('online', () => {
-    updateNetworkAndSyncUI();
-    syncOfflineQueue();
-  });
-  window.addEventListener('offline', () => {
-    updateNetworkAndSyncUI();
-    showToast('📴 İnternet kesildi. Süt kayıtları cihaza alınacak, bağlanınca otomatik aktarılacak.', true);
-  });
+  window.addEventListener('online', () => { updateNetworkAndSyncUI(); syncOfflineQueue(); });
+  window.addEventListener('offline', () => { updateNetworkAndSyncUI(); showToast('📴 İnternet kesildi. Süt kayıtları cihaza alınacak.', true); });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeUserModal();
-      closeQrScanner();
-      closeQrPrintModal();
-      closeEditMustahsilModal();
-      closeEditSutModal();
+      closeUserModal(); closeQrScanner(); closeQrPrintModal(); closeEditMustahsilModal(); closeEditSutModal();
     }
   });
 
@@ -1661,8 +1382,7 @@
   }
 
   function computeAutoVardiyaByClock() {
-    const now = new Date();
-    const hour = now.getHours();
+    const hour = new Date().getHours();
     return (hour >= 16 && hour <= 23) ? 'AKSAM' : 'SABAH';
   }
 
@@ -1686,16 +1406,11 @@
         badgeBox.style.color = '#075985';
       }
     }
-
-    if (shouldReload && prev !== vardiya && currentUser) {
-      loadSutGirisleri();
-    }
+    if (shouldReload && prev !== vardiya && currentUser) loadSutGirisleri();
     return vardiya;
   }
 
-  setInterval(() => {
-    if (currentUser) applyAutoVardiya(true);
-  }, 60000);
+  setInterval(() => { if (currentUser) applyAutoVardiya(true); }, 60000);
 
   async function login() {
     document.getElementById('loginErrorBox').classList.add('hidden');
@@ -1703,13 +1418,7 @@
     const p = document.getElementById('loginPass').value.trim();
     if (!u || !p) return showLoginError('Lütfen kullanıcı adı ve şifre girin.');
 
-    const { data, error } = await sbClient
-      .from('kullanicilar')
-      .select('*')
-      .eq('kullanici_adi', u)
-      .eq('sifre', p)
-      .eq('aktif', true);
-
+    const { data, error } = await sbClient.from('kullanicilar').select('*').eq('kullanici_adi', u).eq('sifre', p).eq('aktif', true);
     if (error) return showLoginError('Bağlantı/Veritabanı Hatası: ' + error.message);
     if (!data || !data.length) return showLoginError('Kullanıcı adı veya şifre hatalı ya da hesap pasif.');
 
@@ -1719,18 +1428,13 @@
       else if (user.rol === 'DEPOCU') user.yetkiler = ['depo'];
       else user.yetkiler = ['toplama'];
     }
-
     currentUser = user;
     initApp();
   }
 
   function logout() {
     currentUser = null;
-    closeUserModal();
-    closeQrScanner();
-    closeQrPrintModal();
-    closeEditMustahsilModal();
-    closeEditSutModal();
+    closeUserModal(); closeQrScanner(); closeQrPrintModal(); closeEditMustahsilModal(); closeEditSutModal();
     document.getElementById('appView').classList.add('hidden');
     document.getElementById('loginView').classList.remove('hidden');
     document.getElementById('userBadge').classList.add('hidden');
@@ -1754,7 +1458,7 @@
     document.getElementById('raporBaslangic').value = today.slice(0, 8) + '01';
     applyAutoVardiya(false);
 
-    const canSeePriceAndProfit = hasPerm('maliyet') || hasPerm('kullanicilar') || (currentUser && currentUser.rol === 'ADMIN');
+    const canSeePriceAndProfit = hasPerm('maliyet') || hasPerm('kullanicilar') || currentUser.rol === 'ADMIN';
     const canSeeHistory = hasPerm('gecmis_tarih') || canSeePriceAndProfit;
 
     if (!canSeeHistory) {
@@ -1773,11 +1477,7 @@
       });
     }
 
-    if (!canSeePriceAndProfit) {
-      document.querySelectorAll('.finans-yetki').forEach(el => el.classList.add('hidden'));
-    } else {
-      document.querySelectorAll('.finans-yetki').forEach(el => el.classList.remove('hidden'));
-    }
+    document.querySelectorAll('.finans-yetki').forEach(el => el.classList.toggle('hidden', !canSeePriceAndProfit));
 
     updateNetworkAndSyncUI();
     buildTabs();
@@ -1789,13 +1489,12 @@
     const nav = document.getElementById('navTabs');
     nav.innerHTML = '';
     const candidateTabs = [
-      { id: 'toplama', label: 'Saha Süt Toplama' },
+      { id: 'toplama', label: 'Saha Süt Toplama (L)' },
       { id: 'depo', label: 'Merkez Kantar & Süzme Yoğurt' },
       { id: 'maliyet', label: 'Maliyet Tarifesi & Kâr Analizi' },
       { id: 'yonetim', label: 'Müstahsiller & Toplu Rapor' },
       { id: 'kullanicilar', label: 'Kullanıcı & Yetki Yönetimi' }
     ];
-
     const allowedTabs = candidateTabs.filter(t => hasPerm(t.id));
     allowedTabs.forEach((t, idx) => {
       const btn = document.createElement('button');
@@ -1804,12 +1503,8 @@
       btn.onclick = () => switchTab(t.id, btn);
       nav.appendChild(btn);
     });
-
-    if (allowedTabs.length) {
-      switchTab(allowedTabs[0].id, nav.firstChild);
-    } else {
-      showToast('Hesabınıza tanımlı açık bölüm bulunmuyor. Yönetici ile görüşün.', true);
-    }
+    if (allowedTabs.length) switchTab(allowedTabs[0].id, nav.firstChild);
+    else showToast('Hesabınıza tanımlı açık bölüm bulunmuyor.', true);
   }
 
   function switchTab(tabId, btnEl) {
@@ -1826,10 +1521,9 @@
   }
 
   // ==========================================
-  // TANK YAPISI PARSE & YARDIMCILAR
+  // TANK, DEPO, GRUP & PLAKA YARDIMCILARI
   // ==========================================
   function parsePlakaRecord(rawVal) {
-    // Örn: "42 ALK 01|3000,2500,2500" -> { plaka: "42 ALK 01", tanks: [3000, 2500, 2500] }
     const str = (rawVal || '').trim();
     const [pPart, tPart] = str.split('|');
     const plaka = (pPart || '').trim().toUpperCase();
@@ -1844,27 +1538,20 @@
   function getTanksForPlaka(plakaStr) {
     const clean = (plakaStr || '').trim().toUpperCase();
     const rec = allTanimlar.find(t => t.tip === 'PLAKA' && parsePlakaRecord(t.deger).plaka === clean);
-    if (rec) return parsePlakaRecord(rec.deger).tanks;
-    return [3000, 2500, 2500];
+    return rec ? parsePlakaRecord(rec.deger).tanks : [3000, 2500, 2500];
   }
 
   function getDistinctGruplar() {
     const set = new Set(['GENEL']);
-    allTanimlar.filter(t => t.tip === 'GRUP').forEach(t => {
-      if (t.deger && t.deger.trim()) set.add(t.deger.trim().toUpperCase());
-    });
-    allMustahsiller.forEach(m => {
-      if (m.grup && m.grup.trim()) set.add(m.grup.trim().toUpperCase());
-    });
+    allTanimlar.filter(t => t.tip === 'GRUP').forEach(t => { if (t.deger?.trim()) set.add(t.deger.trim().toUpperCase()); });
+    allMustahsiller.forEach(m => { if (m.grup?.trim()) set.add(m.grup.trim().toUpperCase()); });
     return [...set].sort((a, b) => a.localeCompare(b, 'tr'));
   }
 
   function parseDepoRecord(rawVal) {
     const str = (rawVal || '').trim();
     const [namePart, capPart] = str.split('|');
-    const ad = (namePart || '').trim().toUpperCase();
-    const cap = parseFloat(capPart) || 10000;
-    return { ad, cap };
+    return { ad: (namePart || '').trim().toUpperCase(), cap: parseFloat(capPart) || 10000 };
   }
 
   function getDistinctDepolar() {
@@ -1875,18 +1562,14 @@
         list.push({ id: t.id, ad: parsed.ad, cap: parsed.cap, raw: t.deger });
       }
     });
-    if (!list.length) {
-      list.push({ id: null, ad: 'MERKEZ ANA DEPO', cap: 15000, raw: 'MERKEZ ANA DEPO|15000' });
-    }
+    if (!list.length) list.push({ id: null, ad: 'MERKEZ ANA DEPO', cap: 15000, raw: 'MERKEZ ANA DEPO|15000' });
     return list;
   }
 
   function extractDepoFromNot(notStr, defaultDepoAd = 'MERKEZ ANA DEPO') {
     const s = (notStr || '').trim();
     const m = s.match(/^\[DEPO:([^\]]+)\]\s*(.*)$/i);
-    if (m) {
-      return { depo: m[1].trim().toUpperCase(), cleanNot: (m[2] || '').trim() };
-    }
+    if (m) return { depo: m[1].trim().toUpperCase(), cleanNot: (m[2] || '').trim() };
     return { depo: defaultDepoAd, cleanNot: s };
   }
 
@@ -1897,31 +1580,21 @@
       if (plaka) set.add(plaka);
     });
     allUsers.forEach(u => {
-      if (u.atanan_plaka && u.atanan_plaka.trim()) {
+      if (u.atanan_plaka?.trim()) {
         u.atanan_plaka.split(',').forEach(p => { if (p.trim()) set.add(p.trim().toUpperCase()); });
       }
     });
-    if (!set.size) {
-      set.add('42 ALK 01');
-      set.add('42 ALK 02');
-    }
+    if (!set.size) { set.add('42 ALK 01'); set.add('42 ALK 02'); }
     return [...set].sort((a, b) => a.localeCompare(b, 'tr'));
   }
 
   function getEffectiveMustahsilPrice(mustahsilId, tarih) {
     const m = allMustahsiller.find(x => x.id === mustahsilId);
     const grup = (m?.grup || 'GENEL').trim().toUpperCase();
-
-    const matching = allFiyatDonemleri.filter(d =>
-      d.baslangic_tarihi <= tarih &&
-      d.bitis_tarihi >= tarih &&
-      (d.grup === 'TUMU' || d.grup === grup)
-    );
-
+    const matching = allFiyatDonemleri.filter(d => d.baslangic_tarihi <= tarih && d.bitis_tarihi >= tarih && (d.grup === 'TUMU' || d.grup === grup));
     if (matching.length) {
       const groupSpecific = matching.find(d => d.grup === grup);
-      if (groupSpecific) return Number(groupSpecific.birim_fiyat || 0);
-      return Number(matching[0].birim_fiyat || 0);
+      return Number((groupSpecific || matching[0]).birim_fiyat || 0);
     }
     return Number(m?.birim_fiyat || 0);
   }
@@ -1935,14 +1608,16 @@
           { data: uData },
           { data: tanimData },
           { data: donemData },
-          { data: histSutData }
+          { data: histSutData },
+          { data: urunData }
         ] = await Promise.all([
           sbClient.from('mustahsiller').select('*').order('cari_kodu', { ascending: true }),
           sbClient.from('maliyet_tarifeleri').select('*').order('gecerlilik_tarihi', { ascending: false }),
           sbClient.from('kullanicilar').select('*'),
           sbClient.from('sistem_tanimlari').select('*').order('deger', { ascending: true }),
           sbClient.from('fiyat_donemleri').select('*').order('baslangic_tarihi', { ascending: false }),
-          sbClient.from('sut_girisleri').select('mustahsil_id, miktar_kg, tarih').order('tarih', { ascending: false }).limit(800)
+          sbClient.from('sut_girisleri').select('mustahsil_id, miktar_lt, tarih').order('tarih', { ascending: false }).limit(800),
+          sbClient.from('urun_tanimlari').select('*').eq('aktif', true).order('urun_adi', { ascending: true })
         ]);
 
         allMustahsiller = mData || [];
@@ -1951,9 +1626,10 @@
         allTanimlar = tanimData || [];
         allFiyatDonemleri = donemData || [];
         allSutHistoryCache = histSutData || [];
+        allUrunler = urunData || [];
 
         localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify({
-          allMustahsiller, allTarifeler, allUsers, allTanimlar, allFiyatDonemleri, allSutHistoryCache
+          allMustahsiller, allTarifeler, allUsers, allTanimlar, allFiyatDonemleri, allSutHistoryCache, allUrunler
         }));
         lastSyncTimeStr = nowTimeStr();
       } catch (e) {
@@ -1983,9 +1659,7 @@
     kp.innerHTML = allKnownPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
 
     const editSutPlaka = document.getElementById('editSutPlaka');
-    if (editSutPlaka) {
-      editSutPlaka.innerHTML = allKnownPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
-    }
+    if (editSutPlaka) editSutPlaka.innerHTML = allKnownPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
 
     renderTanimlarUI();
     renderFiyatDonemleriTable();
@@ -1993,6 +1667,7 @@
     populateMustahsilSelect();
     renderMustahsilTable();
     renderTankSelectorButtons();
+    renderDinamikUrunTable();
     updateNetworkAndSyncUI();
   }
 
@@ -2005,6 +1680,7 @@
       allTanimlar = c.allTanimlar || [];
       allFiyatDonemleri = c.allFiyatDonemleri || [];
       allSutHistoryCache = c.allSutHistoryCache || [];
+      allUrunler = c.allUrunler || [];
     } catch (e) {}
   }
 
@@ -2026,7 +1702,6 @@
     const activeTank = parseInt(document.getElementById('sutTankNo').value) || 1;
     const box = document.getElementById('tankSelectorPills');
     if (!box) return;
-
     box.innerHTML = tanks.map((cap, idx) => {
       const tNo = idx + 1;
       return `<button type="button" class="tank-pill-btn ${tNo === activeTank ? 'active' : ''}" onclick="selectSutTank(${tNo})">
@@ -2036,46 +1711,34 @@
   }
 
   // ==========================================
-  // ANORMAL SÜT ARTIŞI KONTROLÜ
+  // ANORMAL SÜT ARTIŞI KONTROLÜ (LİTRE)
   // ==========================================
-  function evaluateMilkAnomaly(mustahsilId, yeniMiktar) {
-    if (!mustahsilId || isNaN(yeniMiktar) || yeniMiktar <= 0) return null;
-
-    const prevRecords = allSutHistoryCache.filter(r => r.mustahsil_id === mustahsilId && Number(r.miktar_kg) > 0);
+  function evaluateMilkAnomaly(mustahsilId, yeniMiktarLt) {
+    if (!mustahsilId || isNaN(yeniMiktarLt) || yeniMiktarLt <= 0) return null;
+    const prevRecords = allSutHistoryCache.filter(r => r.mustahsil_id === mustahsilId && Number(r.miktar_lt) > 0);
     if (!prevRecords.length) return null;
 
     const recent = prevRecords.slice(0, 10);
-    const sum = recent.reduce((acc, r) => acc + Number(r.miktar_kg), 0);
-    const avg = sum / recent.length;
-
-    // Ortalama miktarın %45 veya en az 25 Kg üzerine çıkarsa anormal artış uyarısı ver
-    if (avg > 0 && yeniMiktar > avg * 1.45 && (yeniMiktar - avg) >= 15) {
-      const oran = (((yeniMiktar - avg) / avg) * 100).toFixed(0);
-      return {
-        isAnomaly: true,
-        avg: avg.toFixed(1),
-        oran
-      };
+    const avg = recent.reduce((acc, r) => acc + Number(r.miktar_lt), 0) / recent.length;
+    if (avg > 0 && yeniMiktarLt > avg * 1.45 && (yeniMiktarLt - avg) >= 15) {
+      return { isAnomaly: true, avg: avg.toFixed(1), oran: (((yeniMiktarLt - avg) / avg) * 100).toFixed(0) };
     }
     return { isAnomaly: false, avg: avg.toFixed(1) };
   }
 
   function checkMustahsilAnomalyPreview() {
     const mustahsilId = document.getElementById('sutMustahsil').value;
-    const miktar = parseFloat(document.getElementById('sutMiktar').value);
+    const miktarLt = parseFloat(document.getElementById('sutMiktar').value);
     const box = document.getElementById('anomalyPreviewBox');
     if (!box) return;
-
-    const res = evaluateMilkAnomaly(mustahsilId, miktar);
-    if (res && res.isAnomaly) {
-      box.innerHTML = `<div class="alert-danger">🚨 ANORMAL SÜT ARTIŞI UYARISI: Bu müstahsilin önceki ortalaması <strong>${res.avg} Kg</strong> iken <strong>${miktar.toFixed(1)} Kg</strong> (%${res.oran} artış) giriyorsunuz! Lütfen girilen süt miktarını kontrol edin.</div>`;
-    } else {
-      box.innerHTML = '';
-    }
+    const res = evaluateMilkAnomaly(mustahsilId, miktarLt);
+    box.innerHTML = (res && res.isAnomaly)
+      ? `<div class="alert-danger">🚨 ANORMAL SÜT ARTIŞI UYARISI: Önceki ortalama <strong>${res.avg} L</strong> iken <strong>${miktarLt.toFixed(1)} L</strong> (%${res.oran} artış) giriyorsunuz!</div>`
+      : '';
   }
 
   // ==========================================
-  // GRUP & PLAKA (TANKLI) TANIMLARI
+  // TANIMLAR (GRUP, PLAKA/TANK, DEPO)
   // ==========================================
   function renderTanimlarUI() {
     const gruplar = getDistinctGruplar();
@@ -2085,13 +1748,9 @@
     if (grupBox) {
       grupBox.innerHTML = gruplar.map(g => {
         const dbRec = allTanimlar.find(t => t.tip === 'GRUP' && t.deger.toUpperCase() === g);
-        return `<div class="chip-item">
-          <span>${g}</span>
-          ${dbRec ? `
-            <button type="button" class="chip-btn" title="Düzenle" onclick="editSistemTanim('${dbRec.id}', 'GRUP', '${dbRec.deger}')">✏️</button>
-            <button type="button" class="chip-btn" title="Sil" onclick="deleteSistemTanim('${dbRec.id}', 'GRUP', '${dbRec.deger}')">🗑️</button>
-          ` : ''}
-        </div>`;
+        return `<div class="chip-item"><span>${g}</span>${dbRec ? `
+          <button type="button" class="chip-btn" onclick="editSistemTanim('${dbRec.id}', 'GRUP', '${dbRec.deger}')">✏️</button>
+          <button type="button" class="chip-btn" onclick="deleteSistemTanim('${dbRec.id}', 'GRUP', '${dbRec.deger}')">🗑️</button>` : ''}</div>`;
       }).join('');
     }
 
@@ -2100,13 +1759,9 @@
       plakaBox.innerHTML = plakalar.map(p => {
         const dbRec = allTanimlar.find(t => t.tip === 'PLAKA' && parsePlakaRecord(t.deger).plaka === p);
         const tanks = getTanksForPlaka(p);
-        return `<div class="chip-item">
-          <span>🚛 ${p} <small style="color:#0f4c81;">(${tanks.length} Tank: ${tanks.join('/')}L)</small></span>
-          ${dbRec ? `
-            <button type="button" class="chip-btn" title="Tankları Düzenle" onclick="editPlakaTanks('${dbRec.id}', '${dbRec.deger}')">✏️</button>
-            <button type="button" class="chip-btn" title="Sil" onclick="deleteSistemTanim('${dbRec.id}', 'PLAKA', '${p}')">🗑️</button>
-          ` : ''}
-        </div>`;
+        return `<div class="chip-item"><span>🚛 ${p} <small style="color:#0f4c81;">(${tanks.length} Tank: ${tanks.join('/')}L)</small></span>${dbRec ? `
+          <button type="button" class="chip-btn" onclick="editPlakaTanks('${dbRec.id}', '${dbRec.deger}')">✏️</button>
+          <button type="button" class="chip-btn" onclick="deleteSistemTanim('${dbRec.id}', 'PLAKA', '${p}')">🗑️</button>` : ''}</div>`;
       }).join('');
     }
 
@@ -2114,44 +1769,32 @@
     if (mGrup) mGrup.innerHTML = gruplar.map(g => `<option value="${g}">${g}</option>`).join('');
 
     const donemGrup = document.getElementById('donemGrupSelect');
-    if (donemGrup) {
-      donemGrup.innerHTML = `<option value="TUMU">Tüm Müstahsiller</option>` +
-        gruplar.map(g => `<option value="${g}">${g} Grubu</option>`).join('');
-    }
+    if (donemGrup) donemGrup.innerHTML = `<option value="TUMU">Tüm Müstahsiller</option>` + gruplar.map(g => `<option value="${g}">${g} Grubu</option>`).join('');
 
     const raporGrup = document.getElementById('raporGrupFiltre');
-    if (raporGrup) {
-      raporGrup.innerHTML = `<option value="">Tüm Gruplar</option>` +
-        gruplar.map(g => `<option value="${g}">${g}</option>`).join('');
-    }
+    if (raporGrup) raporGrup.innerHTML = `<option value="">Tüm Gruplar</option>` + gruplar.map(g => `<option value="${g}">${g}</option>`).join('');
 
     const sutGrup = document.getElementById('sutGrupFiltre');
     if (sutGrup) {
       const cur = sutGrup.value;
-      sutGrup.innerHTML = `<option value="">Tüm Gruplar</option>` +
-        gruplar.map(g => `<option value="${g}">${g}</option>`).join('');
+      sutGrup.innerHTML = `<option value="">Tüm Gruplar</option>` + gruplar.map(g => `<option value="${g}">${g}</option>`).join('');
       sutGrup.value = cur;
     }
 
     const depolar = getDistinctDepolar();
     const depoChipBox = document.getElementById('depoChipList');
     if (depoChipBox) {
-      depoChipBox.innerHTML = depolar.map(d => `
-        <div class="chip-item">
-          <span>🏭 ${d.ad} <small style="color:#0f4c81;">(Kapasite: ${d.cap.toLocaleString('tr-TR')} Kg)</small></span>
-          ${d.id ? `
-            <button type="button" class="chip-btn" title="Düzenle" onclick="editMerkezDepo('${d.id}', '${d.raw.replace(/'/g, '')}')">✏️</button>
-            <button type="button" class="chip-btn" title="Sil" onclick="deleteMerkezDepo('${d.id}', '${d.ad.replace(/'/g, '')}')">🗑️</button>
-          ` : '<small style="color:#64748b;">(Varsayılan)</small>'}
-        </div>
-      `).join('');
+      depoChipBox.innerHTML = depolar.map(d => `<div class="chip-item">
+        <span>🏭 ${d.ad} <small style="color:#0f4c81;">(Kapasite: ${d.cap.toLocaleString('tr-TR')} L)</small></span>
+        ${d.id ? `<button type="button" class="chip-btn" onclick="editMerkezDepo('${d.id}', '${d.raw.replace(/'/g, '')}')">✏️</button>
+        <button type="button" class="chip-btn" onclick="deleteMerkezDepo('${d.id}', '${d.ad.replace(/'/g, '')}')">🗑️</button>` : '<small style="color:#64748b;">(Varsayılan)</small>'}
+      </div>`).join('');
     }
 
     const depoFilterSel = document.getElementById('depoFilterSelect');
     if (depoFilterSel) {
       const cur = depoFilterSel.value || 'TUMU';
-      depoFilterSel.innerHTML = `<option value="TUMU">Tüm Merkez Depolar (${depolar.length} Depo)</option>` +
-        depolar.map(d => `<option value="${d.ad}">${d.ad}</option>`).join('');
+      depoFilterSel.innerHTML = `<option value="TUMU">Tüm Merkez Depolar (${depolar.length} Depo)</option>` + depolar.map(d => `<option value="${d.ad}">${d.ad}</option>`).join('');
       if ([...depoFilterSel.options].some(o => o.value === cur)) depoFilterSel.value = cur;
     }
 
@@ -2159,7 +1802,7 @@
       const el = document.getElementById(selId);
       if (!el) return;
       const cur = el.value;
-      el.innerHTML = depolar.map(d => `<option value="${d.ad}">${d.ad} (${d.cap.toLocaleString('tr-TR')} Kg)</option>`).join('');
+      el.innerHTML = depolar.map(d => `<option value="${d.ad}">${d.ad} (${d.cap.toLocaleString('tr-TR')} L)</option>`).join('');
       if ([...el.options].some(o => o.value === cur)) el.value = cur;
     });
   }
@@ -2168,11 +1811,8 @@
     const ad = (document.getElementById('newDepoInput').value || '').trim().toUpperCase();
     const cap = parseFloat(document.getElementById('newDepoCapInput').value) || 10000;
     if (!ad) return showToast('Lütfen depo adı girin.', true);
-
-    const storedVal = `${ad}|${cap}`;
-    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'DEPO', deger: storedVal }]);
+    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'DEPO', deger: `${ad}|${cap}` }]);
     if (error) return showToast('Depo ekleme hatası: ' + error.message, true);
-
     document.getElementById('newDepoInput').value = '';
     showToast(`"${ad}" merkez deposu eklendi.`);
     await refreshMasterData();
@@ -2182,15 +1822,11 @@
   async function editMerkezDepo(id, rawVal) {
     const { ad, cap } = parseDepoRecord(rawVal);
     const yeniAd = prompt('Merkez Depo Adı:', ad);
-    if (!yeniAd || !yeniAd.trim()) return;
-    const yeniCapStr = prompt('Depo Kapasitesi (Kg):', String(cap));
+    if (!yeniAd?.trim()) return;
+    const yeniCapStr = prompt('Depo Kapasitesi (Litre):', String(cap));
     if (!yeniCapStr) return;
-    const yeniCap = parseFloat(yeniCapStr) || cap;
-
-    const storedVal = `${yeniAd.trim().toUpperCase()}|${yeniCap}`;
-    const { error } = await sbClient.from('sistem_tanimlari').update({ deger: storedVal }).eq('id', id);
+    const { error } = await sbClient.from('sistem_tanimlari').update({ deger: `${yeniAd.trim().toUpperCase()}|${parseFloat(yeniCapStr) || cap}` }).eq('id', id);
     if (error) return showToast('Depo güncelleme hatası: ' + error.message, true);
-
     showToast('Merkez depo güncellendi.');
     await refreshMasterData();
     loadDepoData();
@@ -2209,10 +1845,8 @@
     const input = document.getElementById('newGrupInput');
     const val = (input.value || '').trim().toUpperCase();
     if (!val) return showToast('Lütfen bir grup adı girin.', true);
-
     const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip, deger: val }]);
     if (error) return showToast('Grup ekleme hatası: ' + error.message, true);
-
     input.value = '';
     showToast(`"${val}" grubu eklendi.`);
     await refreshMasterData();
@@ -2222,14 +1856,10 @@
     const plaka = (document.getElementById('newPlakaInput').value || '').trim().toUpperCase();
     const tankStr = (document.getElementById('newPlakaTankInput').value || '').trim();
     if (!plaka) return showToast('Lütfen araç plakası girin.', true);
-
     const tanks = tankStr.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x) && x > 0);
-    if (!tanks.length) return showToast('En az 1 geçerli tank kapasitesi (Litre) girin. Örn: 3000, 2500', true);
-
-    const storedVal = `${plaka}|${tanks.join(',')}`;
-    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'PLAKA', deger: storedVal }]);
+    if (!tanks.length) return showToast('En az 1 geçerli tank kapasitesi (Litre) girin.', true);
+    const { error } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'PLAKA', deger: `${plaka}|${tanks.join(',')}` }]);
     if (error) return showToast('Plaka ekleme hatası: ' + error.message, true);
-
     document.getElementById('newPlakaInput').value = '';
     showToast(`"${plaka}" (${tanks.length} tanklı) eklendi.`);
     await refreshMasterData();
@@ -2237,13 +1867,11 @@
 
   async function editSistemTanim(id, tip, oldVal) {
     const yeni = prompt('Yeni grup adını girin:', oldVal);
-    if (!yeni || !yeni.trim()) return;
+    if (!yeni?.trim()) return;
     const clean = yeni.trim().toUpperCase();
     if (clean === oldVal) return;
-
     const { error } = await sbClient.from('sistem_tanimlari').update({ deger: clean }).eq('id', id);
     if (error) return showToast('Güncelleme hatası: ' + error.message, true);
-
     await sbClient.from('mustahsiller').update({ grup: clean }).eq('grup', oldVal);
     showToast(`Grup "${clean}" olarak güncellendi.`);
     await refreshMasterData();
@@ -2252,17 +1880,13 @@
   async function editPlakaTanks(id, rawVal) {
     const { plaka, tanks } = parsePlakaRecord(rawVal);
     const yeniPlaka = prompt('Araç Plakası:', plaka);
-    if (!yeniPlaka || !yeniPlaka.trim()) return;
-    const yeniTanks = prompt('Tank Kapasiteleri (virgülle ayırın, örn: 3000, 2500, 2500):', tanks.join(', '));
+    if (!yeniPlaka?.trim()) return;
+    const yeniTanks = prompt('Tank Kapasiteleri (Litre, virgülle ayırın):', tanks.join(', '));
     if (!yeniTanks) return;
-
     const parsedTanks = yeniTanks.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x) && x > 0);
     if (!parsedTanks.length) return showToast('Geçerli tank kapasitesi girin.', true);
-
-    const storedVal = `${yeniPlaka.trim().toUpperCase()}|${parsedTanks.join(',')}`;
-    const { error } = await sbClient.from('sistem_tanimlari').update({ deger: storedVal }).eq('id', id);
+    const { error } = await sbClient.from('sistem_tanimlari').update({ deger: `${yeniPlaka.trim().toUpperCase()}|${parsedTanks.join(',')}` }).eq('id', id);
     if (error) return showToast('Güncelleme hatası: ' + error.message, true);
-
     showToast('Plaka ve tank kapasiteleri güncellendi.');
     await refreshMasterData();
   }
@@ -2276,7 +1900,7 @@
   }
 
   // ==========================================
-  // TARİH ARALIKLI FİYAT DÖNEMLERİ
+  // FİYAT DÖNEMLERİ
   // ==========================================
   async function saveFiyatDonemi(alsoUpdatePastMilk) {
     const bas = document.getElementById('donemBaslangic').value;
@@ -2289,32 +1913,18 @@
     if (bas > bit) return showToast('Başlangıç tarihi bitiş tarihinden büyük olamaz.', true);
     if (isNaN(fiyat) || fiyat <= 0) return showToast('Geçerli bir birim fiyat girin.', true);
 
-    const { error } = await sbClient.from('fiyat_donemleri').insert([{
-      baslangic_tarihi: bas,
-      bitis_tarihi: bit,
-      grup,
-      birim_fiyat: fiyat,
-      aciklama
-    }]);
+    const { error } = await sbClient.from('fiyat_donemleri').insert([{ baslangic_tarihi: bas, bitis_tarihi: bit, grup, birim_fiyat: fiyat, aciklama }]);
     if (error) return showToast('Fiyat dönemi kayıt hatası: ' + error.message, true);
 
     if (alsoUpdatePastMilk) {
-      const targetIds = allMustahsiller
-        .filter(m => grup === 'TUMU' || (m.grup || 'GENEL').toUpperCase() === grup)
-        .map(m => m.id);
-
+      const targetIds = allMustahsiller.filter(m => grup === 'TUMU' || (m.grup || 'GENEL').toUpperCase() === grup).map(m => m.id);
       if (targetIds.length) {
-        const { error: upErr } = await sbClient
-          .from('sut_girisleri')
-          .update({ birim_fiyat: fiyat })
-          .gte('tarih', bas)
-          .lte('tarih', bit)
-          .in('mustahsil_id', targetIds);
+        const { error: upErr } = await sbClient.from('sut_girisleri').update({ birim_fiyat: fiyat }).gte('tarih', bas).lte('tarih', bit).in('mustahsil_id', targetIds);
         if (upErr) return showToast('Süt kayıtları güncellenemedi: ' + upErr.message, true);
       }
       showToast(`Fiyat dönemi kaydedildi ve ${bas} - ${bit} arası sütler güncellendi.`);
     } else {
-      showToast(`Fiyat dönemi kaydedildi. ${bas} - ${bit} arası yeni sütler bu fiyattan işlenecek.`);
+      showToast(`Fiyat dönemi kaydedildi.`);
     }
 
     document.getElementById('donemFiyatInput').value = '';
@@ -2334,14 +1944,14 @@
       <td><strong>${d.baslangic_tarihi}</strong></td>
       <td><strong>${d.bitis_tarihi}</strong></td>
       <td><span class="badge ${d.grup === 'TUMU' ? 'badge-blue' : 'badge-amber'}">${d.grup === 'TUMU' ? 'Tüm Müstahsiller' : d.grup}</span></td>
-      <td><strong>${Number(d.birim_fiyat).toFixed(2)} ₺</strong></td>
+      <td><strong>${Number(d.birim_fiyat).toFixed(2)} ₺/L</strong></td>
       <td>${d.aciklama || '-'}</td>
       <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteFiyatDonemi('${d.id}')">Sil</button></td>
     </tr>`).join('');
   }
 
   async function deleteFiyatDonemi(id) {
-    if (!confirm('Bu fiyat dönemini listeden silmek istediğinize emin misiniz?')) return;
+    if (!confirm('Bu fiyat dönemini silmek istediğinize emin misiniz?')) return;
     const { error } = await sbClient.from('fiyat_donemleri').delete().eq('id', id);
     if (error) return showToast('Silme hatası: ' + error.message, true);
     showToast('Fiyat dönemi silindi.');
@@ -2349,7 +1959,7 @@
   }
 
   // ==========================================
-  // SAHA SÜT TOPLAMA (SAAT, TANK, ANOMALİ & OFFLINE)
+  // SAHA SÜT TOPLAMA (miktar_lt)
   // ==========================================
   function clearMustahsilSearch() {
     document.getElementById('sutGrupFiltre').value = '';
@@ -2373,12 +1983,7 @@
       return gOk && aOk;
     });
 
-    if (countEl) {
-      countEl.textContent = arama || grupFiltre
-        ? `${filtered.length} müstahsil bulundu`
-        : `Toplam ${filtered.length} müstahsil listeleniyor`;
-    }
-
+    if (countEl) countEl.textContent = (arama || grupFiltre) ? `${filtered.length} müstahsil bulundu` : `Toplam ${filtered.length} müstahsil listeleniyor`;
     sel.innerHTML = filtered.length
       ? filtered.map(m => `<option value="${m.id}">${m.cari_kodu} - ${m.ad_soyad} [${m.grup || 'GENEL'}]</option>`).join('')
       : '<option value="">Eşleşen müstahsil bulunamadı</option>';
@@ -2387,32 +1992,26 @@
 
   async function saveSutGirisi() {
     const mustahsilId = document.getElementById('sutMustahsil').value;
-    const miktar = parseFloat(document.getElementById('sutMiktar').value);
+    const miktarLt = parseFloat(document.getElementById('sutMiktar').value);
     const tarih = document.getElementById('sutTarih').value;
     const vardiya = applyAutoVardiya(false);
     const tankNo = parseInt(document.getElementById('sutTankNo').value) || 1;
 
-    if (!mustahsilId || isNaN(miktar) || miktar <= 0) {
-      return showToast('Geçerli müstahsil ve süt miktarı girin.', true);
-    }
+    if (!mustahsilId || isNaN(miktarLt) || miktarLt <= 0) return showToast('Geçerli müstahsil ve süt miktarı (Litre) girin.', true);
 
-    const userPlakalar = currentUser?.atanan_plaka
-      ? currentUser.atanan_plaka.split(',').map(p => p.trim().toUpperCase()).filter(Boolean)
-      : [];
+    const userPlakalar = currentUser?.atanan_plaka ? currentUser.atanan_plaka.split(',').map(p => p.trim().toUpperCase()).filter(Boolean) : [];
     const seciliPlaka = document.getElementById('sutPlaka').value.trim().toUpperCase();
     const kayitPlaka = userPlakalar[0] || seciliPlaka || '42 ALK 01';
     const gecerliFiyat = getEffectiveMustahsilPrice(mustahsilId, tarih);
     const toplamaSaati = nowTimeStr();
-
-    // Tank kapasite uyarısı kontrolü (opsiyonel bilgi)
-    const anomaly = evaluateMilkAnomaly(mustahsilId, miktar);
+    const anomaly = evaluateMilkAnomaly(mustahsilId, miktarLt);
 
     const payload = {
       tarih,
       vardiya,
       plaka: kayitPlaka,
       mustahsil_id: mustahsilId,
-      miktar_kg: miktar,
+      miktar_lt: miktarLt,
       birim_fiyat: gecerliFiyat,
       ayri_gugum: false,
       toplayici_kullanici: currentUser.kullanici_adi,
@@ -2424,18 +2023,16 @@
       const queue = getOfflineQueue();
       queue.push({ ...payload, _local_id: 'OFF-' + Date.now() });
       setOfflineQueue(queue);
-
-      allSutHistoryCache.unshift({ mustahsil_id: mustahsilId, miktar_kg: miktar, tarih });
+      allSutHistoryCache.unshift({ mustahsil_id: mustahsilId, miktar_lt: miktarLt, tarih });
       document.getElementById('sutMiktar').value = '';
       document.getElementById('anomalyPreviewBox').innerHTML = '';
-      showToast(`📴 Çevrimdışı kaydedildi (${toplamaSaati} • Tank ${tankNo}). İnternet gelince aktarılacak.`);
+      showToast(`📴 Çevrimdışı kaydedildi (${toplamaSaati} • ${miktarLt} L • Tank ${tankNo}).`);
       loadSutGirisleri();
       return;
     }
 
     const { error } = await sbClient.from('sut_girisleri').insert([payload]);
     if (error) {
-      // Bağlantı anlık koptuysa çevrimdışı kuyruğa al
       const queue = getOfflineQueue();
       queue.push({ ...payload, _local_id: 'OFF-' + Date.now() });
       setOfflineQueue(queue);
@@ -2444,18 +2041,13 @@
       return;
     }
 
-    allSutHistoryCache.unshift({ mustahsil_id: mustahsilId, miktar_kg: miktar, tarih });
+    allSutHistoryCache.unshift({ mustahsil_id: mustahsilId, miktar_lt: miktarLt, tarih });
     lastSyncTimeStr = toplamaSaati;
     updateNetworkAndSyncUI();
-
     document.getElementById('sutMiktar').value = '';
     document.getElementById('anomalyPreviewBox').innerHTML = '';
-
-    if (anomaly && anomaly.isAnomaly) {
-      showToast(`⚠️ Kaydedildi ANCAK ANORMAL ARTIŞ VAR! (${miktar} Kg / Ort: ${anomaly.avg} Kg)`, true);
-    } else {
-      showToast(`✅ Süt kaydedildi (${toplamaSaati} • ${kayitPlaka} • Tank ${tankNo}).`);
-    }
+    if (anomaly && anomaly.isAnomaly) showToast(`⚠️ Kaydedildi ANCAK ANORMAL ARTIŞ VAR! (${miktarLt} L / Ort: ${anomaly.avg} L)`, true);
+    else showToast(`✅ Süt kaydedildi (${toplamaSaati} • ${kayitPlaka} • Tank ${tankNo} • ${miktarLt} L).`);
     loadSutGirisleri();
   }
 
@@ -2464,7 +2056,6 @@
     const vardiya = document.getElementById('sutVardiya').value;
     const plakaFilter = document.getElementById('sutPlaka').value.trim().toUpperCase();
 
-    // Lacivert Üst Kart Başlık & Plaka Güncelleme
     const titleEl = document.getElementById('navyCardTitle');
     const dateEl = document.getElementById('navyDateDisplay');
     const plateEl = document.getElementById('navyPlateDisplay');
@@ -2482,19 +2073,14 @@
         localStorage.setItem(`alakuzular_sut_view_${tarih}_${vardiya}_${plakaFilter}`, JSON.stringify(dbRows));
       }
     } else {
-      try {
-        dbRows = JSON.parse(localStorage.getItem(`alakuzular_sut_view_${tarih}_${vardiya}_${plakaFilter}`) || '[]');
-      } catch (e) {}
+      try { dbRows = JSON.parse(localStorage.getItem(`alakuzular_sut_view_${tarih}_${vardiya}_${plakaFilter}`) || '[]'); } catch (e) {}
     }
 
-    // Çevrimdışı bekleyen kayıtları da listede ve tanklarda göster
     const offlineRows = getOfflineQueue()
       .filter(q => q.tarih === tarih && q.vardiya === vardiya && (!plakaFilter || q.plaka === plakaFilter))
       .map(q => ({ ...q, _isOffline: true }));
 
     const rows = [...offlineRows, ...dbRows];
-
-    // Tank Doluluk Hesaplama
     const tanks = getTanksForPlaka(plakaFilter);
     const tankTotals = tanks.map(() => 0);
     const distinctProducers = new Set();
@@ -2502,7 +2088,7 @@
     rows.forEach(r => {
       if (r.mustahsil_id) distinctProducers.add(r.mustahsil_id);
       const tIdx = Math.max(0, Math.min(tanks.length - 1, (parseInt(r.tank_no) || 1) - 1));
-      tankTotals[tIdx] += Number(r.miktar_kg || 0);
+      tankTotals[tIdx] += Number(r.miktar_lt || 0);
     });
 
     const activeTankNo = parseInt(document.getElementById('sutTankNo').value) || 1;
@@ -2512,36 +2098,30 @@
         const tNo = idx + 1;
         const filled = tankTotals[idx] || 0;
         const pct = cap > 0 ? Math.min(100, Math.round((filled / cap) * 100)) : 0;
-        const overCap = filled > cap;
         return `<div class="tank-row-item ${tNo === activeTankNo ? 'selected-tank' : ''}" onclick="selectSutTank(${tNo})">
           <div class="tank-row-head">
             <span>Tank ${tNo} ${tNo === activeTankNo ? '• (Aktif Seçili)' : ''}</span>
             <span>${filled.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} / ${cap.toLocaleString('tr-TR')} L • %${pct}</span>
           </div>
-          <div class="tank-bar-bg">
-            <div class="tank-bar-fill ${overCap ? 'full-danger' : ''}" style="width:${pct}%"></div>
-          </div>
+          <div class="tank-bar-bg"><div class="tank-bar-fill ${filled > cap ? 'full-danger' : ''}" style="width:${pct}%"></div></div>
         </div>`;
       }).join('');
     }
 
-    const showFinans = hasPerm('maliyet') || hasPerm('kullanicilar') || (currentUser && currentUser.rol === 'ADMIN');
-    let topKg = 0, topTutar = 0;
+    const showFinans = hasPerm('maliyet') || hasPerm('kullanicilar') || currentUser.rol === 'ADMIN';
+    let topLt = 0, topTutar = 0;
     const tbody = document.getElementById('sutListBody');
 
     tbody.innerHTML = rows.map(r => {
       const m = allMustahsiller.find(x => x.id === r.mustahsil_id) || {};
-      const kg = Number(r.miktar_kg || 0);
-      const fiyat = (r.birim_fiyat !== null && r.birim_fiyat !== undefined)
-        ? Number(r.birim_fiyat)
-        : getEffectiveMustahsilPrice(r.mustahsil_id, r.tarih);
-      const tutar = kg * fiyat;
-      topKg += kg;
+      const lt = Number(r.miktar_lt || 0);
+      const fiyat = (r.birim_fiyat !== null && r.birim_fiyat !== undefined) ? Number(r.birim_fiyat) : getEffectiveMustahsilPrice(r.mustahsil_id, r.tarih);
+      const tutar = lt * fiyat;
+      topLt += lt;
       if (showFinans) topTutar += tutar;
 
       const saatText = r.toplama_saati || (r.created_at ? new Date(r.created_at).toTimeString().slice(0, 5) : '-');
-      const tankLabel = `Tank ${r.tank_no || 1}`;
-      const anomaly = evaluateMilkAnomaly(r.mustahsil_id, kg);
+      const anomaly = evaluateMilkAnomaly(r.mustahsil_id, lt);
       const isAnomaly = anomaly && anomaly.isAnomaly;
 
       return `<tr class="${isAnomaly ? 'anomaly-row' : ''}">
@@ -2550,34 +2130,31 @@
         <td>
           <strong>${m.ad_soyad || '-'}</strong>
           ${r._isOffline ? ' <span class="badge badge-red">📴 Bekliyor</span>' : ''}
-          ${isAnomaly ? `<div style="color:#dc2626;font-size:0.76rem;font-weight:800;">⚠️ Anormal Artış (Ort: ${anomaly.avg} Kg)</div>` : ''}
+          ${isAnomaly ? `<div style="color:#dc2626;font-size:0.76rem;font-weight:800;">⚠️ Anormal Artış (Ort: ${anomaly.avg} L)</div>` : ''}
         </td>
         <td><span class="badge badge-blue">${m.grup || 'GENEL'}</span></td>
-        <td>${r.plaka} • <span class="badge badge-navy">${tankLabel}</span></td>
-        <td><strong style="${isAnomaly ? 'color:#dc2626;font-size:0.96rem;' : ''}">${kg.toFixed(1)} Kg</strong></td>
-
+        <td>${r.plaka} • <span class="badge badge-navy">Tank ${r.tank_no || 1}</span></td>
+        <td><strong style="${isAnomaly ? 'color:#dc2626;font-size:0.96rem;' : ''}">${lt.toFixed(1)} L</strong></td>
         ${showFinans ? `<td>${fiyat.toFixed(2)} ₺</td><td><strong>${tutar.toFixed(2)} ₺</strong></td>` : ''}
         <td style="white-space:nowrap;">
           ${r._isOffline
             ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteOfflineItem('${r._local_id}')">Sil</button>`
             : `<button type="button" class="btn btn-primary btn-sm" onclick="openEditSutModal('${r.id}')">Düzenle</button>
-               <button type="button" class="btn btn-danger btn-sm" onclick="deleteSutGirisi('${r.id}')">Sil</button>`
-          }
+               <button type="button" class="btn btn-danger btn-sm" onclick="deleteSutGirisi('${r.id}')">Sil</button>`}
         </td>
       </tr>`;
     }).join('');
 
-    // Lacivert Kart Sayaçları
     const prodEl = document.getElementById('navyProducerCount');
     const milkEl = document.getElementById('navyTotalMilk');
     if (prodEl) prodEl.textContent = `${distinctProducers.size} / ${allMustahsiller.length}`;
-    if (milkEl) milkEl.innerHTML = `${topKg.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <span style="font-size:1rem;font-weight:700;">L</span>`;
+    if (milkEl) milkEl.innerHTML = `${topLt.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <span style="font-size:1rem;font-weight:700;">L</span>`;
 
-    const ortFiyat = topKg > 0 ? (topTutar / topKg) : 0;
+    const ortFiyat = topLt > 0 ? (topTutar / topLt) : 0;
     document.getElementById('sutOzetKpi').innerHTML = `
-      <div class="kpi-box"><div class="lbl">Vardiya Toplanan Süt</div><div class="val">${topKg.toFixed(1)} Kg</div></div>
+      <div class="kpi-box"><div class="lbl">Vardiya Toplanan Süt</div><div class="val">${topLt.toFixed(1)} L</div></div>
       ${showFinans ? `
-        <div class="kpi-box"><div class="lbl">Ağırlıklı Ort. Süt Fiyatı</div><div class="val">${ortFiyat.toFixed(2)} ₺/Kg</div></div>
+        <div class="kpi-box"><div class="lbl">Ağırlıklı Ort. Süt Fiyatı</div><div class="val">${ortFiyat.toFixed(2)} ₺/L</div></div>
         <div class="kpi-box"><div class="lbl">Vardiya Süt Hakedişi</div><div class="val">${topTutar.toFixed(2)} ₺</div></div>
       ` : ''}
     `;
@@ -2585,8 +2162,7 @@
 
   function deleteOfflineItem(localId) {
     if (!confirm('Bekleyen bu çevrimdışı kaydı silmek istediğinize emin misiniz?')) return;
-    const next = getOfflineQueue().filter(x => x._local_id !== localId);
-    setOfflineQueue(next);
+    setOfflineQueue(getOfflineQueue().filter(x => x._local_id !== localId));
     loadSutGirisleri();
   }
 
@@ -2604,64 +2180,45 @@
     document.getElementById('editSutId').value = data.id;
     document.getElementById('editSutTarih').value = data.tarih;
     document.getElementById('editSutTarihWrap').classList.toggle('hidden', !isAdmin);
-
     document.getElementById('editSutFiyatWrap').classList.toggle('hidden', !canSeePrice);
     document.getElementById('editSutFiyat').value = Number(data.birim_fiyat || 0).toFixed(2);
-
     document.getElementById('editSutVardiya').value = data.vardiya;
-    document.getElementById('editSutMiktar').value = Number(data.miktar_kg);
+    document.getElementById('editSutMiktar').value = Number(data.miktar_lt);
     document.getElementById('editSutTank').value = String(data.tank_no || 1);
 
     const mstSel = document.getElementById('editSutMustahsil');
-    mstSel.innerHTML = allMustahsiller.map(m =>
-      `<option value="${m.id}">${m.cari_kodu} - ${m.ad_soyad} [${m.grup || 'GENEL'}]</option>`
-    ).join('');
+    mstSel.innerHTML = allMustahsiller.map(m => `<option value="${m.id}">${m.cari_kodu} - ${m.ad_soyad} [${m.grup || 'GENEL'}]</option>`).join('');
     mstSel.value = data.mustahsil_id;
 
     const plakaSel = document.getElementById('editSutPlaka');
-    if (data.plaka && ![...plakaSel.options].some(o => o.value === data.plaka)) {
-      plakaSel.innerHTML += `<option value="${data.plaka}">${data.plaka}</option>`;
-    }
+    if (data.plaka && ![...plakaSel.options].some(o => o.value === data.plaka)) plakaSel.innerHTML += `<option value="${data.plaka}">${data.plaka}</option>`;
     plakaSel.value = data.plaka;
 
     document.getElementById('editSutModal').classList.remove('hidden');
   }
 
-  function closeEditSutModal() {
-    document.getElementById('editSutModal').classList.add('hidden');
-  }
+  function closeEditSutModal() { document.getElementById('editSutModal').classList.add('hidden'); }
 
   async function updateSutGirisi() {
     const id = document.getElementById('editSutId').value;
     const isAdmin = isAdminUser();
     const canSeePrice = isAdmin || hasPerm('maliyet');
-
     const tarih = document.getElementById('editSutTarih').value;
     const vardiya = document.getElementById('editSutVardiya').value;
     const mustahsilId = document.getElementById('editSutMustahsil').value;
-    const miktar = parseFloat(document.getElementById('editSutMiktar').value);
+    const miktarLt = parseFloat(document.getElementById('editSutMiktar').value);
     const fiyat = parseFloat(document.getElementById('editSutFiyat').value);
     const plaka = document.getElementById('editSutPlaka').value;
     const tankNo = parseInt(document.getElementById('editSutTank').value) || 1;
 
-    if (!mustahsilId || isNaN(miktar) || miktar <= 0) {
-      return showToast('Geçerli müstahsil ve süt miktarı girin.', true);
-    }
+    if (!mustahsilId || isNaN(miktarLt) || miktarLt <= 0) return showToast('Geçerli müstahsil ve süt miktarı (L) girin.', true);
 
-    const updatePayload = {
-      vardiya,
-      mustahsil_id: mustahsilId,
-      miktar_kg: miktar,
-      plaka,
-      tank_no: tankNo
-    };
+    const updatePayload = { vardiya, mustahsil_id: mustahsilId, miktar_lt: miktarLt, plaka, tank_no: tankNo };
     if (isAdmin && tarih) updatePayload.tarih = tarih;
     if (canSeePrice && !isNaN(fiyat)) updatePayload.birim_fiyat = fiyat;
 
     const { error } = await sbClient.from('sut_girisleri').update(updatePayload).eq('id', id);
-
     if (error) return showToast('Süt kaydı güncelleme hatası: ' + error.message, true);
-
     closeEditSutModal();
     showToast('Süt giriş kaydı güncellendi.');
     loadSutGirisleri();
@@ -2676,35 +2233,32 @@
   }
 
   // ==========================================
-  // MERKEZ KANTAR & SÜZME YOĞURT (1 GÜN SONRA DOLUM MANTIĞI)
+  // MERKEZ KANTAR (kantar_lt) & SÜZME YOĞURT (mayalanan_sut_lt + KG + STOK)
   // ==========================================
-  let currentOncekiGunMayalananSut = 0;
-
   async function saveKantar() {
     const tarih = document.getElementById('depoTarih').value;
     const vardiya = document.getElementById('depoVardiya').value;
     const depo = (document.getElementById('kantarDepoSelect').value || 'MERKEZ ANA DEPO').trim().toUpperCase();
     const plaka = document.getElementById('kantarPlaka').value;
-    const kantarKg = parseFloat(document.getElementById('kantarKg').value);
+    const kantarLt = parseFloat(document.getElementById('kantarLt').value);
     const rawNot = document.getElementById('kantarNot').value.trim();
 
-    if (isNaN(kantarKg) || kantarKg <= 0) return showToast('Geçerli kantar tartımı girin.', true);
+    if (isNaN(kantarLt) || kantarLt <= 0) return showToast('Geçerli kantar tartımı (Litre) girin.', true);
     const encodedNot = `[DEPO:${depo}] ${rawNot}`.trim();
 
     const { error } = await sbClient.from('merkez_kantar').upsert([{
-      tarih, vardiya, plaka, kantar_kg: kantarKg,
-      aciklama_notu: encodedNot, depocu_kullanici: currentUser.kullanici_adi
+      tarih, vardiya, plaka, kantar_lt: kantarLt, aciklama_notu: encodedNot, depocu_kullanici: currentUser.kullanici_adi
     }], { onConflict: 'tarih,vardiya,plaka' });
 
     if (error) return showToast('Kantar kayıt hatası: ' + error.message, true);
-    document.getElementById('kantarKg').value = '';
+    document.getElementById('kantarLt').value = '';
     document.getElementById('kantarNot').value = '';
-    showToast(`Kantar tartımı kaydedildi (${depo}).`);
+    showToast(`Kantar tartımı kaydedildi (${depo} • ${kantarLt} L).`);
     loadDepoData();
   }
 
   function calcRandimanPreview() {
-    const sut = currentOncekiGunMayalananSut || 0;
+    const sutLt = currentOncekiGunMayalananSutLt || 0;
     const n = parseInt(document.getElementById('adetNormal').value) || 0;
     const s = parseInt(document.getElementById('adetSert').value) || 0;
     const k2 = parseInt(document.getElementById('adet2Kg').value) || 0;
@@ -2712,19 +2266,16 @@
 
     const toplamYogurtKg = (n * 10) + (s * 10) + (k2 * 2) + (k9 * 0.9);
     const box = document.getElementById('randimanAlertBox');
-    if (toplamYogurtKg <= 0) {
-      box.innerHTML = '';
+    if (toplamYogurtKg <= 0) { box.innerHTML = ''; return; }
+    if (sutLt <= 0) {
+      box.innerHTML = `<div class="alert-danger">⚠️ 1 gün önce mayalanmış süt bulunamadı! Çıkan yoğurt: <strong>${toplamYogurtKg.toFixed(1)} Kg</strong>.</div>`;
       return;
     }
-    if (sut <= 0) {
-      box.innerHTML = `<div class="alert-danger">⚠️ 1 gün önce (aynı vardiyada) mayalanmış süt kaydı bulunamadı! Çıkan yoğurt: <strong>${toplamYogurtKg.toFixed(1)} Kg</strong>. Önce 1 gün önceki tarihe gidip mayalanan sütü girin.</div>`;
-      return;
-    }
-    const oran = sut / toplamYogurtKg;
+    const oran = sutLt / toplamYogurtKg;
     if (oran > 3.20) {
-      box.innerHTML = `<div class="alert-danger">⚠️ DİKKAT: SÜZME YOĞURT ORANI 3,20 ÜZERİNDE! (${sut.toFixed(1)} Kg mayalanan süt / ${toplamYogurtKg.toFixed(1)} Kg yoğurt = <strong>${oran.toFixed(2)}</strong>)</div>`;
+      box.innerHTML = `<div class="alert-danger">⚠️ DİKKAT: SÜZME YOĞURT ORANI 3,20 ÜZERİNDE! (${sutLt.toFixed(1)} L / ${toplamYogurtKg.toFixed(1)} Kg = <strong>${oran.toFixed(2)}</strong>)</div>`;
     } else {
-      box.innerHTML = `<div class="alert-ok">✅ Süzme Yoğurt Oranı Normal: <strong>${oran.toFixed(2)}</strong> (1 gün önce mayalanan: ${sut.toFixed(1)} Kg / Çıkan yoğurt: ${toplamYogurtKg.toFixed(1)} Kg)</div>`;
+      box.innerHTML = `<div class="alert-ok">✅ Süzme Yoğurt Oranı Normal: <strong>${oran.toFixed(2)}</strong> (${sutLt.toFixed(1)} L süt / ${toplamYogurtKg.toFixed(1)} Kg yoğurt)</div>`;
     }
   }
 
@@ -2732,21 +2283,13 @@
     const tarih = document.getElementById('depoTarih').value;
     const vardiya = document.getElementById('depoVardiya').value;
     const depo = (document.getElementById('mayalamaDepoSelect').value || 'MERKEZ ANA DEPO').trim().toUpperCase();
-    const sut = parseFloat(document.getElementById('mayalananSut').value);
+    const sutLt = parseFloat(document.getElementById('mayalananSut').value);
 
-    if (isNaN(sut) || sut <= 0) return showToast('Mayalanan süt miktarını girin.', true);
+    if (isNaN(sutLt) || sutLt <= 0) return showToast('Mayalanan süt miktarını (Litre) girin.', true);
 
-    const { data: existing } = await sbClient
-      .from('yogurt_uretim')
-      .select('*')
-      .eq('tarih', tarih)
-      .eq('vardiya', vardiya)
-      .maybeSingle();
-
+    const { data: existing } = await sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih).eq('vardiya', vardiya).maybeSingle();
     const payload = {
-      tarih,
-      vardiya,
-      mayalanan_sut_kg: sut,
+      tarih, vardiya, mayalanan_sut_lt: sutLt,
       normal_10kg_adet: existing?.normal_10kg_adet || 0,
       sert_10kg_adet: existing?.sert_10kg_adet || 0,
       kase_2kg_adet: existing?.kase_2kg_adet || 0,
@@ -2756,9 +2299,42 @@
 
     const { error } = await sbClient.from('yogurt_uretim').upsert([payload], { onConflict: 'tarih,vardiya' });
     if (error) return showToast('Mayalama kayıt hatası: ' + error.message, true);
-
-    showToast(`✅ ${tarih} (${vardiya}) mayalama kaydedildi (${depo} deposundan ${sut.toFixed(1)} Kg düşüldü).`);
+    showToast(`✅ ${tarih} (${vardiya}) mayalama kaydedildi (${sutLt.toFixed(1)} L).`);
     loadDepoData();
+  }
+
+  async function syncUretimKalemleriVeStok(uretimId, tarih, kalemlerMap) {
+    // kalemlerMap: { urunAdiKey: adet }
+    const { data: mevcutKalemler } = await sbClient.from('yogurt_uretim_kalemleri').select('*').eq('uretim_id', uretimId);
+
+    for (const u of allUrunler) {
+      const yeniAdet = Number(kalemlerMap[u.id] || 0);
+      const eskiRec = (mevcutKalemler || []).find(k => k.urun_id === u.id);
+      const eskiAdet = eskiRec ? Number(eskiRec.uretilen_adet || 0) : 0;
+      const farkAdet = yeniAdet - eskiAdet;
+
+      if (yeniAdet > 0 || eskiRec) {
+        const toplamKg = Number((yeniAdet * Number(u.birim_agirlik_kg || 0)).toFixed(3));
+        if (eskiRec) {
+          await sbClient.from('yogurt_uretim_kalemleri').update({ uretilen_adet: yeniAdet, toplam_kg: toplamKg }).eq('id', eskiRec.id);
+        } else if (yeniAdet > 0) {
+          await sbClient.from('yogurt_uretim_kalemleri').insert([{ uretim_id: uretimId, urun_id: u.id, uretilen_adet: yeniAdet, toplam_kg: toplamKg }]);
+        }
+      }
+
+      if (farkAdet !== 0) {
+        const yeniStok = Number(u.mevcut_stok_adet || 0) + farkAdet;
+        await sbClient.from('urun_tanimlari').update({ mevcut_stok_adet: yeniStok }).eq('id', u.id);
+        await sbClient.from('urun_stok_hareketleri').insert([{
+          tarih,
+          urun_id: u.id,
+          islem_tipi: 'URETIM_GIRIS',
+          miktar_adet: farkAdet,
+          aciklama: 'Yoğurt dolum üretimi',
+          kullanici: currentUser.kullanici_adi
+        }]);
+      }
+    }
   }
 
   async function saveKovaDolum() {
@@ -2769,32 +2345,104 @@
     const k2 = parseInt(document.getElementById('adet2Kg').value) || 0;
     const k9 = parseInt(document.getElementById('adet900Gr').value) || 0;
 
-    const toplamYogurt = (n * 10) + (s * 10) + (k2 * 2) + (k9 * 0.9);
-    if (toplamYogurt <= 0) return showToast('En az bir kova/kase adedi girin.', true);
+    const toplamYogurtKg = (n * 10) + (s * 10) + (k2 * 2) + (k9 * 0.9);
+    if (toplamYogurtKg <= 0) return showToast('En az bir kova/kase adedi girin.', true);
 
-    const { data: existing } = await sbClient
-      .from('yogurt_uretim')
-      .select('*')
-      .eq('tarih', tarih)
-      .eq('vardiya', vardiya)
-      .maybeSingle();
-
+    const { data: existing } = await sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih).eq('vardiya', vardiya).maybeSingle();
     const payload = {
-      tarih,
-      vardiya,
-      mayalanan_sut_kg: existing?.mayalanan_sut_kg || 0,
-      normal_10kg_adet: n,
-      sert_10kg_adet: s,
-      kase_2kg_adet: k2,
-      kase_900g_adet: k9,
+      tarih, vardiya,
+      mayalanan_sut_lt: existing?.mayalanan_sut_lt || 0,
+      normal_10kg_adet: n, sert_10kg_adet: s, kase_2kg_adet: k2, kase_900g_adet: k9,
       depocu_kullanici: existing?.depocu_kullanici || currentUser.kullanici_adi
     };
 
-    const { error } = await sbClient.from('yogurt_uretim').upsert([payload], { onConflict: 'tarih,vardiya' });
+    const { data: savedUretim, error } = await sbClient.from('yogurt_uretim').upsert([payload], { onConflict: 'tarih,vardiya' }).select().single();
     if (error) return showToast('Kova dolum kayıt hatası: ' + error.message, true);
 
-    showToast(`✅ ${tarih} (${vardiya}) kova dolumu kaydedildi (1 gün önceki mayalamaya göre randıman hesaplandı).`);
+    // Standart ürünleri bul veya eşleştir ve kalem/stok hareketini işle
+    const mapById = {};
+    const nRec = allUrunler.find(u => /10\s*kg.*normal/i.test(u.urun_adi));
+    const sRec = allUrunler.find(u => /10\s*kg.*sert/i.test(u.urun_adi));
+    const k2Rec = allUrunler.find(u => /2\s*kg/i.test(u.urun_adi));
+    const k9Rec = allUrunler.find(u => /900\s*gr/i.test(u.urun_adi));
+    if (nRec) mapById[nRec.id] = n;
+    if (sRec) mapById[sRec.id] = s;
+    if (k2Rec) mapById[k2Rec.id] = k2;
+    if (k9Rec) mapById[k9Rec.id] = k9;
+
+    await syncUretimKalemleriVeStok(savedUretim.id, tarih, mapById);
+    await refreshMasterData();
+    showToast(`✅ ${tarih} (${vardiya}) kova dolumu ve ürün stokları kaydedildi.`);
     loadDepoData();
+  }
+
+  async function addDinamikUrun() {
+    const ad = (document.getElementById('newUrunAd').value || '').trim();
+    const kg = parseFloat(document.getElementById('newUrunKg').value);
+    const stok = parseInt(document.getElementById('newUrunStok').value) || 0;
+    if (!ad || isNaN(kg) || kg <= 0) return showToast('Ürün adı ve geçerli birim ağırlık (Kg) girin.', true);
+
+    const { error } = await sbClient.from('urun_tanimlari').insert([{
+      urun_adi: ad, birim_agirlik_kg: kg, mevcut_stok_adet: stok, aktif: true
+    }]);
+    if (error) return showToast('Ürün ekleme hatası: ' + error.message, true);
+
+    document.getElementById('newUrunAd').value = '';
+    document.getElementById('newUrunKg').value = '';
+    document.getElementById('newUrunStok').value = '0';
+    showToast(`"${ad}" ürünü eklendi.`);
+    await refreshMasterData();
+  }
+
+  function renderDinamikUrunTable() {
+    const tbody = document.getElementById('dinamikUrunTableBody');
+    if (!tbody) return;
+    if (!allUrunler.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">Tanımlı ürün bulunmuyor.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = allUrunler.map(u => {
+      const adet = Number(u.mevcut_stok_adet || 0);
+      const kg = Number(u.birim_agirlik_kg || 0);
+      const topKg = adet * kg;
+      return `<tr>
+        <td><strong>${u.urun_adi}</strong></td>
+        <td>${kg.toFixed(2)} Kg</td>
+        <td><strong>${adet} Adet</strong></td>
+        <td><strong>${topKg.toFixed(1)} Kg</strong></td>
+        <td style="white-space:nowrap;">
+          <input type="number" min="1" id="stokIslemAdet_${u.id}" placeholder="Adet" style="width:78px;padding:5px;display:inline-block;" />
+          <button type="button" class="btn btn-success btn-sm" onclick="applyStokHareket('${u.id}', 'URETIM_GIRIS')">+ Giriş</button>
+          <button type="button" class="btn btn-warning btn-sm" onclick="applyStokHareket('${u.id}', 'SEVK_CIKIS')">- Sevk</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function applyStokHareket(urunId, islemTipi) {
+    const inp = document.getElementById('stokIslemAdet_' + urunId);
+    const adet = parseInt(inp?.value);
+    if (isNaN(adet) || adet <= 0) return showToast('Geçerli adet girin.', true);
+
+    const urun = allUrunler.find(u => u.id === urunId);
+    if (!urun) return;
+
+    const yeniStok = islemTipi === 'SEVK_CIKIS' ? Number(urun.mevcut_stok_adet) - adet : Number(urun.mevcut_stok_adet) + adet;
+    const { error: upErr } = await sbClient.from('urun_tanimlari').update({ mevcut_stok_adet: yeniStok }).eq('id', urunId);
+    if (upErr) return showToast('Stok güncelleme hatası: ' + upErr.message, true);
+
+    await sbClient.from('urun_stok_hareketleri').insert([{
+      tarih: document.getElementById('depoTarih').value || todayStr(),
+      urun_id: urunId,
+      islem_tipi: islemTipi,
+      miktar_adet: islemTipi === 'SEVK_CIKIS' ? -adet : adet,
+      aciklama: islemTipi === 'SEVK_CIKIS' ? 'Mamül sevk çıkışı' : 'Manuel stok girişi',
+      kullanici: currentUser.kullanici_adi
+    }]);
+
+    if (inp) inp.value = '';
+    showToast(`${urun.urun_adi} stoğu güncellendi (${yeniStok} adet).`);
+    await refreshMasterData();
   }
 
   async function loadDepoData() {
@@ -2825,53 +2473,37 @@
       sbClient.from('yogurt_uretim').select('*').eq('tarih', tarih).order('vardiya', { ascending: true }),
       sbClient.from('yogurt_uretim').select('*').eq('tarih', oncekiTarih).order('vardiya', { ascending: true }),
       sbClient.from('yogurt_uretim').select('*').eq('tarih', sonrakiTarih).order('vardiya', { ascending: true }),
-      sbClient.from('merkez_kantar').select('kantar_kg, aciklama_notu').lte('tarih', tarih),
-      sbClient.from('yogurt_uretim').select('mayalanan_sut_kg, depocu_kullanici').lte('tarih', tarih)
+      sbClient.from('merkez_kantar').select('kantar_lt, aciklama_notu').lte('tarih', tarih),
+      sbClient.from('yogurt_uretim').select('mayalanan_sut_lt, depocu_kullanici').lte('tarih', tarih)
     ]);
 
-    // Her depo için o tarihe kadar biriken stok hesapla
     const depoGirenMap = {};
     const depoCikanMap = {};
     depolar.forEach(d => { depoGirenMap[d.ad] = 0; depoCikanMap[d.ad] = 0; });
 
     (kantarUptoDateRows || []).forEach(r => {
       const { depo } = extractDepoFromNot(r.aciklama_notu, defaultDepoAd);
-      depoGirenMap[depo] = (depoGirenMap[depo] || 0) + Number(r.kantar_kg || 0);
+      depoGirenMap[depo] = (depoGirenMap[depo] || 0) + Number(r.kantar_lt || 0);
     });
     (uretimUptoDateRows || []).forEach(r => {
       const { depo } = extractDepoFromNot(r.depocu_kullanici, defaultDepoAd);
-      depoCikanMap[depo] = (depoCikanMap[depo] || 0) + Number(r.mayalanan_sut_kg || 0);
+      depoCikanMap[depo] = (depoCikanMap[depo] || 0) + Number(r.mayalanan_sut_lt || 0);
     });
 
-    // Seçili depo filtresine göre gün içi ve kümülatif değerler
-    const filteredGunKantar = (gunKantarRows || []).filter(k => {
-      if (seciliDepoFiltre === 'TUMU') return true;
-      return extractDepoFromNot(k.aciklama_notu, defaultDepoAd).depo === seciliDepoFiltre;
-    });
-    const filteredGunUretim = (gunUretimRows || []).filter(u => {
-      if (seciliDepoFiltre === 'TUMU') return true;
-      return extractDepoFromNot(u.depocu_kullanici, defaultDepoAd).depo === seciliDepoFiltre;
-    });
+    const filteredGunKantar = (gunKantarRows || []).filter(k => seciliDepoFiltre === 'TUMU' || extractDepoFromNot(k.aciklama_notu, defaultDepoAd).depo === seciliDepoFiltre);
+    const filteredGunUretim = (gunUretimRows || []).filter(u => seciliDepoFiltre === 'TUMU' || extractDepoFromNot(u.depocu_kullanici, defaultDepoAd).depo === seciliDepoFiltre);
 
-    const gunAlinanSutKg = filteredGunKantar.reduce((acc, r) => acc + Number(r.kantar_kg || 0), 0);
-    const gunMayalananSutKg = filteredGunUretim.reduce((acc, r) => acc + Number(r.mayalanan_sut_kg || 0), 0);
+    const gunAlinanSutLt = filteredGunKantar.reduce((acc, r) => acc + Number(r.kantar_lt || 0), 0);
+    const gunMayalananSutLt = filteredGunUretim.reduce((acc, r) => acc + Number(r.mayalanan_sut_lt || 0), 0);
 
-    let oTarihtekiDepoStokKg = 0;
-    if (seciliDepoFiltre === 'TUMU') {
-      const topG = Object.values(depoGirenMap).reduce((a, b) => a + b, 0);
-      const topC = Object.values(depoCikanMap).reduce((a, b) => a + b, 0);
-      oTarihtekiDepoStokKg = topG - topC;
-    } else {
-      oTarihtekiDepoStokKg = (depoGirenMap[seciliDepoFiltre] || 0) - (depoCikanMap[seciliDepoFiltre] || 0);
-    }
+    const oTarihtekiDepoStokLt = seciliDepoFiltre === 'TUMU'
+      ? Object.values(depoGirenMap).reduce((a, b) => a + b, 0) - Object.values(depoCikanMap).reduce((a, b) => a + b, 0)
+      : (depoGirenMap[seciliDepoFiltre] || 0) - (depoCikanMap[seciliDepoFiltre] || 0);
 
-    // Seçili tarih & vardiyada mayalanan süt inputunu doldur
     const seciliVardiyaUretim = (gunUretimRows || []).find(u => u.vardiya === vardiya);
     const mayalananInput = document.getElementById('mayalananSut');
     if (mayalananInput) {
-      mayalananInput.value = seciliVardiyaUretim && Number(seciliVardiyaUretim.mayalanan_sut_kg) > 0
-        ? Number(seciliVardiyaUretim.mayalanan_sut_kg)
-        : '';
+      mayalananInput.value = seciliVardiyaUretim && Number(seciliVardiyaUretim.mayalanan_sut_lt) > 0 ? Number(seciliVardiyaUretim.mayalanan_sut_lt) : '';
     }
     if (seciliVardiyaUretim) {
       const { depo: dAd } = extractDepoFromNot(seciliVardiyaUretim.depocu_kullanici, defaultDepoAd);
@@ -2879,11 +2511,9 @@
       if (mayDepoSel && [...mayDepoSel.options].some(o => o.value === dAd)) mayDepoSel.value = dAd;
     }
 
-    // 1 GÜN ÖNCE MAYALANAN SÜT (Dolum / Mamül Randıman Kaynağı)
     const oncekiVardiyaUretim = (oncekiGunUretimRows || []).find(u => u.vardiya === vardiya);
-    currentOncekiGunMayalananSut = oncekiVardiyaUretim ? Number(oncekiVardiyaUretim.mayalanan_sut_kg || 0) : 0;
+    currentOncekiGunMayalananSutLt = oncekiVardiyaUretim ? Number(oncekiVardiyaUretim.mayalanan_sut_lt || 0) : 0;
 
-    // Seçili tarih & vardiyanın kova dolum adetlerini forma yükle
     document.getElementById('adetNormal').value = seciliVardiyaUretim?.normal_10kg_adet || 0;
     document.getElementById('adetSert').value = seciliVardiyaUretim?.sert_10kg_adet || 0;
     document.getElementById('adet2Kg').value = seciliVardiyaUretim?.kase_2kg_adet || 0;
@@ -2891,35 +2521,21 @@
 
     const dolumInfoBox = document.getElementById('dolumKaynakBilgiBox');
     if (dolumInfoBox) {
-      dolumInfoBox.innerHTML = currentOncekiGunMayalananSut > 0
-        ? `🔗 <strong>${tarihLabel} (${vardiya}) Kova Dolumu:</strong> 1 gün önce <strong>${oncekiLabel} (${vardiya})</strong> vardiyasında mayalanan <strong>${currentOncekiGunMayalananSut.toFixed(1)} Kg</strong> çiğ sütten mamül alınmaktadır.`
-        : `⚠️ <strong>${tarihLabel} (${vardiya}) Kova Dolumu:</strong> 1 gün önce (<strong>${oncekiLabel} ${vardiya}</strong>) mayalanmış süt kaydı görünmüyor. Doğru süzme oranı için önce ${oncekiLabel} tarihine mayalama kaydı girin.`;
+      dolumInfoBox.innerHTML = currentOncekiGunMayalananSutLt > 0
+        ? `🔗 <strong>${tarihLabel} (${vardiya}) Kova Dolumu:</strong> 1 gün önce <strong>${oncekiLabel} (${vardiya})</strong> mayalanan <strong>${currentOncekiGunMayalananSutLt.toFixed(1)} L</strong> sütten mamül alınmaktadır.`
+        : `⚠️ <strong>${tarihLabel} (${vardiya}) Kova Dolumu:</strong> 1 gün önce (<strong>${oncekiLabel} ${vardiya}</strong>) mayalanmış süt kaydı görünmüyor.`;
     }
     calcRandimanPreview();
 
-    const bugunCikanYogurtKg = filteredGunUretim.reduce((acc, u) =>
-      acc + (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9), 0);
+    const bugunCikanYogurtKg = filteredGunUretim.reduce((acc, u) => acc + (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9), 0);
 
     document.getElementById('depoStokKpiGrid').innerHTML = `
-      <div class="kpi-box">
-        <div class="lbl">${tarihLabel} Alınan Süt (Depoya Giren)</div>
-        <div class="val" style="color:#0f4c81;">${gunAlinanSutKg.toFixed(1)} Kg</div>
-      </div>
-      <div class="kpi-box">
-        <div class="lbl">${tarihLabel} Mayalanan Süt (Depodan Çıkan)</div>
-        <div class="val" style="color:#d97706;">${gunMayalananSutKg.toFixed(1)} Kg</div>
-      </div>
-      <div class="kpi-box" style="border:2px solid ${oTarihtekiDepoStokKg < 0 ? '#dc2626' : '#059669'};">
-        <div class="lbl">${tarihLabel} Depoda Kalan Süt Miktarı</div>
-        <div class="val" style="color:${oTarihtekiDepoStokKg < 0 ? '#dc2626' : '#059669'};">${oTarihtekiDepoStokKg.toFixed(1)} Kg</div>
-      </div>
-      <div class="kpi-box">
-        <div class="lbl">${tarihLabel} Kovalara Dolumu Yapılan Yoğurt</div>
-        <div class="val" style="color:#1e293b;">${bugunCikanYogurtKg.toFixed(1)} Kg</div>
-      </div>
+      <div class="kpi-box"><div class="lbl">${tarihLabel} Alınan Süt (Depoya Giren)</div><div class="val" style="color:#0f4c81;">${gunAlinanSutLt.toFixed(1)} L</div></div>
+      <div class="kpi-box"><div class="lbl">${tarihLabel} Mayalanan Süt (Depodan Çıkan)</div><div class="val" style="color:#d97706;">${gunMayalananSutLt.toFixed(1)} L</div></div>
+      <div class="kpi-box" style="border:2px solid ${oTarihtekiDepoStokLt < 0 ? '#dc2626' : '#059669'};"><div class="lbl">${tarihLabel} Depoda Kalan Süt</div><div class="val" style="color:${oTarihtekiDepoStokLt < 0 ? '#dc2626' : '#059669'};">${oTarihtekiDepoStokLt.toFixed(1)} L</div></div>
+      <div class="kpi-box"><div class="lbl">${tarihLabel} Dolumu Yapılan Yoğurt</div><div class="val" style="color:#1e293b;">${bugunCikanYogurtKg.toFixed(1)} Kg</div></div>
     `;
 
-    // Her deponun ayrı stok kartı
     const depoCardsBox = document.getElementById('depoBazliStokCards');
     if (depoCardsBox) {
       depoCardsBox.innerHTML = depolar.map(d => {
@@ -2927,120 +2543,91 @@
         const pct = d.cap > 0 ? Math.max(0, Math.min(100, Math.round((stok / d.cap) * 100))) : 0;
         return `<div class="kpi-box" style="background:#fff;border-left:4px solid ${stok < 0 ? '#dc2626' : '#0f4c81'};">
           <div class="lbl">🏢 ${d.ad}</div>
-          <div class="val" style="font-size:1.15rem;color:${stok < 0 ? '#dc2626' : '#0f4c81'};">${stok.toFixed(1)} Kg</div>
-          <div style="font-size:0.75rem;color:#64748b;margin-top:2px;">Kapasite: ${d.cap.toLocaleString('tr-TR')} Kg (%${pct})</div>
+          <div class="val" style="font-size:1.15rem;color:${stok < 0 ? '#dc2626' : '#0f4c81'};">${stok.toFixed(1)} L</div>
+          <div style="font-size:0.75rem;color:#64748b;margin-top:2px;">Kapasite: ${d.cap.toLocaleString('tr-TR')} L (%${pct})</div>
         </div>`;
       }).join('');
     }
 
-    // Kantar Listesi
     const vardiyaKantarRows = (gunKantarRows || []).filter(k => k.vardiya === vardiya);
     const sahaByPlaka = {};
-    (sutRows || []).forEach(r => { sahaByPlaka[r.plaka] = (sahaByPlaka[r.plaka] || 0) + Number(r.miktar_kg); });
-
+    (sutRows || []).forEach(r => { sahaByPlaka[r.plaka] = (sahaByPlaka[r.plaka] || 0) + Number(r.miktar_lt); });
     const allPlakalar = [...new Set([...Object.keys(sahaByPlaka), ...vardiyaKantarRows.map(k => k.plaka)])];
+
     document.getElementById('kantarListBody').innerHTML = allPlakalar.length
       ? allPlakalar.map(p => {
           const saha = sahaByPlaka[p] || 0;
           const kRec = vardiyaKantarRows.find(k => k.plaka === p);
-          const kantar = kRec ? Number(kRec.kantar_kg) : 0;
+          const kantar = kRec ? Number(kRec.kantar_lt) : 0;
           const fark = kRec ? (kantar - saha) : 0;
           const { depo, cleanNot } = kRec ? extractDepoFromNot(kRec.aciklama_notu, defaultDepoAd) : { depo: '-', cleanNot: '' };
           return `<tr>
             <td><span class="badge badge-navy">${depo}</span></td>
             <td><strong>${p}</strong></td>
-            <td>${saha.toFixed(1)} Kg</td>
-            <td>${kRec ? kantar.toFixed(1) + ' Kg' : '-'}</td>
-            <td>${kRec ? `<span class="badge ${fark < -5 ? 'badge-red' : 'badge-green'}">${fark.toFixed(1)} Kg</span>` : '-'}</td>
+            <td>${saha.toFixed(1)} L</td>
+            <td>${kRec ? kantar.toFixed(1) + ' L' : '-'}</td>
+            <td>${kRec ? `<span class="badge ${fark < -5 ? 'badge-red' : 'badge-green'}">${fark.toFixed(1)} L</span>` : '-'}</td>
             <td>${cleanNot}</td>
           </tr>`;
         }).join('')
       : '<tr><td colspan="6" style="text-align:center;color:#64748b;">Bu tarih ve vardiya için henüz kantar kaydı yok.</td></tr>';
 
-    // 1. Adım Tablosu: Bugün Mayalanan Sütler & Ertesi Gün (Tarih + 1) Alınan Mamül Karşılığı
-    const mayalananList = (gunUretimRows || []).filter(u => Number(u.mayalanan_sut_kg || 0) > 0);
+    const mayalananList = (gunUretimRows || []).filter(u => Number(u.mayalanan_sut_lt || 0) > 0);
     document.getElementById('mayalamaListBody').innerHTML = mayalananList.length
       ? mayalananList.map(u => {
           const { depo } = extractDepoFromNot(u.depocu_kullanici, defaultDepoAd);
-          const maySut = Number(u.mayalanan_sut_kg || 0);
+          const maySut = Number(u.mayalanan_sut_lt || 0);
           const ertesiRec = (sonrakiGunUretimRows || []).find(s => s.vardiya === u.vardiya);
-          const ertesiYogurtKg = ertesiRec
-            ? (ertesiRec.normal_10kg_adet * 10) + (ertesiRec.sert_10kg_adet * 10) + (ertesiRec.kase_2kg_adet * 2) + (ertesiRec.kase_900g_adet * 0.9)
-            : 0;
+          const ertesiYogurtKg = ertesiRec ? (ertesiRec.normal_10kg_adet * 10) + (ertesiRec.sert_10kg_adet * 10) + (ertesiRec.kase_2kg_adet * 2) + (ertesiRec.kase_900g_adet * 0.9) : 0;
           const oran = ertesiYogurtKg > 0 ? (maySut / ertesiYogurtKg) : 0;
 
           return `<tr>
             <td><strong>${tarihLabel}</strong></td>
             <td><strong>${u.vardiya}</strong></td>
             <td><span class="badge badge-navy">${depo}</span></td>
-            <td><strong style="color:#b45309;">${maySut.toFixed(1)} Kg</strong></td>
+            <td><strong style="color:#b45309;">${maySut.toFixed(1)} L</strong></td>
             <td>${sonrakiLabel} (${u.vardiya})</td>
             <td>${ertesiYogurtKg > 0 ? `<strong>${ertesiYogurtKg.toFixed(1)} Kg</strong>` : '<span style="color:#64748b;">Henüz dolum girilmedi</span>'}</td>
-            <td>${ertesiYogurtKg > 0
-              ? `<span class="badge ${oran > 3.20 ? 'badge-red' : 'badge-green'}">${oran.toFixed(2)} ${oran > 3.20 ? '⚠️ YÜKSEK' : ''}</span>`
-              : '-'}</td>
+            <td>${ertesiYogurtKg > 0 ? `<span class="badge ${oran > 3.20 ? 'badge-red' : 'badge-green'}">${oran.toFixed(2)} ${oran > 3.20 ? '⚠️ YÜKSEK' : ''}</span>` : '-'}</td>
           </tr>`;
         }).join('')
       : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Seçili tarihte mayalanan süt kaydı yok.</td></tr>';
 
-    // 2. Adım Tablosu: Bugün Kovalara Dolumu Yapılan Yoğurtlar (1 Gün Önceki Mayalamaya Bölünür!)
-    const dolumList = (gunUretimRows || []).filter(u =>
-      ((u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9)) > 0
-    );
+    const dolumList = (gunUretimRows || []).filter(u => ((u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9)) > 0);
     document.getElementById('uretimListBody').innerHTML = dolumList.length
       ? dolumList.map(u => {
           const topKg = (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
           const oncekiRec = (oncekiGunUretimRows || []).find(o => o.vardiya === u.vardiya);
-          const oncekiMaySut = oncekiRec ? Number(oncekiRec.mayalanan_sut_kg || 0) : 0;
-          const oran = (topKg > 0 && oncekiMaySut > 0) ? (oncekiMaySut / topKg) : 0;
+          const oncekiMaySutLt = oncekiRec ? Number(oncekiRec.mayalanan_sut_lt || 0) : 0;
+          const oran = (topKg > 0 && oncekiMaySutLt > 0) ? (oncekiMaySutLt / topKg) : 0;
 
           return `<tr>
             <td><strong>${tarihLabel}</strong></td>
             <td><strong>${u.vardiya}</strong></td>
-            <td>${oncekiMaySut > 0
-              ? `<strong>${oncekiMaySut.toFixed(1)} Kg</strong> <small style="color:#64748b;">(${oncekiLabel})</small>`
-              : `<span class="badge badge-red">⚠️ ${oncekiLabel} mayalama yok</span>`}</td>
+            <td>${oncekiMaySutLt > 0 ? `<strong>${oncekiMaySutLt.toFixed(1)} L</strong> <small style="color:#64748b;">(${oncekiLabel})</small>` : `<span class="badge badge-red">⚠️ ${oncekiLabel} mayalama yok</span>`}</td>
             <td>${u.normal_10kg_adet}</td>
             <td>${u.sert_10kg_adet}</td>
             <td>${u.kase_2kg_adet}</td>
             <td>${u.kase_900g_adet}</td>
             <td><strong>${topKg.toFixed(1)} Kg</strong></td>
-            <td>${oncekiMaySut > 0
-              ? `<span class="badge ${oran > 3.20 ? 'badge-red' : 'badge-green'}">${oran.toFixed(2)} ${oran > 3.20 ? '⚠️ YÜKSEK' : ''}</span>`
-              : '-'}</td>
+            <td>${oncekiMaySutLt > 0 ? `<span class="badge ${oran > 3.20 ? 'badge-red' : 'badge-green'}">${oran.toFixed(2)} ${oran > 3.20 ? '⚠️ YÜKSEK' : ''}</span>` : '-'}</td>
           </tr>`;
         }).join('')
       : '<tr><td colspan="9" style="text-align:center;color:#64748b;">Bu tarihte kovalara dolum / mamül kaydı yok.</td></tr>';
 
-    // Depo Hareketleri Tablosu
     const hareketler = [];
     filteredGunKantar.forEach(k => {
-      if (Number(k.kantar_kg || 0) > 0) {
+      if (Number(k.kantar_lt || 0) > 0) {
         const { depo, cleanNot } = extractDepoFromNot(k.aciklama_notu, defaultDepoAd);
-        hareketler.push({
-          tarih: k.tarih || '',
-          vardiya: k.vardiya || '',
-          depo,
-          yon: 'GİREN',
-          aciklama: `${k.plaka || 'Araç'}${cleanNot ? ' — ' + cleanNot : ''}`,
-          miktar: Number(k.kantar_kg || 0)
-        });
+        hareketler.push({ tarih: k.tarih || '', vardiya: k.vardiya || '', depo, yon: 'GİREN', aciklama: `${k.plaka || 'Araç'}${cleanNot ? ' — ' + cleanNot : ''}`, miktar: Number(k.kantar_lt || 0) });
       }
     });
     filteredGunUretim.forEach(u => {
-      if (Number(u.mayalanan_sut_kg || 0) > 0) {
+      if (Number(u.mayalanan_sut_lt || 0) > 0) {
         const { depo } = extractDepoFromNot(u.depocu_kullanici, defaultDepoAd);
-        hareketler.push({
-          tarih: u.tarih || '',
-          vardiya: u.vardiya || '',
-          depo,
-          yon: 'ÇIKAN',
-          aciklama: `Süzme Yoğurt Mayalama (Dolumu: ${sonrakiLabel})`,
-          miktar: Number(u.mayalanan_sut_kg || 0)
-        });
+        hareketler.push({ tarih: u.tarih || '', vardiya: u.vardiya || '', depo, yon: 'ÇIKAN', aciklama: `Süzme Yoğurt Mayalama (Dolumu: ${sonrakiLabel})`, miktar: Number(u.mayalanan_sut_lt || 0) });
       }
     });
-
     hareketler.sort((a, b) => (a.vardiya || '').localeCompare(b.vardiya || ''));
 
     document.getElementById('depoHareketBody').innerHTML = hareketler.length
@@ -3050,13 +2637,13 @@
           <td><span class="badge badge-navy">${h.depo}</span></td>
           <td>${h.yon === 'GİREN' ? '<span class="badge badge-green">⬇️ GİREN (+Süt)</span>' : '<span class="badge badge-amber">⬆️ ÇIKAN (-Mayalanan)</span>'}</td>
           <td>${h.aciklama}</td>
-          <td><strong style="color:${h.yon === 'GİREN' ? '#15803d' : '#b45309'};">${h.yon === 'GİREN' ? '+' : '-'}${h.miktar.toFixed(1)} Kg</strong></td>
+          <td><strong style="color:${h.yon === 'GİREN' ? '#15803d' : '#b45309'};">${h.yon === 'GİREN' ? '+' : '-'}${h.miktar.toFixed(1)} L</strong></td>
         </tr>`).join('')
       : '<tr><td colspan="6" style="text-align:center;color:#64748b;">Seçili tarihte giren veya çıkan süt hareketi bulunmuyor.</td></tr>';
   }
 
   // ==========================================
-  // TARİH ARALIKLI MALİYET & GİDER DÖNEMLERİ
+  // MALİYET TARİFESİ & ANALİZ
   // ==========================================
   async function saveMaliyetTarifesi() {
     const editId = document.getElementById('editTarifeId').value.trim();
@@ -3066,8 +2653,7 @@
     if (bas > bit) return showToast('Başlangıç tarihi bitiş tarihinden büyük olamaz.', true);
 
     const payload = {
-      gecerlilik_tarihi: bas,
-      bitis_tarihi: bit,
+      gecerlilik_tarihi: bas, bitis_tarihi: bit,
       aciklama: document.getElementById('tarifeAciklama').value.trim(),
       euro_kuru: parseFloat(document.getElementById('tarifeEuro').value) || 0,
       dogalgaz: parseFloat(document.getElementById('tarifeDogalgaz').value) || 0,
@@ -3094,12 +2680,9 @@
       }
     };
 
-    let res;
-    if (editId) {
-      res = await sbClient.from('maliyet_tarifeleri').update(payload).eq('id', editId);
-    } else {
-      res = await sbClient.from('maliyet_tarifeleri').upsert([payload], { onConflict: 'gecerlilik_tarihi' });
-    }
+    const res = editId
+      ? await sbClient.from('maliyet_tarifeleri').update(payload).eq('id', editId)
+      : await sbClient.from('maliyet_tarifeleri').upsert([payload], { onConflict: 'gecerlilik_tarihi' });
     if (res.error) return showToast('Tarife hatası: ' + res.error.message, true);
 
     resetTarifeForm();
@@ -3134,9 +2717,7 @@
     document.getElementById('perakende2Kg').value = t.perakende_fiyatlar?.iki_kg || '';
     document.getElementById('toptan900Gr').value = t.toptan_fiyatlar?.dokuz_yuz_g || '';
     document.getElementById('perakende900Gr').value = t.perakende_fiyatlar?.dokuz_yuz_g || '';
-
     document.getElementById('btnCancelTarifeEdit').classList.remove('hidden');
-    document.getElementById('tarifeBaslangic').focus();
   }
 
   function resetTarifeForm() {
@@ -3179,11 +2760,10 @@
   }
 
   function getEffectiveTarife(tarih) {
-    const inRange = allTarifeler.find(t =>
-      t.gecerlilik_tarihi <= tarih && (!t.bitis_tarihi || t.bitis_tarihi >= tarih)
-    );
-    if (inRange) return inRange;
-    return allTarifeler.find(t => t.gecerlilik_tarihi <= tarih) || allTarifeler[allTarifeler.length - 1] || null;
+    return allTarifeler.find(t => t.gecerlilik_tarihi <= tarih && (!t.bitis_tarihi || t.bitis_tarihi >= tarih))
+      || allTarifeler.find(t => t.gecerlilik_tarihi <= tarih)
+      || allTarifeler[allTarifeler.length - 1]
+      || null;
   }
 
   async function renderGunlukAnaliz() {
@@ -3197,38 +2777,33 @@
       sbClient.from('yogurt_uretim').select('*').eq('tarih', oncekiTarih)
     ]);
 
-    let topSutKg = 0, topSutTutar = 0;
+    let topSutLt = 0, topSutTutar = 0;
     (sutRows || []).forEach(r => {
-      const kg = Number(r.miktar_kg || 0);
-      const fiyat = (r.birim_fiyat !== null && r.birim_fiyat !== undefined)
-        ? Number(r.birim_fiyat)
-        : getEffectiveMustahsilPrice(r.mustahsil_id, r.tarih);
-      topSutKg += kg;
-      topSutTutar += kg * fiyat;
+      const lt = Number(r.miktar_lt || 0);
+      const fiyat = (r.birim_fiyat !== null && r.birim_fiyat !== undefined) ? Number(r.birim_fiyat) : getEffectiveMustahsilPrice(r.mustahsil_id, r.tarih);
+      topSutLt += lt;
+      topSutTutar += lt * fiyat;
     });
-    const ortSutFiyat = topSutKg > 0 ? (topSutTutar / topSutKg) : 0;
+    const ortSutFiyat = topSutLt > 0 ? (topSutTutar / topSutLt) : 0;
 
-    // Seçili tarihte dolumu yapılan yoğurt, 1 gün önce (oncekiTarih) mayalanan sütten elde edilir
-    const oncekiMayalananTop = (oncekiUretimRows || []).reduce((acc, u) => acc + Number(u.mayalanan_sut_kg || 0), 0);
-    let cikanYogurtTop = 0;
+    const oncekiMayalananTopLt = (oncekiUretimRows || []).reduce((acc, u) => acc + Number(u.mayalanan_sut_lt || 0), 0);
+    let cikanYogurtTopKg = 0;
     (uretimRows || []).forEach(u => {
-      cikanYogurtTop += (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
+      cikanYogurtTopKg += (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
     });
-    const suzmeOrani = (cikanYogurtTop > 0 && oncekiMayalananTop > 0) ? (oncekiMayalananTop / cikanYogurtTop) : 3.20;
+    const suzmeOrani = (cikanYogurtTopKg > 0 && oncekiMayalananTopLt > 0) ? (oncekiMayalananTopLt / cikanYogurtTopKg) : 3.20;
 
-    const sabitGider = tarife
-      ? Number(tarife.dogalgaz) + Number(tarife.elektrik) + Number(tarife.mazot) + Number(tarife.iscilik) + Number(tarife.yemek) + Number(tarife.su)
-      : 0;
-    const kgBasiSabitGider = cikanYogurtTop > 0 ? (sabitGider / cikanYogurtTop) : 0;
+    const sabitGider = tarife ? Number(tarife.dogalgaz) + Number(tarife.elektrik) + Number(tarife.mazot) + Number(tarife.iscilik) + Number(tarife.yemek) + Number(tarife.su) : 0;
+    const kgBasiSabitGider = cikanYogurtTopKg > 0 ? (sabitGider / cikanYogurtTopKg) : 0;
     const saf1KgYogurtSutMaliyeti = ortSutFiyat * suzmeOrani;
 
     document.getElementById('aktifTarifeBilgi').innerHTML = tarife
       ? `Geçerli Dönem: <strong>${tarife.gecerlilik_tarihi} - ${tarife.bitis_tarihi || 'Açık'}</strong> | Euro Kuru: <strong>${Number(tarife.euro_kuru).toFixed(2)} ₺</strong> | Günlük Sabit Gider: <strong>${sabitGider.toFixed(2)} ₺</strong>`
-      : `<span style="color:#b91c1c;">Bu tarih için tanımlı maliyet dönemi bulunamadı; yukarıdan kaydedin.</span>`;
+      : `<span style="color:#b91c1c;">Bu tarih için tanımlı maliyet dönemi bulunamadı.</span>`;
 
     document.getElementById('analizKpiGrid').innerHTML = `
-      <div class="kpi-box"><div class="lbl">Gelen Süt Ort. Fiyatı</div><div class="val">${ortSutFiyat.toFixed(2)} ₺/Kg</div></div>
-      <div class="kpi-box"><div class="lbl">Günlük Süzme Oranı</div><div class="val" style="color:${suzmeOrani > 3.20 ? '#dc2626' : '#059669'}">${suzmeOrani.toFixed(2)}</div></div>
+      <div class="kpi-box"><div class="lbl">Gelen Süt Ort. Fiyatı</div><div class="val">${ortSutFiyat.toFixed(2)} ₺/L</div></div>
+      <div class="kpi-box"><div class="lbl">Günlük Süzme Oranı (L/Kg)</div><div class="val" style="color:${suzmeOrani > 3.20 ? '#dc2626' : '#059669'}">${suzmeOrani.toFixed(2)}</div></div>
       <div class="kpi-box"><div class="lbl">1 Kg Yoğurt Saf Süt Maliyeti</div><div class="val">${saf1KgYogurtSutMaliyeti.toFixed(2)} ₺</div></div>
       <div class="kpi-box"><div class="lbl">Günlük Müstahsil Süt Borcu</div><div class="val">${topSutTutar.toFixed(2)} ₺</div></div>
     `;
@@ -3246,7 +2821,6 @@
       const kovaTl = Number(u.kovaEur) * eur;
       const giderPayi = kgBasiSabitGider * u.kg;
       const toplamMal = sutMal + kovaTl + giderPayi;
-
       const tFiyat = Number(u.toptan);
       const pFiyat = Number(u.perakende);
       const tKarOran = toplamMal > 0 && tFiyat > 0 ? (((tFiyat - toplamMal) / toplamMal) * 100) : 0;
@@ -3265,7 +2839,7 @@
   }
 
   // ==========================================
-  // MÜSTAHSİL CRUD & TOPLU RAPOR
+  // MÜSTAHSİL CRUD & TOPLU RAPOR (miktar_lt)
   // ==========================================
   async function saveMustahsil() {
     const cari = document.getElementById('mCari').value.trim();
@@ -3280,22 +2854,12 @@
     if (!cari || !ad) return showToast('Cari Kod ve Ad Soyad zorunludur.', true);
 
     const { error } = await sbClient.from('mustahsiller').insert([{
-      cari_kodu: cari,
-      ad_soyad: ad,
-      tc_no: tc,
-      isletme_no: isletme,
-      baba_adi: baba,
-      telefon: tel,
-      grup,
-      plaka: '',
-      birim_fiyat: fiyat,
-      qr_kod: 'ALK-' + cari
+      cari_kodu: cari, ad_soyad: ad, tc_no: tc, isletme_no: isletme, baba_adi: baba, telefon: tel,
+      grup, plaka: '', birim_fiyat: fiyat, qr_kod: 'ALK-' + cari
     }]);
     if (error) return showToast('Mükerrer veya geçersiz kayıt: ' + error.message, true);
 
-    ['mCari', 'mAd', 'mTc', 'mIsletme', 'mBaba', 'mTel'].forEach(id => {
-      document.getElementById(id).value = '';
-    });
+    ['mCari', 'mAd', 'mTc', 'mIsletme', 'mBaba', 'mTel'].forEach(id => { document.getElementById(id).value = ''; });
     showToast('Müstahsil kaydedildi ve QR kodu oluşturuldu.');
     await refreshMasterData();
   }
@@ -3308,17 +2872,11 @@
       const grupAdi = (m.grup || 'GENEL').toUpperCase();
       return `<tr>
         <td><strong>${m.cari_kodu}</strong></td>
-        <td>
-          <code>${qrVal}</code>
-          <button type="button" class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="openQrPrintModal('${m.id}')">🚪 QR Afiş</button>
-        </td>
+        <td><code>${qrVal}</code> <button type="button" class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="openQrPrintModal('${m.id}')">🚪 QR Afiş</button></td>
         <td>${m.ad_soyad}</td>
         <td><span class="badge badge-blue">${grupAdi}</span></td>
         <td>${m.tc_no || '-'} / ${m.isletme_no || '-'}</td>
-        <td>
-          <input type="number" step="0.01" value="${Number(m.birim_fiyat).toFixed(2)}" style="width:95px;padding:5px;"
-            onchange="updateSinglePrice('${m.id}', this.value)" /> ₺
-        </td>
+        <td><input type="number" step="0.01" value="${Number(m.birim_fiyat).toFixed(2)}" style="width:95px;padding:5px;" onchange="updateSinglePrice('${m.id}', this.value)" /> ₺</td>
         <td style="white-space:nowrap;">
           <button type="button" class="btn btn-primary btn-sm" onclick="openEditMustahsilModal('${m.id}')">Düzenle</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="deleteMustahsil('${m.id}', '${m.ad_soyad.replace(/'/g, '')}')">Sil</button>
@@ -3330,7 +2888,7 @@
   async function updateSinglePrice(id, val) {
     const { error } = await sbClient.from('mustahsiller').update({ birim_fiyat: parseFloat(val) || 0 }).eq('id', id);
     if (error) return showToast('Kart fiyatı güncelleme hatası: ' + error.message, true);
-    showToast('Müstahsil varsayılan kart fiyatı güncellendi (geçmiş kayıtlar korunur).');
+    showToast('Müstahsil varsayılan kart fiyatı güncellendi.');
     await refreshMasterData();
   }
 
@@ -3350,13 +2908,10 @@
     const sel = document.getElementById('editMGrup');
     sel.innerHTML = gruplar.map(g => `<option value="${g}">${g}</option>`).join('');
     sel.value = (m.grup || 'GENEL').toUpperCase();
-
     document.getElementById('editMustahsilModal').classList.remove('hidden');
   }
 
-  function closeEditMustahsilModal() {
-    document.getElementById('editMustahsilModal').classList.add('hidden');
-  }
+  function closeEditMustahsilModal() { document.getElementById('editMustahsilModal').classList.add('hidden'); }
 
   async function updateMustahsilCard() {
     const id = document.getElementById('editMstId').value;
@@ -3372,19 +2927,9 @@
     if (!cari || !ad) return showToast('Cari Kod ve Ad Soyad zorunludur.', true);
 
     const { error } = await sbClient.from('mustahsiller').update({
-      cari_kodu: cari,
-      ad_soyad: ad,
-      grup,
-      birim_fiyat: fiyat,
-      tc_no: tc,
-      isletme_no: isletme,
-      baba_adi: baba,
-      telefon: tel,
-      qr_kod: 'ALK-' + cari
+      cari_kodu: cari, ad_soyad: ad, grup, birim_fiyat: fiyat, tc_no: tc, isletme_no: isletme, baba_adi: baba, telefon: tel, qr_kod: 'ALK-' + cari
     }).eq('id', id);
-
     if (error) return showToast('Müstahsil güncelleme hatası: ' + error.message, true);
-
     closeEditMustahsilModal();
     showToast('Müstahsil kartı güncellendi.');
     await refreshMasterData();
@@ -3406,32 +2951,29 @@
     const { data: rows, error } = await sbClient.from('sut_girisleri').select('*').gte('tarih', bas).lte('tarih', bit);
     if (error) return showToast('Rapor hatası: ' + error.message, true);
 
-    const kgMap = {};
+    const ltMap = {};
     const tutarMap = {};
     (rows || []).forEach(r => {
-      const kg = Number(r.miktar_kg || 0);
-      const fiyat = (r.birim_fiyat !== null && r.birim_fiyat !== undefined)
-        ? Number(r.birim_fiyat)
-        : getEffectiveMustahsilPrice(r.mustahsil_id, r.tarih);
-      kgMap[r.mustahsil_id] = (kgMap[r.mustahsil_id] || 0) + kg;
-      tutarMap[r.mustahsil_id] = (tutarMap[r.mustahsil_id] || 0) + (kg * fiyat);
+      const lt = Number(r.miktar_lt || 0);
+      const fiyat = (r.birim_fiyat !== null && r.birim_fiyat !== undefined) ? Number(r.birim_fiyat) : getEffectiveMustahsilPrice(r.mustahsil_id, r.tarih);
+      ltMap[r.mustahsil_id] = (ltMap[r.mustahsil_id] || 0) + lt;
+      tutarMap[r.mustahsil_id] = (tutarMap[r.mustahsil_id] || 0) + (lt * fiyat);
     });
 
     const filteredMst = allMustahsiller.filter(m => !grupFiltre || (m.grup || 'GENEL').toUpperCase() === grupFiltre);
-    let genelKg = 0, genelTutar = 0;
+    let genelLt = 0, genelTutar = 0;
 
     const rowsHtml = filteredMst.map(m => {
-      const kg = kgMap[m.id] || 0;
+      const lt = ltMap[m.id] || 0;
       const tutar = tutarMap[m.id] || 0;
-      const ortFiyat = kg > 0 ? (tutar / kg) : Number(m.birim_fiyat || 0);
-      genelKg += kg;
+      const ortFiyat = lt > 0 ? (tutar / lt) : Number(m.birim_fiyat || 0);
+      genelLt += lt;
       genelTutar += tutar;
-
       return `<tr>
         <td>${m.cari_kodu}</td>
         <td><strong>${m.ad_soyad}</strong></td>
         <td><span class="badge badge-blue">${(m.grup || 'GENEL').toUpperCase()}</span></td>
-        <td>${kg.toFixed(1)} Kg</td>
+        <td>${lt.toFixed(1)} L</td>
         <td>${ortFiyat.toFixed(2)} ₺</td>
         <td><strong>${tutar.toFixed(2)} ₺</strong></td>
       </tr>`;
@@ -3439,8 +2981,8 @@
 
     const totalRow = `<tr style="background:#e2e8f0;font-weight:800;">
       <td colspan="3">TOPLAM (${filteredMst.length} Müstahsil)</td>
-      <td>${genelKg.toFixed(1)} Kg</td>
-      <td>${genelKg > 0 ? (genelTutar / genelKg).toFixed(2) : '0.00'} ₺</td>
+      <td>${genelLt.toFixed(1)} L</td>
+      <td>${genelLt > 0 ? (genelTutar / genelLt).toFixed(2) : '0.00'} ₺</td>
       <td>${genelTutar.toFixed(2)} ₺</td>
     </tr>`;
 
@@ -3448,7 +2990,7 @@
   }
 
   // ==========================================
-  // DİNAMİK KULLANICI & YETKİ YÖNETİMİ
+  // KULLANICI & YETKİ YÖNETİMİ
   // ==========================================
   async function loadUsersList() {
     const { data, error } = await sbClient.from('kullanicilar').select('*').order('created_at', { ascending: true });
@@ -3458,13 +3000,8 @@
     const tbody = document.getElementById('usersTableBody');
     tbody.innerHTML = allUsers.map((u, idx) => {
       const perms = Array.isArray(u.yetkiler) ? u.yetkiler : [];
-      const permBadges = perms.length
-        ? perms.map(p => `<span class="badge badge-blue">${MODULE_LABELS[p] || p}</span>`).join(' ')
-        : '<span class="badge badge-amber">Yetki Seçilmemiş</span>';
-
-      const plakaInfo = u.atanan_plaka
-        ? `${u.atanan_plaka} <small style="color:#64748b;">(${getTanksForPlaka(u.atanan_plaka).length} Tank)</small>`
-        : '<span style="color:#64748b;">Tüm Plakalar</span>';
+      const permBadges = perms.length ? perms.map(p => `<span class="badge badge-blue">${MODULE_LABELS[p] || p}</span>`).join(' ') : '<span class="badge badge-amber">Yetki Seçilmemiş</span>';
+      const plakaInfo = u.atanan_plaka ? `${u.atanan_plaka} <small style="color:#64748b;">(${getTanksForPlaka(u.atanan_plaka).length} Tank)</small>` : '<span style="color:#64748b;">Tüm Plakalar</span>';
 
       return `<tr>
         <td><strong>${u.ad_soyad}</strong></td>
@@ -3480,37 +3017,16 @@
       </tr>`;
     }).join('');
 
-    tbody.querySelectorAll('.btn-edit-user').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const u = allUsers[Number(btn.dataset.idx)];
-        if (u) openUserModal(u);
-      });
-    });
-
-    tbody.querySelectorAll('.btn-del-user').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const u = allUsers[Number(btn.dataset.idx)];
-        if (u) deleteUser(u.id, u.kullanici_adi);
-      });
-    });
+    tbody.querySelectorAll('.btn-edit-user').forEach(btn => btn.addEventListener('click', () => { const u = allUsers[Number(btn.dataset.idx)]; if (u) openUserModal(u); }));
+    tbody.querySelectorAll('.btn-del-user').forEach(btn => btn.addEventListener('click', () => { const u = allUsers[Number(btn.dataset.idx)]; if (u) deleteUser(u.id, u.kullanici_adi); }));
   }
 
   async function populateUserPlakaSelect(selectedPlaka = '') {
     const sel = document.getElementById('uPlaka');
     const plakaSet = new Set(getDistinctPlakalar());
-
-    if (selectedPlaka && selectedPlaka.trim()) {
-      plakaSet.add(selectedPlaka.trim().toUpperCase());
-    }
-
-    const sortedPlakalar = [...plakaSet].sort((a, b) => a.localeCompare(b, 'tr'));
-    sel.innerHTML =
-      `<option value="">Tüm Plakalar (Kısıt Yok)</option>` +
-      sortedPlakalar.map(p => {
-        const tCount = getTanksForPlaka(p).length;
-        return `<option value="${p}">${p} (${tCount} Tanklı)</option>`;
-      }).join('');
-
+    if (selectedPlaka?.trim()) plakaSet.add(selectedPlaka.trim().toUpperCase());
+    const sorted = [...plakaSet].sort((a, b) => a.localeCompare(b, 'tr'));
+    sel.innerHTML = `<option value="">Tüm Plakalar (Kısıt Yok)</option>` + sorted.map(p => `<option value="${p}">${p} (${getTanksForPlaka(p).length} Tanklı)</option>`).join('');
     sel.value = selectedPlaka ? selectedPlaka.trim().toUpperCase() : '';
   }
 
@@ -3524,11 +3040,8 @@
       document.getElementById('uSifre').value = u.sifre || '';
       await populateUserPlakaSelect(u.atanan_plaka || '');
       document.getElementById('uAktif').checked = !!u.aktif;
-
       const perms = Array.isArray(u.yetkiler) ? u.yetkiler : [];
-      document.querySelectorAll('.u-perm').forEach(cb => {
-        cb.checked = perms.includes(cb.value);
-      });
+      document.querySelectorAll('.u-perm').forEach(cb => { cb.checked = perms.includes(cb.value); });
     } else {
       document.getElementById('userModalTitle').textContent = 'Yeni Kullanıcı Ekle';
       document.getElementById('editUserId').value = '';
@@ -3540,12 +3053,9 @@
       document.querySelectorAll('.u-perm').forEach(cb => { cb.checked = cb.value === 'toplama'; });
     }
     modal.classList.remove('hidden');
-    document.getElementById('uAdSoyad').focus();
   }
 
-  function closeUserModal() {
-    document.getElementById('userModal').classList.add('hidden');
-  }
+  function closeUserModal() { document.getElementById('userModal').classList.add('hidden'); }
 
   async function saveDynamicUser() {
     const id = document.getElementById('editUserId').value.trim();
@@ -3557,43 +3067,23 @@
 
     const seciliYetkiler = [];
     document.querySelectorAll('.u-perm:checked').forEach(cb => seciliYetkiler.push(cb.value));
-
-    if (!adSoyad || !kullaniciAdi || !sifre) {
-      return showToast('Ad Soyad, Kullanıcı Adı ve Şifre zorunludur.', true);
-    }
-    if (!seciliYetkiler.length) {
-      return showToast('Kullanıcı için en az bir bölüm seçmelisiniz.', true);
-    }
-
-    if (kullaniciAdi === 'admin') {
-      aktif = true;
-      if (!seciliYetkiler.includes('kullanicilar')) seciliYetkiler.push('kullanicilar');
-    }
+    if (!adSoyad || !kullaniciAdi || !sifre) return showToast('Ad Soyad, Kullanıcı Adı ve Şifre zorunludur.', true);
+    if (!seciliYetkiler.length) return showToast('En az bir bölüm seçmelisiniz.', true);
+    if (kullaniciAdi === 'admin') { aktif = true; if (!seciliYetkiler.includes('kullanicilar')) seciliYetkiler.push('kullanicilar'); }
 
     const payload = {
-      ad_soyad: adSoyad,
-      kullanici_adi: kullaniciAdi,
-      sifre: sifre,
+      ad_soyad: adSoyad, kullanici_adi: kullaniciAdi, sifre,
       rol: seciliYetkiler.includes('kullanicilar') ? 'ADMIN' : 'OZEL',
-      atanan_plaka: plaka,
-      aktif: aktif,
-      yetkiler: seciliYetkiler
+      atanan_plaka: plaka, aktif, yetkiler: seciliYetkiler
     };
 
-    let res;
-    if (id) {
-      res = await sbClient.from('kullanicilar').update(payload).eq('id', id);
-    } else {
-      res = await sbClient.from('kullanicilar').insert([payload]);
-    }
-
+    const res = id
+      ? await sbClient.from('kullanicilar').update(payload).eq('id', id)
+      : await sbClient.from('kullanicilar').insert([payload]);
     if (res.error) return showToast('Kullanıcı kayıt hatası: ' + res.error.message, true);
 
     showToast(id ? 'Kullanıcı yetkileri güncellendi.' : 'Yeni kullanıcı oluşturuldu.');
-    if (currentUser.id === id) {
-      currentUser = { ...currentUser, ...payload };
-      buildTabs();
-    }
+    if (currentUser.id === id) { currentUser = { ...currentUser, ...payload }; buildTabs(); }
     closeUserModal();
     await refreshMasterData();
     loadUsersList();
@@ -3609,27 +3099,21 @@
   }
 
   // ==========================================
-  // KAPI QR AFİŞİ & KAMERA OKUMA
+  // QR AFİŞ & KAMERA OKUMA
   // ==========================================
   function openQrPrintModal(mustahsilId) {
     const m = allMustahsiller.find(x => x.id === mustahsilId);
     if (!m) return showToast('Müstahsil bulunamadı.', true);
-
     const qrVal = (m.qr_kod || ('ALK-' + m.cari_kodu)).trim();
     document.getElementById('printQrAd').textContent = m.ad_soyad;
     document.getElementById('printQrMeta').textContent = `Cari Kodu: ${m.cari_kodu} • Grup: ${(m.grup || 'GENEL').toUpperCase()}`;
     document.getElementById('printQrCodeText').textContent = qrVal;
-
     const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(qrVal)}`;
-    document.getElementById('qrCodeCanvasBox').innerHTML =
-      `<img src="${qrImgUrl}" alt="QR ${qrVal}" style="width:280px;height:280px;max-width:100%;display:block;border-radius:8px;" />`;
-
+    document.getElementById('qrCodeCanvasBox').innerHTML = `<img src="${qrImgUrl}" alt="QR ${qrVal}" style="width:280px;height:280px;max-width:100%;display:block;border-radius:8px;" />`;
     document.getElementById('qrPrintModal').classList.remove('hidden');
   }
 
-  function closeQrPrintModal() {
-    document.getElementById('qrPrintModal').classList.add('hidden');
-  }
+  function closeQrPrintModal() { document.getElementById('qrPrintModal').classList.add('hidden'); }
 
   async function openQrScanner() {
     qrScanLocked = false;
@@ -3637,51 +3121,27 @@
     document.getElementById('qrReaderBox').innerHTML = '';
     document.getElementById('qrModal').classList.remove('hidden');
     document.getElementById('manualQrInput').focus();
-
-    if (typeof Html5Qrcode === 'undefined') {
-      return showToast('QR kamera kütüphanesi yüklenemedi; alttan kod girebilirsiniz.', true);
-    }
-
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      return showToast('Bu tarayıcıda kamera erişimi desteklenmiyor; alttan kod girin.', true);
-    }
+    if (typeof Html5Qrcode === 'undefined' || !navigator.mediaDevices?.getUserMedia) return;
 
     try {
       const cameras = await Html5Qrcode.getCameras();
-      if (!cameras || !cameras.length) {
-        return showToast('Aktif kamera bulunamadı; alttaki kutudan kod girebilirsiniz.', true);
-      }
-
+      if (!cameras?.length) return;
       const backCam = cameras.find(c => /back|rear|environment|arka/i.test(c.label));
-      const cameraId = backCam ? backCam.id : cameras[0].id;
-
       html5QrInstance = new Html5Qrcode('qrReaderBox');
       await html5QrInstance.start(
-        cameraId,
+        backCam ? backCam.id : cameras[0].id,
         { fps: 10, qrbox: { width: 220, height: 220 } },
-        (decodedText) => {
-          if (qrScanLocked) return;
-          qrScanLocked = true;
-          selectMustahsilByQr(decodedText);
-        },
+        (decodedText) => { if (!qrScanLocked) { qrScanLocked = true; selectMustahsilByQr(decodedText); } },
         () => {}
       );
-    } catch (err) {
-      showToast('Kamera başlatılamadı (' + (err?.name || err) + '). Kod kutusunu kullanabilirsiniz.', true);
-    }
+    } catch (err) {}
   }
 
   async function closeQrScanner() {
     qrScanLocked = false;
-    const modal = document.getElementById('qrModal');
-    if (modal) modal.classList.add('hidden');
+    document.getElementById('qrModal').classList.add('hidden');
     if (html5QrInstance) {
-      try {
-        if (html5QrInstance.isScanning) {
-          await html5QrInstance.stop();
-        }
-        await html5QrInstance.clear();
-      } catch (e) {}
+      try { if (html5QrInstance.isScanning) await html5QrInstance.stop(); await html5QrInstance.clear(); } catch (e) {}
       html5QrInstance = null;
     }
   }
@@ -3689,29 +3149,18 @@
   function selectMustahsilByQr(rawCode) {
     const code = (rawCode || '').trim().toUpperCase();
     if (!code) return showToast('Lütfen bir QR veya cari kodu girin.', true);
-
-    if (!allMustahsiller.length) {
-      qrScanLocked = false;
-      return showToast('Müstahsil listesi henüz yüklenmedi.', true);
-    }
-
     const found = allMustahsiller.find(m => {
       const qr = (m.qr_kod || '').trim().toUpperCase();
       const cari = (m.cari_kodu || '').trim().toUpperCase();
       return qr === code || cari === code || ('ALK-' + cari) === code;
     });
-
-    if (!found) {
-      qrScanLocked = false;
-      return showToast(`"${code}" koduna ait müstahsil bulunamadı.`, true);
-    }
+    if (!found) { qrScanLocked = false; return showToast(`"${code}" koduna ait müstahsil bulunamadı.`, true); }
 
     document.getElementById('sutGrupFiltre').value = '';
     document.getElementById('sutMustahsilAra').value = '';
     populateMustahsilSelect();
     document.getElementById('sutMustahsil').value = found.id;
     checkMustahsilAnomalyPreview();
-
     closeQrScanner();
     showToast(`✅ ${found.cari_kodu} - ${found.ad_soyad} seçildi.`);
     document.getElementById('sutMiktar').focus();
