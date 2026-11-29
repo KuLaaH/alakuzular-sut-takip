@@ -743,14 +743,8 @@
       </div>
     </div>
 
-    <div class="card">
-      <h3>📦 Dinamik Ürün Kataloğu & Mamül Stok Hareketi (Adet / Kg)</h3>
-      <div class="grid-4" style="align-items:end;margin-bottom:12px;">
-        <div><label>Yeni Ürün Adı *</label><input type="text" id="newUrunAd" placeholder="Örn: 5 Kg Kova Süzme" /></div>
-        <div><label>Birim Ağırlık (Kg) *</label><input type="number" step="0.01" id="newUrunKg" placeholder="Örn: 5" /></div>
-        <div><label>Başlangıç Stok (Adet)</label><input type="number" id="newUrunStok" value="0" /></div>
-        <div><button type="button" class="btn btn-primary" style="width:100%;" onclick="addDinamikUrun()">+ Ürün Ekle</button></div>
-      </div>
+    <div class="card" id="depoUrunStokCard">
+      <h3>📦 Mamül Stok Hareketleri (Adet / Kg)</h3>
       <div style="overflow-x:auto;">
         <table>
           <thead>
@@ -784,24 +778,6 @@
           <tbody id="depoHareketBody"></tbody>
         </table>
       </div>
-    </div>
-
-    <div class="card">
-      <h3>🏢 Merkez Depo Tanımları (Ekle / Düzenle / Sil)</h3>
-      <div class="grid-3" style="align-items:end;gap:8px;">
-        <div>
-          <label>Depo Adı *</label>
-          <input type="text" id="newDepoInput" placeholder="Örn: MERKEZ SOĞUK DEPO 2" onkeydown="if(event.key==='Enter') addMerkezDepo()" />
-        </div>
-        <div>
-          <label>Depo Kapasitesi (Litre)</label>
-          <input type="number" id="newDepoCapInput" placeholder="Örn: 10000" value="10000" />
-        </div>
-        <div>
-          <button type="button" class="btn btn-primary" style="width:100%;" onclick="addMerkezDepo()">+ Merkez Depo Ekle</button>
-        </div>
-      </div>
-      <div id="depoChipList" class="chip-list"></div>
     </div>
   </div>
 
@@ -1048,7 +1024,7 @@
     </div>
   </div>
 
-  <!-- 5. DİNAMİK KULLANICI & BÖLÜM YETKİ YÖNETİMİ -->
+  <!-- 5. DİNAMİK KULLANICI, BÖLÜM YETKİ & YÖNETİCİ SİSTEM AYARLARI -->
   <div id="tab-kullanicilar" class="tab-panel hidden">
     <div class="card">
       <div class="card-header-flex">
@@ -1070,6 +1046,44 @@
           </thead>
           <tbody id="usersTableBody"></tbody>
         </table>
+      </div>
+    </div>
+
+    <div id="adminOnlySystemSettingsPanel" class="card hidden" style="border:2px solid #0f4c81;">
+      <div class="card-header-flex">
+        <h3>⚙️ Yönetici Sistem Ayarları (Yeni Ürün & Merkez Depo Tanımları)</h3>
+        <span class="badge badge-amber">Sadece Yönetici</span>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;background:#f8fafc;">
+          <h3>📦 Yeni Ürün Tanımla</h3>
+          <div class="grid-3" style="align-items:end;gap:8px;">
+            <div><label>Ürün Adı *</label><input type="text" id="newUrunAd" placeholder="Örn: 5 Kg Kova Süzme" /></div>
+            <div><label>Birim Ağırlık (Kg) *</label><input type="number" step="0.01" id="newUrunKg" placeholder="Örn: 5" /></div>
+            <div><label>Başlangıç Stok (Adet)</label><input type="number" id="newUrunStok" value="0" /></div>
+          </div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="addDinamikUrun()">+ Ürün Ekle</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;background:#f8fafc;">
+          <h3>🏢 Merkez Depo Tanımları (Ekle / Düzenle / Sil)</h3>
+          <div class="grid-3" style="align-items:end;gap:8px;">
+            <div>
+              <label>Depo Adı *</label>
+              <input type="text" id="newDepoInput" placeholder="Örn: MERKEZ SOĞUK DEPO 2" onkeydown="if(event.key==='Enter') addMerkezDepo()" />
+            </div>
+            <div>
+              <label>Depo Kapasitesi (Litre)</label>
+              <input type="number" id="newDepoCapInput" placeholder="Örn: 10000" value="10000" />
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="addMerkezDepo()">+ Merkez Depo Ekle</button>
+            </div>
+          </div>
+          <div id="depoChipList" class="chip-list"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1290,6 +1304,15 @@
     return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
   }
 
+  function isAdminUser() {
+    return !!(currentUser && (currentUser.rol === 'ADMIN' || currentUser.kullanici_adi === 'admin' || hasPerm('kullanicilar')));
+  }
+
+  function syncAdminOnlySections() {
+    const panel = document.getElementById('adminOnlySystemSettingsPanel');
+    if (panel) panel.classList.toggle('hidden', !isAdminUser());
+  }
+
   // ==========================================
   // ÇEVRİMİÇİ / ÇEVRİMDIŞI KUYRUK
   // ==========================================
@@ -1478,6 +1501,7 @@
     }
 
     document.querySelectorAll('.finans-yetki').forEach(el => el.classList.toggle('hidden', !canSeePriceAndProfit));
+    syncAdminOnlySections();
 
     updateNetworkAndSyncUI();
     buildTabs();
@@ -1493,7 +1517,7 @@
       { id: 'depo', label: 'Merkez Kantar & Süzme Yoğurt' },
       { id: 'maliyet', label: 'Maliyet Tarifesi & Kâr Analizi' },
       { id: 'yonetim', label: 'Müstahsiller & Toplu Rapor' },
-      { id: 'kullanicilar', label: 'Kullanıcı & Yetki Yönetimi' }
+      { id: 'kullanicilar', label: 'Kullanıcı, Yetki & Sistem Ayarları' }
     ];
     const allowedTabs = candidateTabs.filter(t => hasPerm(t.id));
     allowedTabs.forEach((t, idx) => {
@@ -1512,6 +1536,7 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + tabId).classList.remove('hidden');
     if (btnEl) btnEl.classList.add('active');
+    syncAdminOnlySections();
 
     if (tabId === 'toplama') loadSutGirisleri();
     if (tabId === 'depo') loadDepoData();
@@ -1661,6 +1686,7 @@
     const editSutPlaka = document.getElementById('editSutPlaka');
     if (editSutPlaka) editSutPlaka.innerHTML = allKnownPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
 
+    syncAdminOnlySections();
     renderTanimlarUI();
     renderFiyatDonemleriTable();
     renderTarifeDonemleriTable();
@@ -1808,6 +1834,7 @@
   }
 
   async function addMerkezDepo() {
+    if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
     const ad = (document.getElementById('newDepoInput').value || '').trim().toUpperCase();
     const cap = parseFloat(document.getElementById('newDepoCapInput').value) || 10000;
     if (!ad) return showToast('Lütfen depo adı girin.', true);
@@ -1820,6 +1847,7 @@
   }
 
   async function editMerkezDepo(id, rawVal) {
+    if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
     const { ad, cap } = parseDepoRecord(rawVal);
     const yeniAd = prompt('Merkez Depo Adı:', ad);
     if (!yeniAd?.trim()) return;
@@ -1833,6 +1861,7 @@
   }
 
   async function deleteMerkezDepo(id, ad) {
+    if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
     if (!confirm(`"${ad}" deposunu silmek istediğinize emin misiniz?`)) return;
     const { error } = await sbClient.from('sistem_tanimlari').delete().eq('id', id);
     if (error) return showToast('Depo silme hatası: ' + error.message, true);
@@ -2166,10 +2195,6 @@
     loadSutGirisleri();
   }
 
-  function isAdminUser() {
-    return !!(currentUser && (currentUser.rol === 'ADMIN' || currentUser.kullanici_adi === 'admin' || hasPerm('kullanicilar')));
-  }
-
   async function openEditSutModal(sutId) {
     const { data, error } = await sbClient.from('sut_girisleri').select('*').eq('id', sutId).single();
     if (error || !data) return showToast('Kayıt bilgisi alınamadı.', true);
@@ -2304,7 +2329,6 @@
   }
 
   async function syncUretimKalemleriVeStok(uretimId, tarih, kalemlerMap) {
-    // kalemlerMap: { urunAdiKey: adet }
     const { data: mevcutKalemler } = await sbClient.from('yogurt_uretim_kalemleri').select('*').eq('uretim_id', uretimId);
 
     for (const u of allUrunler) {
@@ -2359,7 +2383,6 @@
     const { data: savedUretim, error } = await sbClient.from('yogurt_uretim').upsert([payload], { onConflict: 'tarih,vardiya' }).select().single();
     if (error) return showToast('Kova dolum kayıt hatası: ' + error.message, true);
 
-    // Standart ürünleri bul veya eşleştir ve kalem/stok hareketini işle
     const mapById = {};
     const nRec = allUrunler.find(u => /10\s*kg.*normal/i.test(u.urun_adi));
     const sRec = allUrunler.find(u => /10\s*kg.*sert/i.test(u.urun_adi));
@@ -2377,6 +2400,7 @@
   }
 
   async function addDinamikUrun() {
+    if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
     const ad = (document.getElementById('newUrunAd').value || '').trim();
     const kg = parseFloat(document.getElementById('newUrunKg').value);
     const stok = parseInt(document.getElementById('newUrunStok').value) || 0;
@@ -2446,6 +2470,7 @@
   }
 
   async function loadDepoData() {
+    syncAdminOnlySections();
     const tarih = document.getElementById('depoTarih').value;
     const vardiya = document.getElementById('depoVardiya').value;
     const oncekiTarih = shiftDateStr(tarih, -1);
@@ -2993,6 +3018,7 @@
   // KULLANICI & YETKİ YÖNETİMİ
   // ==========================================
   async function loadUsersList() {
+    syncAdminOnlySections();
     const { data, error } = await sbClient.from('kullanicilar').select('*').order('created_at', { ascending: true });
     if (error) return showToast('Kullanıcı listesi hatası: ' + error.message, true);
     allUsers = data || [];
@@ -3083,7 +3109,7 @@
     if (res.error) return showToast('Kullanıcı kayıt hatası: ' + res.error.message, true);
 
     showToast(id ? 'Kullanıcı yetkileri güncellendi.' : 'Yeni kullanıcı oluşturuldu.');
-    if (currentUser.id === id) { currentUser = { ...currentUser, ...payload }; buildTabs(); }
+    if (currentUser.id === id) { currentUser = { ...currentUser, ...payload }; syncAdminOnlySections(); buildTabs(); }
     closeUserModal();
     await refreshMasterData();
     loadUsersList();
