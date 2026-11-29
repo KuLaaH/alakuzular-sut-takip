@@ -708,15 +708,11 @@
 
       <div style="overflow-x:auto;">
         <table>
-          <thead>
+          <thead id="uretimListThead">
             <tr>
               <th>Dolum Tarihi</th>
               <th>Vardiya</th>
               <th>Kaynak Mayalama (L)</th>
-              <th>10Kg Normal</th>
-              <th>10Kg Sert</th>
-              <th>2Kg Kase</th>
-              <th>900g Kase</th>
               <th>Toplam Yoğurt (Kg)</th>
               <th>Süzme Oranı</th>
             </tr>
@@ -1674,9 +1670,14 @@
           sbClient.from('kullanicilar').select('*'),
           sbClient.from('sistem_tanimlari').select('*').order('deger', { ascending: true }),
           sbClient.from('fiyat_donemleri').select('*').order('baslangic_tarihi', { ascending: false }),
-          sbClient.from('sut_girisleri').select('mustahsil_id, miktar_lt, tarih').order('tarih', { ascending: false }).limit(800),
-          sbClient.from('urun_tanimlari').select('*').order('urun_adi', { ascending: true })
+          sbClient.from('sut_girisleri').select('mustahsil_id, miktar_lt, tarih').order('tarih', { ascending: false }).limit(800)
         ]);
+
+        const [
+          { data: urunData, error: urunErr }
+        ] = [
+          await sbClient.from('urun_tanimlari').select('*').order('urun_adi', { ascending: true })
+        ];
 
         allMustahsiller = mData || [];
         allTarifeler = tData || [];
@@ -1684,20 +1685,47 @@
         allTanimlar = tanimData || [];
         allFiyatDonemleri = donemData || [];
         allSutHistoryCache = histSutData || [];
-        allUrunler = (urunData || []).filter(u => u.aktif !== false);
 
-        // Eğer sistemde tanımlı temel ürünler (10 Kg Normal, 10 Kg Sert, 2 Kg Kase, 900 Gr Kase) eksikse veritabanına otomatik ekle
-        if (isAdminUser() && allUrunler.length === 0 && !(urunData || []).length) {
-          const defaultProducts = [
-            { urun_adi: '10 Kg Normal Süzme', birim_agirlik_kg: 10, mevcut_stok_adet: 0, aktif: true },
-            { urun_adi: '10 Kg Sert Süzme', birim_agirlik_kg: 10, mevcut_stok_adet: 0, aktif: true },
-            { urun_adi: '2 Kg Kase Süzme', birim_agirlik_kg: 2, mevcut_stok_adet: 0, aktif: true },
-            { urun_adi: '900 Gr Kase Süzme', birim_agirlik_kg: 0.9, mevcut_stok_adet: 0, aktif: true }
-          ];
-          const { data: insertedUrunler } = await sbClient.from('urun_tanimlari').insert(defaultProducts).select();
-          if (insertedUrunler && insertedUrunler.length) {
-            allUrunler = insertedUrunler;
+        const useFallbackUrunStore = !!urunErr;
+        if (!useFallbackUrunStore) {
+          allUrunler = (urunData || []).filter(u => u.aktif !== false);
+          if (allUrunler.length === 0 && !(urunData || []).length) {
+            const defaultProducts = [
+              { urun_adi: '10 Kg Normal Süzme', birim_agirlik_kg: 10, mevcut_stok_adet: 0, aktif: true },
+              { urun_adi: '10 Kg Sert Süzme', birim_agirlik_kg: 10, mevcut_stok_adet: 0, aktif: true },
+              { urun_adi: '2 Kg Kase Süzme', birim_agirlik_kg: 2, mevcut_stok_adet: 0, aktif: true },
+              { urun_adi: '900 Gr Kase Süzme', birim_agirlik_kg: 0.9, mevcut_stok_adet: 0, aktif: true }
+            ];
+            const { data: insertedUrunler } = await sbClient.from('urun_tanimlari').insert(defaultProducts).select();
+            if (insertedUrunler && insertedUrunler.length) allUrunler = insertedUrunler;
           }
+        } else {
+          // urun_tanimlari tablosu yoksa sistem_tanimlari (tip = 'URUN') üzerinden veritabanında sakla ve çek
+          let urunTanimRows = allTanimlar.filter(t => normalizeKey(t.tip) === 'URUN');
+          if (!urunTanimRows.length) {
+            const seedUrunler = [
+              { tip: 'URUN', deger: '10 Kg Normal Süzme|10|0' },
+              { tip: 'URUN', deger: '10 Kg Sert Süzme|10|0' },
+              { tip: 'URUN', deger: '2 Kg Kase Süzme|2|0' },
+              { tip: 'URUN', deger: '900 Gr Kase Süzme|0.9|0' }
+            ];
+            const { data: insUrunTanim } = await sbClient.from('sistem_tanimlari').insert(seedUrunler).select();
+            if (insUrunTanim && insUrunTanim.length) {
+              allTanimlar.push(...insUrunTanim);
+              urunTanimRows = insUrunTanim;
+            }
+          }
+          allUrunler = urunTanimRows.map(t => {
+            const [ad, kg, stok] = (t.deger || '').split('|');
+            return {
+              id: t.id,
+              _fromSistemTanimlari: true,
+              urun_adi: (ad || '').trim(),
+              birim_agirlik_kg: parseFloat(kg) || 0,
+              mevcut_stok_adet: parseInt(stok) || 0,
+              aktif: true
+            };
+          }).filter(u => u.urun_adi);
         }
 
         // Eğer sistem_tanimlari içinde hiç DEPO kaydı yoksa MERKEZ ANA DEPO'yu veritabanına kaydet ki düzenlenip silinebilsin
@@ -2644,14 +2672,19 @@
     const kg = parseFloat(document.getElementById('newUrunKg').value);
     if (!ad || isNaN(kg) || kg <= 0) return showToast('Ürün adı ve geçerli birim ağırlık (Kg) girin.', true);
 
+    const existingObj = editId ? allUrunler.find(x => String(x.id) === String(editId)) : null;
+
     if (editId) {
-      const { error } = await sbClient.from('urun_tanimlari').update({
-        urun_adi: ad,
-        birim_agirlik_kg: kg
-      }).eq('id', editId);
-      if (error) return showToast('Ürün güncelleme hatası: ' + error.message, true);
+      if (existingObj?._fromSistemTanimlari) {
+        const stok = Number(existingObj.mevcut_stok_adet || 0);
+        const { error } = await sbClient.from('sistem_tanimlari').update({ deger: `${ad}|${kg}|${stok}` }).eq('id', editId);
+        if (error) return showToast('Ürün güncelleme hatası: ' + error.message, true);
+      } else {
+        const { error } = await sbClient.from('urun_tanimlari').update({ urun_adi: ad, birim_agirlik_kg: kg }).eq('id', editId);
+        if (error) return showToast('Ürün güncelleme hatası: ' + error.message, true);
+      }
       cancelUrunEdit();
-      showToast(`"${ad}" ürünü güncellendi; geçmiş raporlar korundu.`);
+      showToast(`"${ad}" ürünü güncellendi.`);
       await refreshMasterData();
       return;
     }
@@ -2659,7 +2692,10 @@
     const { error } = await sbClient.from('urun_tanimlari').insert([{
       urun_adi: ad, birim_agirlik_kg: kg, mevcut_stok_adet: 0, aktif: true
     }]);
-    if (error) return showToast('Ürün ekleme hatası: ' + error.message, true);
+    if (error) {
+      const { error: fbErr } = await sbClient.from('sistem_tanimlari').insert([{ tip: 'URUN', deger: `${ad}|${kg}|0` }]);
+      if (fbErr) return showToast('Ürün ekleme hatası: ' + fbErr.message, true);
+    }
 
     document.getElementById('newUrunAd').value = '';
     document.getElementById('newUrunKg').value = '';
@@ -2669,6 +2705,16 @@
 
   async function deleteDinamikUrun(urunId, urunAdi) {
     if (!isAdminUser()) return showToast('Bu işlem yalnızca yöneticiye açıktır.', true);
+    const existingObj = allUrunler.find(x => String(x.id) === String(urunId));
+    if (existingObj?._fromSistemTanimlari) {
+      if (!confirm(`"${urunAdi}" ürününü silmek istediğinize emin misiniz?`)) return;
+      const { error } = await sbClient.from('sistem_tanimlari').delete().eq('id', urunId);
+      if (error) return showToast('Ürün silme hatası: ' + error.message, true);
+      if (String(document.getElementById('editUrunId').value) === String(urunId)) cancelUrunEdit();
+      showToast(`"${urunAdi}" ürünü silindi.`);
+      await refreshMasterData();
+      return;
+    }
     const hareketVar = await hasProductMovements(urunId);
     if (hareketVar) {
       return showToast(`"${urunAdi}" ürününde hareket kaydı var; raporlama sistemi bozulmasın diye silinemez. Adını düzeltebilirsiniz.`, true);
@@ -2730,8 +2776,13 @@
     if (!urun) return;
 
     const yeniStok = islemTipi === 'SEVK_CIKIS' ? Number(urun.mevcut_stok_adet) - adet : Number(urun.mevcut_stok_adet) + adet;
-    const { error: upErr } = await sbClient.from('urun_tanimlari').update({ mevcut_stok_adet: yeniStok }).eq('id', urunId);
-    if (upErr) return showToast('Stok güncelleme hatası: ' + upErr.message, true);
+    if (urun._fromSistemTanimlari) {
+      const { error: upErr } = await sbClient.from('sistem_tanimlari').update({ deger: `${urun.urun_adi}|${urun.birim_agirlik_kg}|${yeniStok}` }).eq('id', urunId);
+      if (upErr) return showToast('Stok güncelleme hatası: ' + upErr.message, true);
+    } else {
+      const { error: upErr } = await sbClient.from('urun_tanimlari').update({ mevcut_stok_adet: yeniStok }).eq('id', urunId);
+      if (upErr) return showToast('Stok güncelleme hatası: ' + upErr.message, true);
+    }
 
     await sbClient.from('urun_stok_hareketleri').insert([{
       tarih: document.getElementById('depoTarih').value || todayStr(),
@@ -2898,10 +2949,54 @@
         }).join('')
       : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Seçili tarihte mayalanan süt kaydı yok.</td></tr>';
 
-    const dolumList = (gunUretimRows || []).filter(u => ((u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9)) > 0);
+    const uretimThead = document.getElementById('uretimListThead');
+    if (uretimThead) {
+      uretimThead.innerHTML = `<tr>
+        <th>Dolum Tarihi</th>
+        <th>Vardiya</th>
+        <th>Kaynak Mayalama (L)</th>
+        ${allUrunler.map(pr => `<th>${pr.urun_adi}</th>`).join('')}
+        <th>Toplam Yoğurt (Kg)</th>
+        <th>Süzme Oranı</th>
+      </tr>`;
+    }
+
+    const uretimIds = (gunUretimRows || []).map(u => u.id).filter(Boolean);
+    let gunKalemRows = [];
+    if (uretimIds.length) {
+      const { data: kRows } = await sbClient.from('yogurt_uretim_kalemleri').select('*').in('uretim_id', uretimIds);
+      gunKalemRows = kRows || [];
+    }
+
+    const dolumList = (gunUretimRows || []).filter(u => {
+      const kList = gunKalemRows.filter(k => k.uretim_id === u.id);
+      if (kList.length) return kList.reduce((a, b) => a + Number(b.toplam_kg || 0), 0) > 0;
+      return ((u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9)) > 0;
+    });
+
+    const totalCols = 5 + allUrunler.length;
     document.getElementById('uretimListBody').innerHTML = dolumList.length
       ? dolumList.map(u => {
-          const topKg = (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
+          const kList = gunKalemRows.filter(k => k.uretim_id === u.id);
+          let topKg = 0;
+          const productCells = allUrunler.map(pr => {
+            let adet = 0;
+            const kRec = kList.find(k => String(k.urun_id) === String(pr.id));
+            if (kRec) {
+              adet = Number(kRec.uretilen_adet || 0);
+            } else {
+              if (/10\s*kg.*normal/i.test(pr.urun_adi)) adet = Number(u.normal_10kg_adet || 0);
+              else if (/10\s*kg.*sert/i.test(pr.urun_adi)) adet = Number(u.sert_10kg_adet || 0);
+              else if (/2\s*kg/i.test(pr.urun_adi)) adet = Number(u.kase_2kg_adet || 0);
+              else if (/900\s*gr/i.test(pr.urun_adi)) adet = Number(u.kase_900g_adet || 0);
+            }
+            topKg += adet * Number(pr.birim_agirlik_kg || 0);
+            return `<td>${adet}</td>`;
+          }).join('');
+          if (!allUrunler.length) {
+            topKg = (u.normal_10kg_adet * 10) + (u.sert_10kg_adet * 10) + (u.kase_2kg_adet * 2) + (u.kase_900g_adet * 0.9);
+          }
+
           const oncekiRec = (oncekiGunUretimRows || []).find(o => o.vardiya === u.vardiya);
           const oncekiMaySutLt = oncekiRec ? Number(oncekiRec.mayalanan_sut_lt || 0) : 0;
           const oran = (topKg > 0 && oncekiMaySutLt > 0) ? (oncekiMaySutLt / topKg) : 0;
@@ -2910,15 +3005,12 @@
             <td><strong>${tarihLabel}</strong></td>
             <td><strong>${u.vardiya}</strong></td>
             <td>${oncekiMaySutLt > 0 ? `<strong>${oncekiMaySutLt.toFixed(1)} L</strong> <small style="color:#64748b;">(${oncekiLabel})</small>` : `<span class="badge badge-red">⚠️ ${oncekiLabel} mayalama yok</span>`}</td>
-            <td>${u.normal_10kg_adet}</td>
-            <td>${u.sert_10kg_adet}</td>
-            <td>${u.kase_2kg_adet}</td>
-            <td>${u.kase_900g_adet}</td>
+            ${productCells}
             <td><strong>${topKg.toFixed(1)} Kg</strong></td>
             <td>${oncekiMaySutLt > 0 ? `<span class="badge ${oran > 3.20 ? 'badge-red' : 'badge-green'}">${oran.toFixed(2)} ${oran > 3.20 ? '⚠️ YÜKSEK' : ''}</span>` : '-'}</td>
           </tr>`;
         }).join('')
-      : '<tr><td colspan="9" style="text-align:center;color:#64748b;">Bu tarihte kovalara dolum / mamül kaydı yok.</td></tr>';
+      : `<tr><td colspan="${totalCols}" style="text-align:center;color:#64748b;">Bu tarihte kovalara dolum / mamül kaydı yok.</td></tr>`;
 
     const hareketler = [];
     filteredGunKantar.forEach(k => {
