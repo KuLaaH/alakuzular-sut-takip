@@ -463,10 +463,12 @@
       border-radius: 0 0 14px 14px;
     }
 
-    .mobile-sticky-qr-bar { display: none; }
+    .mobile-sticky-qr-bar,
+    .mobile-sticky-depo-bar { display: none; }
     @media (max-width: 768px) {
       body { padding-bottom: 76px; }
-      .mobile-sticky-qr-bar {
+      .mobile-sticky-qr-bar,
+      .mobile-sticky-depo-bar {
         position: fixed;
         bottom: 0;
         left: 0;
@@ -480,7 +482,8 @@
         gap: 8px;
         box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
       }
-      .mobile-sticky-qr-bar.hidden { display: none !important; }
+      .mobile-sticky-qr-bar.hidden,
+      .mobile-sticky-depo-bar.hidden { display: none !important; }
       #toast { bottom: 82px !important; }
     }
 
@@ -754,8 +757,6 @@
       <div class="card-header-flex">
         <h3>🏭 Merkez Depo Süt Stok & Hareket Özeti (Litre)</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="focusDepoSection('merkezKantarCard', 'kantarLt')">⚖️ Kantar Tartımı</button>
-          <button type="button" class="btn btn-success btn-sm" onclick="focusDepoSection('yogurtDolumCard', '.dinamik-dolum-input')">🥣 Yoğurt Adetleri</button>
           <select id="depoFilterSelect" onchange="loadDepoData()" style="width:auto;font-weight:700;border-color:#0f4c81;">
             <option value="TUMU">Tüm Merkez Depolar</option>
           </select>
@@ -941,6 +942,11 @@
           <tbody id="depoHareketBody"></tbody>
         </table>
       </div>
+    </div>
+
+    <div id="mobileStickyDepoBar" class="mobile-sticky-depo-bar">
+      <button type="button" class="btn btn-primary" style="flex:1;padding:13px;font-size:0.95rem;border-radius:10px;" onclick="focusDepoSection('merkezKantarCard', 'kantarLt')">⚖️ Kantar Tartımı</button>
+      <button type="button" class="btn btn-success" style="flex:1;padding:13px;font-size:0.95rem;border-radius:10px;" onclick="focusDepoSection('yogurtDolumCard', '.dinamik-dolum-input')">🥣 Yoğurt Adetleri</button>
     </div>
   </div>
 
