@@ -126,6 +126,13 @@
     }
     .card-header-flex h3 { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
 
+    .quick-action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .route-status-bar {
       display: flex;
       justify-content: space-between;
@@ -470,7 +477,7 @@
         padding: 10px 14px;
         z-index: 8500;
         display: flex;
-        gap: 10px;
+        gap: 8px;
         box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
       }
       .mobile-sticky-qr-bar.hidden { display: none !important; }
@@ -553,7 +560,7 @@
     <div class="card">
       <div class="card-header-flex">
         <h3>🚛 Araç & Tank Bazlı Canlı Süt Doluluk Durumu</h3>
-        <span style="font-size:0.8rem;color:#64748b;">Aracın saha toplama ekranına geçmek için kart üzerindeki butona tıklayın.</span>
+        <span style="font-size:0.8rem;color:#64748b;">Bir aracın detayına veya süt listesine geçmek için kart üzerindeki butona tıklayın.</span>
       </div>
       <div id="dashFleetCardsGrid" class="dash-fleet-grid"></div>
     </div>
@@ -619,7 +626,11 @@
           <h3 style="border:none;margin:0;padding:0;font-size:1.05rem;">⚡ Hızlı Süt Girişi (Litre)</h3>
           <span id="activeFormVehicleBadge" class="badge badge-navy" style="font-size:0.8rem;">🚛 42 ALK 01</span>
         </div>
-        <button type="button" class="btn btn-primary" style="padding:10px 16px;font-size:0.95rem;" onclick="openQrScanner()">📷 QR Okut</button>
+        <div class="quick-action-group">
+          <button type="button" class="btn btn-primary" style="padding:10px 14px;font-size:0.9rem;" onclick="openQrScanner()">📷 QR Okut</button>
+          <button type="button" class="btn btn-outline" style="padding:10px 14px;font-size:0.9rem;border-color:#0f4c81;color:#0f4c81;" onclick="jumpToKantarQuick()">⚖️ Kantar Tartımı</button>
+          <button type="button" class="btn btn-success" style="padding:10px 14px;font-size:0.9rem;" onclick="jumpToYogurtCountsQuick()">🥣 Yoğurt Adetleri</button>
+        </div>
       </div>
 
       <div style="margin-bottom:12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;">
@@ -634,8 +645,7 @@
           <input type="text" id="sutMustahsilAra" oninput="populateMustahsilSelect()" placeholder="Ad soyad, cari kod veya telefon yazın..." style="font-size:0.92rem;font-weight:600;" />
         </div>
         <div id="sutAramaSonucSayisi" style="font-size:0.76rem;color:#64748b;margin-bottom:4px;"></div>
-        <select id="sutMustahsil" onchange="onMustahsilSelectionChange()" style="font-size:1rem;font-weight:700;padding:12px;border-color:#0f4c81;"></select>
-        <div id="duplicateShiftWarningBox"></div>
+        <select id="sutMustahsil" onchange="checkMustahsilAnomalyPreview()" style="font-size:1rem;font-weight:700;padding:12px;border-color:#0f4c81;"></select>
       </div>
 
       <div style="margin-bottom:12px;">
@@ -738,12 +748,13 @@
     </div>
 
     <div id="mobileStickyQrBar" class="mobile-sticky-qr-bar">
-      <button type="button" class="btn btn-primary" style="flex:2;padding:13px;font-size:1rem;border-radius:10px;" onclick="openQrScanner()">📷 Hızlı QR Okut</button>
-      <button type="button" class="btn btn-outline" style="flex:1;padding:13px;font-size:0.9rem;border-radius:10px;" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ Üste Çık</button>
+      <button type="button" class="btn btn-primary" style="flex:1.2;padding:12px 8px;font-size:0.88rem;border-radius:10px;" onclick="openQrScanner()">📷 QR Okut</button>
+      <button type="button" class="btn btn-outline" style="flex:1.1;padding:12px 8px;font-size:0.85rem;border-radius:10px;border-color:#0f4c81;color:#0f4c81;" onclick="jumpToKantarQuick()">⚖️ Kantar</button>
+      <button type="button" class="btn btn-success" style="flex:1.1;padding:12px 8px;font-size:0.85rem;border-radius:10px;" onclick="jumpToYogurtCountsQuick()">🥣 Yoğurt</button>
     </div>
   </div>
 
-  <!-- 2. MERKEZ KANTAR & SÜZME YOĞURT ÜRETİM -->
+  <!-- 2. MERKEZ KANTAR (LİTRE) & SÜZME YOĞURT ÜRETİM (LİTRE SÜT + KG ÜRÜN/STOK) -->
   <div id="tab-depo" class="tab-panel hidden">
     <div class="card" style="border:2px solid #0f4c81;">
       <div class="card-header-flex">
@@ -768,7 +779,7 @@
       <div id="depoBazliStokCards" class="grid-4" style="margin-top:12px;"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="merkezKantarCard">
       <h3>⚖️ Merkez Kantar Tartımı (Litre) & Plaka Fark Kontrolü</h3>
       <div class="grid-4" style="margin-bottom:12px;">
         <div>
@@ -844,7 +855,7 @@
       </div>
     </div>
 
-    <div class="card" style="border-left:5px solid #059669;">
+    <div class="card" id="yogurtDolumCard" style="border-left:5px solid #059669;">
       <h3>🥣 2. Adım: Kovalara Dolum & Mamül Alımı (Kg & Adet Stok)</h3>
       <div id="dolumKaynakBilgiBox" class="info-banner" style="margin-bottom:12px;"></div>
       <div id="dinamikDolumInputsGrid" class="grid-4" style="margin-bottom:12px;"></div>
@@ -990,19 +1001,11 @@
     </div>
 
     <div class="card">
-      <div class="card-header-flex">
-        <h3>Geriye Dönük Aylık / Tarih Aralıklı Müstahsil Hakediş & Toplu Rapor</h3>
-        <button type="button" class="btn btn-success btn-sm" onclick="exportTopluRaporCsv()">📥 Excel (CSV) İndir</button>
-      </div>
+      <h3>Geriye Dönük Aylık / Tarih Aralıklı Müstahsil Hakediş & Toplu Rapor</h3>
       <div class="grid-4" style="margin-bottom:12px;align-items:end;">
         <div><label>Başlangıç Tarihi</label><input type="date" id="raporBaslangic" /></div>
         <div><label>Bitiş Tarihi</label><input type="date" id="raporBitis" /></div>
-        <div><label>Grup / Plaka Filtresi</label>
-          <div style="display:flex;gap:6px;">
-            <select id="raporGrupFiltre"></select>
-            <select id="raporPlakaFiltre"><option value="">Tüm Plakalar</option></select>
-          </div>
-        </div>
+        <div><label>Grup Filtresi</label><select id="raporGrupFiltre"></select></div>
         <div><button class="btn btn-primary btn-lg" onclick="loadTopluRapor()">Raporu Getir</button></div>
       </div>
       <div style="overflow-x:auto;">
@@ -1209,7 +1212,12 @@
       </div>
       <div style="margin-bottom:12px;">
         <label>Tank No</label>
-        <select id="editSutTank"></select>
+        <select id="editSutTank">
+          <option value="1">Tank 1</option>
+          <option value="2">Tank 2</option>
+          <option value="3">Tank 3</option>
+          <option value="4">Tank 4</option>
+        </select>
       </div>
     </div>
     <div class="modal-footer">
@@ -1328,8 +1336,6 @@
   let allFiyatDonemleri = [];
   let allSutHistoryCache = [];
   let allUrunler = [];
-  let currentShiftProducerIds = new Set();
-  let lastTopluRaporExportRows = [];
   let lastSyncTimeStr = '';
   let html5QrInstance = null;
   let qrScanLocked = false;
@@ -1373,6 +1379,58 @@
     if (panel) panel.classList.toggle('hidden', !isAdminUser());
   }
 
+  // ==========================================
+  // HIZLI KANTAR & YOĞURT ADETLERİ KISAYOLLARI
+  // ==========================================
+  function openDepoContextFromToplama() {
+    if (!hasPerm('depo') && !isAdminUser()) {
+      showToast('Merkez Kantar & Yoğurt ekranına erişim yetkiniz bulunmuyor.', true);
+      return false;
+    }
+    const sutTarihVal = document.getElementById('sutTarih')?.value || todayStr();
+    const sutVardiyaVal = applyAutoVardiya(false);
+    const activePlaka = resolveActiveCollectionPlate();
+
+    const depoTarihEl = document.getElementById('depoTarih');
+    const depoVardiyaEl = document.getElementById('depoVardiya');
+    const kantarPlakaEl = document.getElementById('kantarPlaka');
+
+    if (depoTarihEl && !depoTarihEl.hasAttribute('readonly')) depoTarihEl.value = sutTarihVal;
+    if (depoVardiyaEl) depoVardiyaEl.value = sutVardiyaVal;
+    if (kantarPlakaEl && activePlaka) {
+      if (![...kantarPlakaEl.options].some(o => o.value === activePlaka)) {
+        kantarPlakaEl.innerHTML += `<option value="${activePlaka}">${activePlaka}</option>`;
+      }
+      kantarPlakaEl.value = activePlaka;
+    }
+
+    const depoTabBtn = [...document.getElementById('navTabs').children].find(b => b.dataset.tabId === 'depo');
+    switchTab('depo', depoTabBtn);
+    return true;
+  }
+
+  async function jumpToKantarQuick() {
+    if (!openDepoContextFromToplama()) return;
+    await loadDepoData();
+    const card = document.getElementById('merkezKantarCard');
+    const input = document.getElementById('kantarLt');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { if (input) input.focus(); }, 250);
+  }
+
+  async function jumpToYogurtCountsQuick() {
+    if (!openDepoContextFromToplama()) return;
+    await loadDepoData();
+    calcRandimanPreview();
+    const card = document.getElementById('yogurtDolumCard');
+    const firstInput = document.querySelector('.dinamik-dolum-input');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { if (firstInput) firstInput.focus(); }, 250);
+  }
+
+  // ==========================================
+  // ÇEVRİMİÇİ / ÇEVRİMDIŞI KUYRUK
+  // ==========================================
   function getOfflineQueue() {
     try { return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]'); } catch (e) { return []; }
   }
@@ -1618,6 +1676,9 @@
     if (tabId === 'kullanicilar') loadUsersList();
   }
 
+  // ==========================================
+  // TANK, DEPO, GRUP & PLAKA YARDIMCILARI
+  // ==========================================
   function normalizeKey(str) {
     return (str || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim();
   }
@@ -1869,13 +1930,6 @@
     const kp = document.getElementById('kantarPlaka');
     kp.innerHTML = allKnownPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
 
-    const raporPlakaSel = document.getElementById('raporPlakaFiltre');
-    if (raporPlakaSel) {
-      const curRaporPlaka = raporPlakaSel.value;
-      raporPlakaSel.innerHTML = `<option value="">Tüm Plakalar</option>` + allKnownPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
-      if ([...raporPlakaSel.options].some(o => o.value === curRaporPlaka)) raporPlakaSel.value = curRaporPlaka;
-    }
-
     const editSutPlaka = document.getElementById('editSutPlaka');
     if (editSutPlaka) editSutPlaka.innerHTML = allKnownPlakalar.map(p => `<option value="${p}">${p}</option>`).join('');
 
@@ -2079,8 +2133,18 @@
         data: {
           labels: allVehicles,
           datasets: [
-            { label: 'Toplanan Süt (L)', data: vehicleTotalsForChart, backgroundColor: '#0f4c81', borderRadius: 6 },
-            { label: 'Toplam Tank Kapasitesi (L)', data: vehicleCapsForChart, backgroundColor: '#cbd5e1', borderRadius: 6 }
+            {
+              label: 'Toplanan Süt (L)',
+              data: vehicleTotalsForChart,
+              backgroundColor: '#0f4c81',
+              borderRadius: 6
+            },
+            {
+              label: 'Toplam Tank Kapasitesi (L)',
+              data: vehicleCapsForChart,
+              backgroundColor: '#cbd5e1',
+              borderRadius: 6
+            }
           ]
         },
         options: {
@@ -2111,8 +2175,22 @@
         data: {
           labels: labels7,
           datasets: [
-            { label: 'Sabah Vardiyası (L)', data: sabah7, borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.15)', tension: 0.35, fill: true },
-            { label: 'Akşam Vardiyası (L)', data: aksam7, borderColor: '#0f4c81', backgroundColor: 'rgba(15, 76, 129, 0.15)', tension: 0.35, fill: true }
+            {
+              label: 'Sabah Vardiyası (L)',
+              data: sabah7,
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.15)',
+              tension: 0.35,
+              fill: true
+            },
+            {
+              label: 'Akşam Vardiyası (L)',
+              data: aksam7,
+              borderColor: '#0f4c81',
+              backgroundColor: 'rgba(15, 76, 129, 0.15)',
+              tension: 0.35,
+              fill: true
+            }
           ]
         },
         options: {
@@ -2179,6 +2257,9 @@
       : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Seçili tarih ve vardiyada henüz teslimat kaydı yok.</td></tr>';
   }
 
+  // ==========================================
+  // ANORMAL SÜT ARTIŞI KONTROLÜ (LİTRE)
+  // ==========================================
   function evaluateMilkAnomaly(mustahsilId, yeniMiktarLt) {
     if (!mustahsilId || isNaN(yeniMiktarLt) || yeniMiktarLt <= 0) return null;
     const prevRecords = allSutHistoryCache.filter(r => r.mustahsil_id === mustahsilId && Number(r.miktar_lt) > 0);
@@ -2192,23 +2273,6 @@
     return { isAnomaly: false, avg: avg.toFixed(1) };
   }
 
-  function renderDuplicateShiftWarning() {
-    const mustahsilId = document.getElementById('sutMustahsil')?.value;
-    const box = document.getElementById('duplicateShiftWarningBox');
-    if (!box) return;
-    if (mustahsilId && currentShiftProducerIds.has(mustahsilId)) {
-      const vardiya = document.getElementById('sutVardiya')?.value || 'SABAH';
-      box.innerHTML = `<div style="margin-top:8px;padding:8px 12px;border-radius:8px;background:#fffbeb;border:1.5px solid #f59e0b;color:#92400e;font-size:0.82rem;font-weight:700;">ℹ️ Bu müstahsil için seçili tarih ve <strong>${vardiya}</strong> vardiyasında zaten süt girişi bulunuyor.</div>`;
-    } else {
-      box.innerHTML = '';
-    }
-  }
-
-  function onMustahsilSelectionChange() {
-    renderDuplicateShiftWarning();
-    checkMustahsilAnomalyPreview();
-  }
-
   function checkMustahsilAnomalyPreview() {
     const mustahsilId = document.getElementById('sutMustahsil').value;
     const miktarLt = parseFloat(document.getElementById('sutMiktar').value);
@@ -2220,6 +2284,9 @@
       : '';
   }
 
+  // ==========================================
+  // TANIMLAR (GRUP, PLAKA/TANK, DEPO)
+  // ==========================================
   function renderTanimlarUI() {
     const gruplar = getDistinctGruplar();
     const plakalar = getDistinctPlakalar();
@@ -2510,6 +2577,9 @@
     await refreshMasterData();
   }
 
+  // ==========================================
+  // FİYAT DÖNEMLERİ
+  // ==========================================
   async function saveFiyatDonemi(alsoUpdatePastMilk) {
     const bas = document.getElementById('donemBaslangic').value;
     const bit = document.getElementById('donemBitis').value;
@@ -2566,6 +2636,9 @@
     await refreshMasterData();
   }
 
+  // ==========================================
+  // SAHA SÜT TOPLAMA (miktar_lt)
+  // ==========================================
   function clearMustahsilSearch() {
     document.getElementById('sutGrupFiltre').value = '';
     document.getElementById('sutMustahsilAra').value = '';
@@ -2590,12 +2663,8 @@
 
     if (countEl) countEl.textContent = (arama || grupFiltre) ? `${filtered.length} müstahsil bulundu` : `Toplam ${filtered.length} müstahsil listeleniyor`;
     sel.innerHTML = filtered.length
-      ? filtered.map(m => {
-          const dupTag = currentShiftProducerIds.has(m.id) ? ' • [Bu Vardiya Girildi]' : '';
-          return `<option value="${m.id}">${m.cari_kodu} - ${m.ad_soyad} [${m.grup || 'GENEL'}]${dupTag}</option>`;
-        }).join('')
+      ? filtered.map(m => `<option value="${m.id}">${m.cari_kodu} - ${m.ad_soyad} [${m.grup || 'GENEL'}]</option>`).join('')
       : '<option value="">Eşleşen müstahsil bulunamadı</option>';
-    renderDuplicateShiftWarning();
     checkMustahsilAnomalyPreview();
   }
 
@@ -2722,9 +2791,6 @@
       else if (tankObjs.length) tankTotals[tankObjs[0].tank_no] += Number(r.miktar_lt || 0);
     });
 
-    currentShiftProducerIds = distinctProducers;
-    renderDuplicateShiftWarning();
-
     const activeTankNo = parseInt(document.getElementById('sutTankNo').value) || 1;
     const navyTankBox = document.getElementById('navyTankList');
     if (navyTankBox) {
@@ -2814,11 +2880,7 @@
     document.getElementById('editSutFiyat').value = Number(data.birim_fiyat || 0).toFixed(2);
     document.getElementById('editSutVardiya').value = data.vardiya;
     document.getElementById('editSutMiktar').value = Number(data.miktar_lt);
-
-    const tankSel = document.getElementById('editSutTank');
-    const tankObjs = getTankObjectsForPlaka(data.plaka || resolveActiveCollectionPlate());
-    tankSel.innerHTML = tankObjs.map(t => `<option value="${t.tank_no}">${t.tank_adi} (${t.kapasite_lt.toLocaleString('tr-TR')} L)</option>`).join('');
-    tankSel.value = String(data.tank_no || tankObjs[0]?.tank_no || 1);
+    document.getElementById('editSutTank').value = String(data.tank_no || 1);
 
     const mstSel = document.getElementById('editSutMustahsil');
     mstSel.innerHTML = allMustahsiller.map(m => `<option value="${m.id}">${m.cari_kodu} - ${m.ad_soyad} [${m.grup || 'GENEL'}]</option>`).join('');
@@ -3448,7 +3510,7 @@
   }
 
   // ==========================================
-  // MÜSTAHSİL CRUD & TOPLU RAPOR + CSV
+  // MÜSTAHSİL CRUD & TOPLU RAPOR
   // ==========================================
   async function saveMustahsil() {
     const cari = document.getElementById('mCari').value.trim();
@@ -3556,11 +3618,8 @@
     const bas = document.getElementById('raporBaslangic').value;
     const bit = document.getElementById('raporBitis').value;
     const grupFiltre = (document.getElementById('raporGrupFiltre').value || '').trim().toUpperCase();
-    const plakaFiltre = normalizeKey(document.getElementById('raporPlakaFiltre')?.value || '');
 
-    let query = sbClient.from('sut_girisleri').select('*').gte('tarih', bas).lte('tarih', bit);
-    if (plakaFiltre) query = query.eq('plaka', plakaFiltre);
-    const { data: rows, error } = await query;
+    const { data: rows, error } = await sbClient.from('sut_girisleri').select('*').gte('tarih', bas).lte('tarih', bit);
     if (error) return showToast('Rapor hatası: ' + error.message, true);
 
     const ltMap = {};
@@ -3574,7 +3633,6 @@
 
     const filteredMst = allMustahsiller.filter(m => !grupFiltre || (m.grup || 'GENEL').toUpperCase() === grupFiltre);
     let genelLt = 0, genelTutar = 0;
-    lastTopluRaporExportRows = [];
 
     const rowsHtml = filteredMst.map(m => {
       const lt = ltMap[m.id] || 0;
@@ -3582,19 +3640,10 @@
       const ortFiyat = lt > 0 ? (tutar / lt) : Number(m.birim_fiyat || 0);
       genelLt += lt;
       genelTutar += tutar;
-      const grupAdi = (m.grup || 'GENEL').toUpperCase();
-      lastTopluRaporExportRows.push({
-        cari_kodu: m.cari_kodu || '',
-        ad_soyad: m.ad_soyad || '',
-        grup: grupAdi,
-        toplam_lt: lt.toFixed(1),
-        ort_fiyat: ortFiyat.toFixed(2),
-        toplam_hakedis: tutar.toFixed(2)
-      });
       return `<tr>
         <td>${m.cari_kodu}</td>
         <td><strong>${m.ad_soyad}</strong></td>
-        <td><span class="badge badge-blue">${grupAdi}</span></td>
+        <td><span class="badge badge-blue">${(m.grup || 'GENEL').toUpperCase()}</span></td>
         <td>${lt.toFixed(1)} L</td>
         <td>${ortFiyat.toFixed(2)} ₺</td>
         <td><strong>${tutar.toFixed(2)} ₺</strong></td>
@@ -3609,36 +3658,6 @@
     </tr>`;
 
     document.getElementById('topluRaporBody').innerHTML = rowsHtml + totalRow;
-  }
-
-  function exportTopluRaporCsv() {
-    if (!lastTopluRaporExportRows.length) {
-      return showToast('Önce "Raporu Getir" ile rapor oluşturun.', true);
-    }
-    const bas = document.getElementById('raporBaslangic').value || '';
-    const bit = document.getElementById('raporBitis').value || '';
-    const headers = ['Cari Kodu', 'Mustahsil Adi Soyadi', 'Grup', 'Toplam Sut (L)', 'Ort. Birim Fiyat (TL)', 'Toplam Hakedis (TL)'];
-    const csvLines = [
-      headers.join(';'),
-      ...lastTopluRaporExportRows.map(r => [
-        `"${String(r.cari_kodu).replace(/"/g, '""')}"`,
-        `"${String(r.ad_soyad).replace(/"/g, '""')}"`,
-        `"${String(r.grup).replace(/"/g, '""')}"`,
-        String(r.toplam_lt).replace('.', ','),
-        String(r.ort_fiyat).replace('.', ','),
-        String(r.toplam_hakedis).replace('.', ',')
-      ].join(';'))
-    ];
-    const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `alakuzular_hakedis_${bas}_${bit}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('Hakediş raporu CSV olarak indirildi.');
   }
 
   // ==========================================
@@ -3753,6 +3772,9 @@
     loadUsersList();
   }
 
+  // ==========================================
+  // QR AFİŞ & KAMERA OKUMA
+  // ==========================================
   function openQrPrintModal(mustahsilId) {
     const m = allMustahsiller.find(x => x.id === mustahsilId);
     if (!m) return showToast('Müstahsil bulunamadı.', true);
@@ -3812,7 +3834,7 @@
     document.getElementById('sutMustahsilAra').value = '';
     populateMustahsilSelect();
     document.getElementById('sutMustahsil').value = found.id;
-    onMustahsilSelectionChange();
+    checkMustahsilAnomalyPreview();
     closeQrScanner();
     showToast(`✅ ${found.cari_kodu} - ${found.ad_soyad} seçildi.`);
     document.getElementById('sutMiktar').focus();
